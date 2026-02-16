@@ -1,0 +1,207 @@
+:root {
+    --bg-color: #202124;
+    --control-bg: #3c4043;
+    --control-hover: #4e5255;
+    --accent-color: #8ab4f8;
+    --danger-color: #ea4335;
+    --text-color: #e8eaed;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    height: 100vh;
+    overflow: hidden;
+}
+
+.main-container {
+    display: flex;
+    height: 100%;
+}
+
+.video-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    padding: 20px;
+}
+
+#video-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 15px;
+    height: 100%;
+    align-content: center;
+    overflow-y: auto;
+}
+
+video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 8px;
+    background-color: #000;
+}
+
+.controls {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 15px;
+    background-color: rgba(0, 0, 0, 0.6);
+    padding: 10px 20px;
+    border-radius: 30px;
+}
+
+.control-btn {
+    background-color: var(--control-bg);
+    border: none;
+    color: white;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1.2rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: background-color 0.2s;
+}
+
+.control-btn:hover {
+    background-color: var(--control-hover);
+}
+
+.control-btn.active {
+    background-color: var(--accent-color);
+    color: #000;
+}
+
+.control-btn.danger {
+    background-color: var(--danger-color);
+}
+
+.control-btn.recording {
+    animation: pulse 1.5s infinite;
+    background-color: var(--danger-color);
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+
+/* Chat Styles */
+.chat-container {
+    width: 300px;
+    background-color: #2d2e30;
+    display: flex;
+    flex-direction: column;
+    border-left: 1px solid #5f6368;
+    transition: transform 0.3s ease-in-out;
+    transform: translateX(100%);
+    position: absolute;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    z-index: 10;
+}
+
+.chat-container.open {
+    transform: translateX(0);
+    position: relative; /* Change to relative when open to push video content if desired, or keep absolute overlay */
+}
+
+/* Let's make it push content if screen is wide enough, or overlay on mobile */
+@media (min-width: 800px) {
+    .chat-container {
+        position: relative;
+        transform: none; /* Always visible or handled by JS display logic */
+        display: none; /* Initially hidden */
+    }
+    .chat-container.open {
+        display: flex;
+        transform: none;
+    }
+}
+
+.chat-header {
+    padding: 15px;
+    border-bottom: 1px solid #5f6368;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.chat-messages {
+    flex: 1;
+    padding: 15px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.message {
+    background-color: #3c4043;
+    padding: 8px 12px;
+    border-radius: 8px;
+    max-width: 85%;
+    word-wrap: break-word;
+}
+
+.message.self {
+    align-self: flex-end;
+    background-color: var(--accent-color);
+    color: #000;
+}
+
+.chat-input-area {
+    padding: 15px;
+    display: flex;
+    gap: 10px;
+    border-top: 1px solid #5f6368;
+}
+
+#chat-input {
+    flex: 1;
+    padding: 10px;
+    border-radius: 20px;
+    border: none;
+    background-color: #3c4043;
+    color: white;
+    outline: none;
+}
+
+#send-btn {
+    background: none;
+    border: none;
+    color: var(--accent-color);
+    cursor: pointer;
+    font-size: 1.2rem;
+}
+
+/* Responsive adjustments */
+@media (max-width: 600px) {
+    .controls {
+        width: 90%;
+        justify-content: space-between;
+        gap: 5px;
+        padding: 10px;
+    }
+    .control-btn {
+        width: 40px;
+        height: 40px;
+        font-size: 1rem;
+    }
+    .chat-container {
+        width: 100%;
+    }
+}
