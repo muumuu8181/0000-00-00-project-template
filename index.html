@@ -56,12 +56,14 @@
                     console.log('🔥 Firebase機能が有効 - SDK読み込み中...');
                     await loadFirebaseSDK();
                     console.log('✅ Firebase SDK読み込み完了');
+                    if (typeof initializeFirebase === 'function') initializeFirebase();
                 } else {
                     console.log('⚠️ Firebase機能は無効 - SDK読み込みスキップ');
                 }
             } catch (error) {
                 console.warn('⚠️ 設定ファイル読み込みエラー - Firebase SDKをデフォルト読み込み');
                 await loadFirebaseSDK();
+                if (typeof initializeFirebase === 'function') initializeFirebase();
             }
         }
         
@@ -160,6 +162,12 @@
                         <button onclick="exportHistory()" style="background: #ffff00; color: black; border: none; padding: 8px 16px; border-radius: 5px; margin: 5px;">📤 履歴エクスポート</button>
                     </div>
                 </div>
+
+                <!-- Dashboard Section -->
+                <div class="section-panel panel-L" style="margin-top: 20px;">
+                    <span class="panel-number">[2.3-L]</span>
+                    <div id="dashboard-root"></div>
+                </div>
             </div>
         </div>
 
@@ -191,7 +199,8 @@
         
     </div>
 
-    <script>
-        // Firebase初期化（外部ファイルから）
-        document.addEventListener('DOMContentLoaded', () => {
-            if (typeof initializeFirebase === 'function') {
+    <!-- React Dashboard Entry Point -->
+    <script type="module" src="/CREATE/web/app/src/main.tsx"></script>
+
+</body>
+</html>
