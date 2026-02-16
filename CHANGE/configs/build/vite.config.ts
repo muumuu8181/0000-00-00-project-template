@@ -7,7 +7,10 @@ export default defineConfig({
   root: path.resolve(__dirname, '../../../'),
   build: {
     rollupOptions: {
-      input: path.resolve(__dirname, '../../../CREATE/web/app/index.html')
+      input: {
+        main: path.resolve(__dirname, '../../../CREATE/web/app/index.html'),
+        mindmap: path.resolve(__dirname, '../../../CREATE/web/mindmap/index.html')
+      }
     },
     outDir: path.resolve(__dirname, '../../../PROTECT/deployment/dist'),
     emptyOutDir: true
