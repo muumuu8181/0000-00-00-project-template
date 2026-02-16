@@ -4,11 +4,8 @@ import path from 'path';
 
 export default defineConfig({
   plugins: [react()],
-  root: path.resolve(__dirname, '../../../'),
+  root: path.resolve(__dirname, '../../../CREATE/web/app'),
   build: {
-    rollupOptions: {
-      input: path.resolve(__dirname, '../../../CREATE/web/app/index.html')
-    },
     outDir: path.resolve(__dirname, '../../../PROTECT/deployment/dist'),
     emptyOutDir: true
   },
