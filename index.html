@@ -71,6 +71,7 @@
     
     <!-- External CSS -->
     <link rel="stylesheet" href="assets/styles/app.css">
+    <link rel="stylesheet" href="CREATE/web/assets/styles/chatbot.css">
     
     <!-- Firebase Configuration -->
     <script src="PROTECT/core-system/firebase-config.js"></script>
@@ -83,6 +84,9 @@
     
     <!-- Debug Tools (Development Only) -->
     <script src="PROTECT/development/debug-tools.js"></script>
+
+    <!-- Chatbot Client -->
+    <script src="CREATE/web/app/js/chatbot-client.js"></script>
 </head>
 <body class="panel-mode">
     <!-- ⚠️ 開発補助機能（削除禁止） -->
@@ -195,3 +199,9 @@
         // Firebase初期化（外部ファイルから）
         document.addEventListener('DOMContentLoaded', () => {
             if (typeof initializeFirebase === 'function') {
+                initializeFirebase();
+            }
+        });
+    </script>
+</body>
+</html>
