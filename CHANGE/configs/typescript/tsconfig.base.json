@@ -15,7 +15,7 @@
     "paths": {
       "@core/*": ["../../../PROTECT/core-system/core/*"],
       "@shared/*": ["../../../PROTECT/core-system/shared/*"],
-      "@web/*": ["../../../CREATE/app/web/src/*"]
+      "@web/*": ["../../../CREATE/web/app/src/*"]
     },
     "types": ["vitest/globals", "@playwright/test", "react", "react-dom"]
   },
