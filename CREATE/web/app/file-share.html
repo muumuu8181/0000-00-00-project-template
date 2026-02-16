@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>セキュアファイル共有 (Secure File Vault)</title>
+    <link rel="stylesheet" href="../assets/styles/file-share.css">
+    <!-- Font Awesome for Icons (Optional, using text/unicode for now to be dependency free or use CDN) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" integrity="sha512-9usAa10IRO0HhonpyAIVpjrylPvoDwiPUiKdWk5t3PyolY1cOd4DSE0Ga+ri4AuTroPR5aQvXU9xC6qOPnzFeg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+
+    <!-- Login Overlay -->
+    <div id="loginOverlay">
+        <div class="login-box">
+            <h2 id="loginTitle">🔐 ログイン</h2>
+            <p id="loginMessage">パスワードを入力してください。</p>
+            <input type="password" id="passwordInput" placeholder="パスワード" autofocus>
+            <button id="loginButton">ログイン</button>
+        </div>
+    </div>
+
+    <!-- Main Application -->
+    <header>
+        <div style="display: flex; align-items: center; gap: 10px;">
+            <a href="index.html" style="color: white; text-decoration: none; font-size: 1.2rem;">
+                <i class="fas fa-arrow-left"></i>
+            </a>
+            <h1>🔐 Secure File Vault</h1>
+        </div>
+        <div class="user-controls">
+            <button onclick="handleLogout()">
+                <i class="fas fa-sign-out-alt"></i> ログアウト
+            </button>
+        </div>
+    </header>
+
+    <div class="container main-content">
+
+        <!-- Drop Zone -->
+        <div id="dropZone" class="drop-zone">
+            <i class="fas fa-cloud-upload-alt" style="font-size: 48px; color: #007bff; margin-bottom: 10px;"></i>
+            <p>ここにファイルをドラッグ＆ドロップ<br>またはクリックして選択</p>
+            <input type="file" id="fileInput" multiple style="display: none;">
+
+            <div class="progress-container">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+        </div>
+
+        <!-- File List -->
+        <div class="file-list-container">
+            <div class="file-list-header">
+                <h2>📁 保存されたファイル</h2>
+                <button onclick="loadFileList()" class="btn-sm" style="background: #6c757d; color: white;">
+                    <i class="fas fa-sync-alt"></i> 更新
+                </button>
+            </div>
+            <div id="fileGrid" class="file-grid">
+                <!-- File Cards will be injected here -->
+                <p>読み込み中...</p>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Preview Modal -->
+    <div id="previewModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle" style="margin: 0;">プレビュー</h3>
+                <span class="close-modal">&times;</span>
+            </div>
+            <div class="modal-body" id="previewContent">
+                <!-- Content -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast">メッセージ</div>
+
+    <!-- Logic -->
+    <script src="file-share.js"></script>
+
+    <!-- Progress Bar Helper -->
+    <script>
+        function setProgressBar(percent) {
+            const bar = document.querySelector('.progress-bar');
+            if (bar) bar.style.width = percent + '%';
+        }
+    </script>
+</body>
+</html>
