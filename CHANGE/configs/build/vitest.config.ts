@@ -12,7 +12,8 @@ export default defineConfig({
     alias: {
       '@core': path.resolve(__dirname, '../../../PROTECT/core-system/core'),
       '@shared': path.resolve(__dirname, '../../../PROTECT/core-system/shared'),
-      '@web': path.resolve(__dirname, '../../../CREATE/web/app/src')
+      '@web': path.resolve(__dirname, '../../../CREATE/web/app/src'),
+      '@email-client': path.resolve(__dirname, '../../../CREATE/web/email-client/src')
     }
   }
 });
