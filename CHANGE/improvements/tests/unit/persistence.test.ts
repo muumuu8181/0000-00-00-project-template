@@ -68,7 +68,7 @@ class MockStorage {
   // Simulate storage errors
   simulateError(method: 'getItem' | 'setItem' | 'removeItem' | 'clear', shouldThrow = true): void {
     if (shouldThrow) {
-      this[method] = vi.fn(() => {
+      (this as any)[method] = vi.fn(() => {
         throw new Error(`Simulated localStorage ${method} error`);
       });
     } else {
@@ -185,7 +185,7 @@ describe('Data Persistence Tests', () => {
     it('should handle localStorage setItem errors', () => {
       mockStorage.simulateError('setItem');
       
-      expect(() => createWeightRecord(testUserId, weightFormData)).toThrow('体重記録の保存に失敗しました');
+      expect(() => createWeightRecord(testUserId, weightFormData)).toThrow('体重記録の作成に失敗しました');
       expect(mockStorage.setItem).toHaveBeenCalled();
     });
 
