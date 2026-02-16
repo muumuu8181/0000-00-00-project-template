@@ -23,13 +23,9 @@
     "../../../PROTECT/core-system/core/**/*",
     "../../../PROTECT/core-system/shared/**/*",
     "../../../CREATE/**/*",
-    "../../../CHANGE/**/*", 
+    "../../../CHANGE/**/*",
     "../../../CHANGE/improvements/tests/**/*",
     "../../../PROTECT/deployment/tools/**/*"
   ],
-  "exclude": [
-    "node_modules",
-    "dist",
-    "build"
-  ]
+  "exclude": ["node_modules", "dist", "build"]
 }

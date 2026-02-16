@@ -18,8 +18,5 @@
     ".eslintrc.cjs",
     ".dependency-cruiser.cjs"
   ],
-  "ignoreDependencies": [
-    "@vitejs/plugin-react",
-    "vite"
-  ]
+  "ignoreDependencies": ["@vitejs/plugin-react", "vite"]
 }
