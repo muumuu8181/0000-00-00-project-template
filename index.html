@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -7,14 +6,14 @@
     <title>万歩計日々記録アプリ</title>
     
     <!-- iPhoneホーム画面用の設定 -->
-    <link rel="apple-touch-icon" href="assets/icons/icon-180.png">
+    <link rel="apple-touch-icon" href="../assets/icons/icon-180.png">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="apple-mobile-web-app-title" content="万歩計記録">
     
     <!-- Android/その他用 -->
-    <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png">
-    <link rel="manifest" href="assets/manifests/manifest.json">
+    <link rel="icon" type="image/png" sizes="192x192" href="../assets/icons/icon-192.png">
+    <link rel="manifest" href="../assets/manifests/manifest.json">
     
     <!-- Firebase SDK (条件付き読み込み) -->
     <script>
@@ -48,7 +47,7 @@
         async function initializeApp() {
             try {
                 // project-settings.json を読み込み
-                const response = await fetch('CHANGE/configs/tools/project-settings.json');
+                const response = await fetch('../../CHANGE/configs/tools/project-settings.json');
                 const settings = await response.json();
                 
                 // Firebase機能が有効な場合のみ読み込み
@@ -70,19 +69,121 @@
     </script>
     
     <!-- External CSS -->
-    <link rel="stylesheet" href="assets/styles/app.css">
+    <link rel="stylesheet" href="../assets/styles/app.css">
     
     <!-- Firebase Configuration -->
-    <script src="PROTECT/core-system/firebase-config.js"></script>
+    <script src="../../../PROTECT/core-system/firebase-config.js"></script>
     
     <!-- Authentication Service -->
-    <script src="PROTECT/core-system/auth-service.js"></script>
+    <script src="../../../PROTECT/core-system/auth-service.js"></script>
     
     <!-- Application Logic -->
-    <script src="PROTECT/core-system/app-logic.js"></script>
+    <script src="../../../PROTECT/core-system/app-logic.js"></script>
     
+    <!-- Custom Auth Logic (New) -->
+    <script>
+// Custom OAuth 2.0 Client Logic
+
+// State
+let customAccessToken = null;
+let customCurrentUser = null;
+
+// Check auth status on load
+async function checkAuthStatus() {
+    try {
+        console.log('🔄 Checking Custom Auth Status...');
+        // Try to get a new access token using the HttpOnly refresh token cookie
+        const response = await fetch('/auth/refresh', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            }
+        });
+
+        if (response.ok) {
+            const data = await response.json();
+            customAccessToken = data.accessToken;
+            customCurrentUser = data.user;
+            console.log('✅ Custom Auth Success:', customCurrentUser);
+            updateCustomUI(customCurrentUser);
+            return true;
+        } else {
+            console.log('ℹ️ Not authenticated via Custom Auth');
+            updateCustomUI(null);
+        }
+    } catch (e) {
+        console.error('Auth check failed:', e);
+        updateCustomUI(null);
+    }
+    return false;
+}
+
+// Login redirects
+function loginWithGoogle() {
+    window.location.href = '/auth/login/google';
+}
+
+function loginWithGitHub() {
+    window.location.href = '/auth/login/github';
+}
+
+// Logout
+async function logoutCustom() {
+    try {
+        await fetch('/auth/logout', { method: 'POST' });
+        customAccessToken = null;
+        customCurrentUser = null;
+        window.location.reload();
+    } catch (e) {
+        console.error('Logout failed', e);
+    }
+}
+
+// Update UI elements specific to Custom Auth
+function updateCustomUI(user) {
+    const authSection = document.getElementById('customAuthSection');
+    const userSection = document.getElementById('customUserInfo');
+    const userNameDisplay = document.getElementById('customUserName');
+
+    if (!authSection || !userSection) return;
+
+    if (user) {
+        authSection.classList.add('hidden');
+        userSection.classList.remove('hidden');
+        if (userNameDisplay) {
+            userNameDisplay.textContent = `${user.email} (${user.provider})`;
+        }
+
+        // Also hide the default Firebase auth section to avoid confusion if both active
+        const defaultAuth = document.getElementById('authSection');
+        if (defaultAuth) defaultAuth.classList.add('hidden');
+    } else {
+        authSection.classList.remove('hidden');
+        userSection.classList.add('hidden');
+    }
+}
+
+// Initialize
+document.addEventListener('DOMContentLoaded', () => {
+    // Check URL for login success flag
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.get('login') === 'success') {
+        // Remove query param
+        window.history.replaceState({}, document.title, window.location.pathname);
+        checkAuthStatus();
+    } else {
+        checkAuthStatus();
+    }
+});
+
+// Expose functions to window
+window.loginWithGoogle = loginWithGoogle;
+window.loginWithGitHub = loginWithGitHub;
+window.logoutCustom = logoutCustom;
+    </script>
+
     <!-- Debug Tools (Development Only) -->
-    <script src="PROTECT/development/debug-tools.js"></script>
+    <script src="../../../PROTECT/development/debug-tools.js"></script>
 </head>
 <body class="panel-mode">
     <!-- ⚠️ 開発補助機能（削除禁止） -->
@@ -100,10 +201,27 @@
             </div>
             <!-- 認証セクション -->
             <div class="auth-section" id="authSection">
-                <h3>🔐 ログイン</h3>
+                <h3>🔐 ログイン (Firebase)</h3>
                 <p>Googleアカウントでログインしてデータを保存・同期できます</p>
                 <button class="auth-button" onclick="handleGoogleLogin()">Googleでログイン</button>
+
+                <!-- Custom Auth Section -->
+                <div id="customAuthSection" style="margin-top: 20px; border-top: 1px solid #ff0080; padding-top: 15px;">
+                    <h3>🔐 OAuth 2.0 (Custom Implementation)</h3>
+                    <p>Secure login with PKCE, JWT, Refresh Token</p>
+                    <button class="auth-button" onclick="loginWithGoogle()" style="background: #db4437; margin-bottom: 5px; width: 100%;">Login with Google</button>
+                    <button class="auth-button" onclick="loginWithGitHub()" style="background: #333; width: 100%;">Login with GitHub</button>
+                </div>
             </div>
+
+            <!-- Custom User Info (Show when logged in via Custom Auth) -->
+            <div class="user-info section-panel panel-M hidden" id="customUserInfo" style="background: #e0f7fa; border: 1px solid #00acc1; margin-bottom: 10px;">
+                 <span class="panel-number">[1.2-M]</span>
+                 <div style="margin-bottom: 5px;">👤 Custom Auth User:</div>
+                 <div id="customUserName" style="font-weight: bold; margin-bottom: 5px;"></div>
+                 <button class="logout-button" onclick="logoutCustom()" style="background: #f44336;">Logout (Custom)</button>
+            </div>
+
             <!-- ユーザー情報表示 (ログイン後に表示) -->
             <div class="user-info section-panel panel-M hidden" id="userInfo">
                 <span class="panel-number">[1.1-M]</span>
@@ -195,3 +313,9 @@
         // Firebase初期化（外部ファイルから）
         document.addEventListener('DOMContentLoaded', () => {
             if (typeof initializeFirebase === 'function') {
+                initializeFirebase();
+            }
+        });
+    </script>
+</body>
+</html>
