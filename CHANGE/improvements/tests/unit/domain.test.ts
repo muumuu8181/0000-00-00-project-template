@@ -11,7 +11,9 @@ import {
   deleteWeightRecord,
   calculateWeightStats,
   createWeightGoal,
-  getActiveWeightGoal
+  getActiveWeightGoal,
+  updateWeightGoal,
+  deleteWeightGoal
 } from '@core/domain/weight';
 
 // Todo domain functions
@@ -25,13 +27,16 @@ import {
   getCompletionTime,
   createTodo,
   getTodos,
+  getTodo,
   updateTodo,
   updateTodoStatus,
   deleteTodo,
   calculateTodoStats,
   getOverdueTodos,
   getTodosDueToday,
-  getAllUsedTags
+  getAllUsedTags,
+  getCompletedTodosByDateRange,
+  getTodosByTag
 } from '@core/domain/todo';
 
 // Sleep domain functions
@@ -48,7 +53,10 @@ import {
   deleteSleepRecord,
   calculateSleepStats,
   createSleepGoal,
-  getActiveSleepGoal
+  getActiveSleepGoal,
+  updateSleepGoal,
+  deleteSleepGoal,
+  getSleepRecordsByDateRange
 } from '@core/domain/sleep';
 
 import type { WeightFormData, TodoFormData, SleepFormData, TodoPriority, TodoStatus, TodoCategory } from '@core/types/app';
@@ -66,6 +74,13 @@ const localStorageMock = {
 beforeEach(() => {
   mockStorage.clear();
   vi.clearAllMocks();
+
+  // Reset implementations
+  localStorageMock.getItem.mockImplementation((key: string) => mockStorage.get(key) || null);
+  localStorageMock.setItem.mockImplementation((key: string, value: string) => mockStorage.set(key, value));
+  localStorageMock.removeItem.mockImplementation((key: string) => mockStorage.delete(key));
+  localStorageMock.clear.mockImplementation(() => mockStorage.clear());
+
   Object.defineProperty(global, 'localStorage', { value: localStorageMock });
 });
 
@@ -208,6 +223,56 @@ describe('Weight Domain Logic', () => {
       
       expect(activeGoal).toEqual(goal);
     });
+
+    it('should update weight goal', () => {
+      const targetWeight = 65;
+      const targetDate = new Date('2025-06-01T00:00:00Z');
+      const goal = createWeightGoal(testUserId, targetWeight, targetDate);
+
+      const newWeight = 62;
+      const newDate = new Date('2025-07-01T00:00:00Z');
+      const updatedGoal = updateWeightGoal(goal.id, newWeight, newDate);
+
+      expect(updatedGoal.targetWeight).toBe(newWeight);
+      expect(updatedGoal.targetDate).toEqual(newDate);
+
+      const activeGoal = getActiveWeightGoal(testUserId);
+      expect(activeGoal?.targetWeight).toBe(newWeight);
+    });
+
+    it('should delete weight goal', () => {
+      const targetWeight = 65;
+      const targetDate = new Date('2025-06-01T00:00:00Z');
+      const goal = createWeightGoal(testUserId, targetWeight, targetDate);
+
+      const result = deleteWeightGoal(goal.id);
+      expect(result).toBe(true);
+
+      const activeGoal = getActiveWeightGoal(testUserId);
+      expect(activeGoal).toBeNull();
+    });
+
+    it('should handle localStorage setItem errors', () => {
+      // Mock getItem to return valid data so we reach save (setItem)
+      const mockData = JSON.stringify([{ id: 'w1', userId: testUserId, weight: { measuredAt: new Date() }, createdAt: new Date(), updatedAt: new Date() }]);
+      localStorageMock.getItem.mockReturnValue(mockData);
+
+      localStorageMock.setItem.mockImplementation(() => {
+        throw new Error('Storage full');
+      });
+
+      expect(() => createWeightRecord(testUserId, weightFormData)).toThrow();
+      expect(() => updateWeightRecord('w1', weightFormData)).toThrow();
+      expect(() => deleteWeightRecord('w1')).toThrow();
+
+      // Goals
+      const mockGoalData = JSON.stringify([{ id: 'g1', userId: testUserId, targetDate: new Date(), isActive: true, createdAt: new Date() }]);
+      localStorageMock.getItem.mockReturnValue(mockGoalData); // For goal retrieval
+
+      expect(() => createWeightGoal(testUserId, 65, new Date())).toThrow();
+      expect(() => updateWeightGoal('g1', 65, new Date())).toThrow();
+      expect(() => deleteWeightGoal('g1')).toThrow();
+    });
   });
 });
 
@@ -324,6 +389,12 @@ describe('Todo Domain Logic', () => {
       expect(result.todos[2].priority).toBe('low');
     });
 
+    it('should get a specific todo', () => {
+      const todo = createTodo(todoFormData);
+      const fetchedTodo = getTodo(todo.id);
+      expect(fetchedTodo).toEqual(todo);
+    });
+
     it('should update todo', () => {
       const todo = createTodo(todoFormData);
       const updatedFormData: TodoFormData = {
@@ -351,8 +422,37 @@ describe('Todo Domain Logic', () => {
       
       expect(deleted).toBe(true);
       
-      const result = getTodos();
-      expect(result.totalCount).toBe(0);
+      const resultFromGet = getTodos();
+      expect(resultFromGet.totalCount).toBe(0);
+    });
+
+    it('should filter todos correctly', () => {
+      // Clear storage first to ensure clean state
+      mockStorage.clear();
+
+      createTodo({ ...todoFormData, title: 'Work task', category: 'work', priority: 'high', tags: ['urgent'] });
+      createTodo({ ...todoFormData, title: 'Personal task', category: 'personal', priority: 'low', tags: ['hobby'] });
+      createTodo({ ...todoFormData, title: 'Another work task', category: 'work', priority: 'medium', tags: [] });
+
+      // Filter by category
+      const workTodos = getTodos({ category: ['work'] });
+      expect(workTodos.todos).toHaveLength(2);
+      expect(workTodos.todos.every(t => t.category === 'work')).toBe(true);
+
+      // Filter by priority
+      const highTodos = getTodos({ priority: ['high'] });
+      expect(highTodos.todos).toHaveLength(1);
+      expect(highTodos.todos[0].priority).toBe('high');
+
+      // Filter by tags
+      const urgentTodos = getTodos({ tags: ['urgent'] });
+      expect(urgentTodos.todos).toHaveLength(1);
+      expect(urgentTodos.todos[0].tags).toContain('urgent');
+
+      // Filter by search text
+      const searchTodos = getTodos({ searchText: 'Personal' });
+      expect(searchTodos.todos).toHaveLength(1);
+      expect(searchTodos.todos[0].title).toBe('Personal task');
     });
   });
 
@@ -427,6 +527,86 @@ describe('Todo Domain Logic', () => {
       expect(tags).toContain('react');
       expect(tags).toContain('typescript');
       expect(tags).toContain('testing');
+    });
+
+    it('should get completed todos by date range', () => {
+      const startDate = new Date('2025-01-01T00:00:00Z');
+      const endDate = new Date('2025-01-31T23:59:59Z');
+
+      const todo1 = createTodo({
+        title: 'Task 1',
+        priority: 'medium',
+        category: 'work',
+        tags: []
+      });
+      const completedTodo1 = updateTodoStatus(todo1.id, 'completed');
+      // Mock completedAt to be inside range
+      // Since updateTodoStatus sets completedAt to now, we might need to manually set it in storage or just rely on 'now' being inside range if range covers 'now'.
+      // But 'now' is not inside the fixed range above.
+      // So let's mock the date or update storage manually.
+
+      const storedData = mockStorage.get('integrated_life_app_todos');
+      const todos = JSON.parse(storedData!);
+      todos[0].completedAt = new Date('2025-01-15T12:00:00Z').toISOString();
+      mockStorage.set('integrated_life_app_todos', JSON.stringify(todos));
+
+      const result = getCompletedTodosByDateRange(startDate, endDate);
+      expect(result).toHaveLength(1);
+      expect(result[0].id).toBe(todo1.id);
+    });
+
+    it('should get todos by tag', () => {
+      createTodo({
+        title: 'React Task',
+        priority: 'medium',
+        category: 'work',
+        tags: ['react', 'frontend']
+      });
+
+      createTodo({
+        title: 'Node Task',
+        priority: 'medium',
+        category: 'work',
+        tags: ['node', 'backend']
+      });
+
+      const reactTodos = getTodosByTag('react');
+      expect(reactTodos).toHaveLength(1);
+      expect(reactTodos[0].title).toBe('React Task');
+    });
+
+    it('should handle errors in getAllUsedTags', () => {
+      localStorageMock.getItem.mockImplementation(() => {
+        throw new Error('Storage error');
+      });
+
+      const tags = getAllUsedTags();
+      expect(tags).toEqual([]);
+    });
+
+    it('should handle localStorage setItem errors', () => {
+      const mockData = JSON.stringify([{ id: 't1', title: 'Task', tags: [], createdAt: new Date(), updatedAt: new Date() }]);
+      localStorageMock.getItem.mockReturnValue(mockData);
+
+      localStorageMock.setItem.mockImplementation(() => {
+        throw new Error('Storage full');
+      });
+
+      expect(() => createTodo(todoFormData)).toThrow();
+      expect(() => updateTodo('t1', todoFormData)).toThrow();
+      expect(() => updateTodoStatus('t1', 'completed')).toThrow();
+      expect(() => deleteTodo('t1')).toThrow();
+    });
+
+    it('should handle errors in search functions', () => {
+      localStorageMock.getItem.mockImplementation(() => {
+        throw new Error('Storage error');
+      });
+
+      expect(getOverdueTodos()).toEqual([]);
+      expect(getTodosDueToday()).toEqual([]);
+      expect(getCompletedTodosByDateRange(new Date(), new Date())).toEqual([]);
+      expect(getTodosByTag('test')).toEqual([]);
     });
   });
 });
@@ -567,6 +747,45 @@ describe('Sleep Domain Logic', () => {
       expect(stats.averageSleepQuality).toBe(3.8); // Average of qualities
       expect(stats.weeklyTrend).toBe('stable');
     });
+
+    it('should get sleep records by date range', () => {
+      const today = new Date();
+      const yesterday = new Date(today);
+      yesterday.setDate(today.getDate() - 1);
+      const twoDaysAgo = new Date(today);
+      twoDaysAgo.setDate(today.getDate() - 2);
+
+      const bedTime = new Date(today);
+      bedTime.setHours(23, 0, 0, 0);
+
+      // Create records
+      createSleepRecord(testUserId, {
+        bedTime: new Date(today.getTime() - 86400000),
+        wakeTime: today,
+        sleepQuality: 4
+      }); // Woke up today
+
+      createSleepRecord(testUserId, {
+        bedTime: new Date(yesterday.getTime() - 86400000),
+        wakeTime: yesterday,
+        sleepQuality: 3
+      }); // Woke up yesterday
+
+      createSleepRecord(testUserId, {
+         bedTime: new Date(twoDaysAgo.getTime() - 86400000),
+         wakeTime: twoDaysAgo,
+         sleepQuality: 3
+      }); // Woke up 2 days ago
+
+      // Range: yesterday to today
+      const start = new Date(yesterday);
+      start.setHours(0, 0, 0, 0);
+      const end = new Date(today);
+      end.setHours(23, 59, 59, 999);
+
+      const records = getSleepRecordsByDateRange(testUserId, start, end);
+      expect(records).toHaveLength(2);
+    });
   });
 
   describe('Sleep Goal Management', () => {
@@ -595,6 +814,46 @@ describe('Sleep Domain Logic', () => {
       const activeGoal = getActiveSleepGoal(testUserId);
       
       expect(activeGoal).toEqual(goal);
+    });
+
+    it('should update sleep goal', () => {
+      const goal = createSleepGoal(testUserId, 480, '23:00', '07:00');
+
+      const updatedGoal = updateSleepGoal(goal.id, 500, '22:30', '06:50');
+      expect(updatedGoal.targetSleepDuration).toBe(500);
+      expect(updatedGoal.targetBedTime).toBe('22:30');
+      expect(updatedGoal.targetWakeTime).toBe('06:50');
+    });
+
+    it('should delete sleep goal', () => {
+      const goal = createSleepGoal(testUserId, 480, '23:00', '07:00');
+
+      const result = deleteSleepGoal(goal.id);
+      expect(result).toBe(true);
+
+      const activeGoal = getActiveSleepGoal(testUserId);
+      expect(activeGoal).toBeNull();
+    });
+
+    it('should handle localStorage setItem errors', () => {
+      const mockData = JSON.stringify([{ id: 's1', userId: testUserId, sleep: { bedTime: new Date(), wakeTime: new Date() }, createdAt: new Date(), updatedAt: new Date() }]);
+      localStorageMock.getItem.mockReturnValue(mockData);
+
+      localStorageMock.setItem.mockImplementation(() => {
+        throw new Error('Storage full');
+      });
+
+      expect(() => createSleepRecord(testUserId, sleepFormData)).toThrow();
+      expect(() => updateSleepRecord('s1', sleepFormData)).toThrow();
+      expect(() => deleteSleepRecord('s1')).toThrow();
+
+      // Goals
+      const mockGoalData = JSON.stringify([{ id: 'sg1', userId: testUserId, isActive: true, createdAt: new Date() }]);
+      localStorageMock.getItem.mockReturnValue(mockGoalData);
+
+      expect(() => createSleepGoal(testUserId, 480, '23:00', '07:00')).toThrow();
+      expect(() => updateSleepGoal('sg1', 480, '23:00', '07:00')).toThrow();
+      expect(() => deleteSleepGoal('sg1')).toThrow();
     });
   });
 });
