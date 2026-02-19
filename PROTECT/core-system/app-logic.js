@@ -1,6 +1,11 @@
 // Step Tracker App - Application Logic
 // このファイルは万歩計アプリの主要機能を管理します
 
+// Pagination state
+let currentHistoryPage = 1;
+const historyItemsPerPage = 10;
+let allHistoryEntries = [];
+
 // 歩数記録保存
 window.saveStepRecord = async () => {
     if (!currentUser) {
@@ -85,8 +90,17 @@ window.exportHistory = () => {
         return;
     }
     
-    const historyDiv = document.getElementById('stepHistory');
-    const historyText = historyDiv.innerText;
+    let historyText = "";
+    if (allHistoryEntries.length > 0) {
+        historyText = allHistoryEntries.map(entry => {
+            let displayText = `${entry.date}: ${entry.steps}歩`;
+            if (entry.memo) displayText += ` - ${entry.memo}`;
+            return displayText;
+        }).join('\n');
+    } else {
+        const historyDiv = document.getElementById('stepHistory');
+        historyText = historyDiv.innerText;
+    }
     
     const blob = new Blob([historyText], { type: 'text/plain' });
     const url = URL.createObjectURL(blob);
@@ -106,23 +120,79 @@ function loadUserStepData(userId) {
     const userRef = database.ref(`users/${userId}/step_records`);
     userRef.on('value', (snapshot) => {
         const data = snapshot.val();
-        const historyDiv = document.getElementById('stepHistory');
         
         if (data) {
-            const entries = Object.entries(data)
+            allHistoryEntries = Object.entries(data)
                 .map(([key, value]) => ({ id: key, ...value }))
                 .sort((a, b) => new Date(b.date) - new Date(a.date));
             
-            historyDiv.innerHTML = entries.map(entry => {
-                let displayText = `${entry.date}: ${entry.steps}歩`;
-                if (entry.memo) displayText += ` - ${entry.memo}`;
-                return `<div style="display: flex; justify-content: space-between; align-items: center; padding: 8px; border-bottom: 1px solid #eee; background: white; margin-bottom: 5px; border-radius: 3px;"><span>${displayText}</span><button onclick="deleteStepEntry('${entry.id}')" style="background: #dc3545; color: white; border: none; padding: 4px 8px; border-radius: 3px; cursor: pointer; font-size: 12px;">🗑️</button></div>`;
-            }).join('');
-            
-            log(`📊 履歴読み込み完了: ${entries.length}件`);
+            renderHistory();
+            log(`📊 履歴読み込み完了: ${allHistoryEntries.length}件`);
         } else {
-            historyDiv.innerHTML = '<p style="text-align: center; color: #666;">まだ記録がありません</p>';
+            allHistoryEntries = [];
+            renderHistory();
             log('📊 履歴: データなし');
         }
     });
 }
+
+function renderHistory() {
+    const historyDiv = document.getElementById('stepHistory');
+
+    // Create pagination container if it doesn't exist
+    let paginationDiv = document.getElementById('historyPagination');
+    if (!paginationDiv) {
+        paginationDiv = document.createElement('div');
+        paginationDiv.id = 'historyPagination';
+        paginationDiv.style.marginTop = '10px';
+        paginationDiv.style.textAlign = 'center';
+        // Insert after historyDiv
+        if (historyDiv.parentNode) {
+            historyDiv.parentNode.insertBefore(paginationDiv, historyDiv.nextSibling);
+        }
+    }
+
+    if (allHistoryEntries.length === 0) {
+        historyDiv.innerHTML = '<p style="text-align: center; color: #666;">まだ記録がありません</p>';
+        paginationDiv.innerHTML = '';
+        return;
+    }
+
+    const totalPages = Math.ceil(allHistoryEntries.length / historyItemsPerPage);
+    if (currentHistoryPage > totalPages) currentHistoryPage = totalPages;
+    if (currentHistoryPage < 1) currentHistoryPage = 1;
+
+    const start = (currentHistoryPage - 1) * historyItemsPerPage;
+    const end = start + historyItemsPerPage;
+    const pageEntries = allHistoryEntries.slice(start, end);
+
+    historyDiv.innerHTML = pageEntries.map(entry => {
+        let displayText = `${entry.date}: ${entry.steps}歩`;
+        if (entry.memo) displayText += ` - ${entry.memo}`;
+        return `<div style="display: flex; justify-content: space-between; align-items: center; padding: 8px; border-bottom: 1px solid #eee; background: white; margin-bottom: 5px; border-radius: 3px;"><span>${displayText}</span><button onclick="deleteStepEntry('${entry.id}')" style="background: #dc3545; color: white; border: none; padding: 4px 8px; border-radius: 3px; cursor: pointer; font-size: 12px;">🗑️</button></div>`;
+    }).join('');
+
+    // Pagination controls
+    paginationDiv.innerHTML = `
+        <div style="display: flex; justify-content: center; align-items: center; gap: 10px;">
+            <button onclick="prevPage()" ${currentHistoryPage === 1 ? 'disabled style="opacity: 0.5; cursor: not-allowed; padding: 5px 10px;"' : 'style="cursor: pointer; padding: 5px 10px;"'}>◀ 前へ</button>
+            <span>ページ ${currentHistoryPage} / ${totalPages}</span>
+            <button onclick="nextPage()" ${currentHistoryPage === totalPages ? 'disabled style="opacity: 0.5; cursor: not-allowed; padding: 5px 10px;"' : 'style="cursor: pointer; padding: 5px 10px;"'}>次へ ▶</button>
+        </div>
+    `;
+}
+
+window.prevPage = () => {
+    if (currentHistoryPage > 1) {
+        currentHistoryPage--;
+        renderHistory();
+    }
+};
+
+window.nextPage = () => {
+    const totalPages = Math.ceil(allHistoryEntries.length / historyItemsPerPage);
+    if (currentHistoryPage < totalPages) {
+        currentHistoryPage++;
+        renderHistory();
+    }
+};
