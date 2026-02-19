@@ -1,0 +1,7 @@
+node_modules
+.plasmo/
+build/
+.DS_Store
+*.zip
+dist/
+.env
