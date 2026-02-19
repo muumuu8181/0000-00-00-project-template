@@ -1,7 +1,13 @@
 // Step Tracker App - Application Logic
 // このファイルは万歩計アプリの主要機能を管理します
 
-// 歩数記録保存
+/**
+ * 歩数記録をFirebaseに保存します。
+ * 入力フィールドから日付、歩数、メモを取得し、現在ログインしているユーザーのデータとして保存します。
+ * 保存後、入力フィールドをクリアし、履歴を再読み込みします。
+ * @async
+ * @returns {Promise<void>} 処理が完了すると解決されるPromise
+ */
 window.saveStepRecord = async () => {
     if (!currentUser) {
         log('❌ ログインが必要です');
@@ -46,7 +52,13 @@ window.saveStepRecord = async () => {
     }
 };
 
-// 歩数記録削除
+/**
+ * 指定されたIDの歩数記録を削除します。
+ * 削除前に確認ダイアログを表示します。
+ * @async
+ * @param {string} entryId - 削除する記録のID
+ * @returns {Promise<void>} 処理が完了すると解決されるPromise
+ */
 window.deleteStepEntry = async (entryId) => {
     if (!currentUser) {
         log('❌ ログインが必要です');
@@ -67,7 +79,11 @@ window.deleteStepEntry = async (entryId) => {
     }
 };
 
-// 履歴更新
+/**
+ * 歩数記録の履歴表示を更新します。
+ * 現在のユーザーIDに基づいてデータを再読み込みします。
+ * @returns {void}
+ */
 window.refreshHistory = () => {
     if (!currentUser) {
         log('❌ ログインが必要です');
@@ -78,7 +94,11 @@ window.refreshHistory = () => {
     loadUserStepData(currentUser.uid);
 };
 
-// 履歴エクスポート
+/**
+ * 歩数記録の履歴をテキストファイルとしてエクスポート（ダウンロード）します。
+ * 履歴表示エリアのテキスト内容を使用し、ファイル名は現在の日付を含みます。
+ * @returns {void}
+ */
 window.exportHistory = () => {
     if (!currentUser) {
         log('❌ ログインが必要です');
@@ -101,7 +121,13 @@ window.exportHistory = () => {
     log('📤 履歴エクスポート完了');
 };
 
-// ユーザーの歩数データを読み込み
+/**
+ * 指定されたユーザーIDの歩数データをFirebaseから読み込み、画面に表示します。
+ * データは日付の降順でソートされます。
+ * データの変更を監視し、リアルタイムで更新されます。
+ * @param {string} userId - データを読み込むユーザーのID
+ * @returns {void}
+ */
 function loadUserStepData(userId) {
     const userRef = database.ref(`users/${userId}/step_records`);
     userRef.on('value', (snapshot) => {

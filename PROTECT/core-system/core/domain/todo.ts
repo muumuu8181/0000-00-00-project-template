@@ -7,16 +7,20 @@ const TODO_STORAGE_KEY = 'integrated_life_app_todos';
 // ===== ユーティリティ関数 =====
 
 /**
- * 一意IDの生成
+ * 一意のIDを生成します（内部使用）。
+ *
+ * @returns 生成されたID文字列
  */
 function generateId(): string {
   return `todo_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
 }
 
 /**
- * 優先度の数値変換（ソート用）
- * @param priority 優先度
- * @returns 数値（高いほど優先度が高い）
+ * 優先度を数値に変換します（ソート用）。
+ * 数値が高いほど優先度が高くなります。
+ *
+ * @param priority - 優先度 ('low' | 'medium' | 'high' | 'urgent')
+ * @returns 優先度に対応する数値 (1-4)
  */
 export function getPriorityValue(priority: TodoPriority): number {
   const priorityMap = {
@@ -29,9 +33,10 @@ export function getPriorityValue(priority: TodoPriority): number {
 }
 
 /**
- * 優先度のカラーコードを取得
- * @param priority 優先度
- * @returns カラーコード
+ * 優先度に対応するカラーコードを取得します。
+ *
+ * @param priority - 優先度
+ * @returns カラーコード（16進数文字列）
  */
 export function getPriorityColor(priority: TodoPriority): string {
   const colorMap = {
@@ -44,9 +49,10 @@ export function getPriorityColor(priority: TodoPriority): string {
 }
 
 /**
- * ステータスの表示名を取得
- * @param status ステータス
- * @returns 表示名
+ * ステータスの表示名（日本語）を取得します。
+ *
+ * @param status - ステータス ('pending' | 'in_progress' | 'completed' | 'cancelled')
+ * @returns ステータスの表示名
  */
 export function getStatusDisplayName(status: TodoStatus): string {
   const statusMap = {
@@ -59,9 +65,10 @@ export function getStatusDisplayName(status: TodoStatus): string {
 }
 
 /**
- * カテゴリの表示名を取得
- * @param category カテゴリ
- * @returns 表示名
+ * カテゴリの表示名（日本語）を取得します。
+ *
+ * @param category - カテゴリ
+ * @returns カテゴリの表示名
  */
 export function getCategoryDisplayName(category: TodoCategory): string {
   const categoryMap = {
@@ -76,9 +83,10 @@ export function getCategoryDisplayName(category: TodoCategory): string {
 }
 
 /**
- * 期限までの日数を計算
- * @param dueDate 期限日
- * @returns 期限までの日数（負の値は過去）
+ * 現在から期限までの日数を計算します。
+ *
+ * @param dueDate - 期限日
+ * @returns 期限までの日数（負の値は期限切れ、0は当日）
  */
 export function getDaysUntilDue(dueDate: Date): number {
   const today = new Date();
@@ -91,9 +99,11 @@ export function getDaysUntilDue(dueDate: Date): number {
 }
 
 /**
- * Todoが期限切れかどうかを判定
- * @param todo Todo項目
- * @returns 期限切れの場合true
+ * Todoが期限切れかどうかを判定します。
+ * 完了済みまたはキャンセルのTodoは期限切れとはみなされません。
+ *
+ * @param todo - 判定するTodo項目
+ * @returns 期限切れの場合true、それ以外はfalse
  */
 export function isOverdue(todo: Todo): boolean {
   if (!todo.dueDate || todo.status === 'completed' || todo.status === 'cancelled') {
@@ -103,10 +113,11 @@ export function isOverdue(todo: Todo): boolean {
 }
 
 /**
- * 完了までの時間を計算（日単位）
- * @param createdAt 作成日時
- * @param completedAt 完了日時
- * @returns 完了までの日数
+ * 作成から完了までにかかった日数を計算します。
+ *
+ * @param createdAt - 作成日時
+ * @param completedAt - 完了日時
+ * @returns 完了までにかかった日数
  */
 export function getCompletionTime(createdAt: Date, completedAt: Date): number {
   const diffTime = completedAt.getTime() - createdAt.getTime();
@@ -116,7 +127,9 @@ export function getCompletionTime(createdAt: Date, completedAt: Date): number {
 // ===== データ永続化関数 =====
 
 /**
- * ローカルストレージからTodoを取得
+ * ローカルストレージからTodoを取得します（内部使用）。
+ *
+ * @returns Todoの配列
  */
 function getStoredTodos(): Todo[] {
   try {
@@ -138,7 +151,10 @@ function getStoredTodos(): Todo[] {
 }
 
 /**
- * ローカルストレージにTodoを保存
+ * ローカルストレージにTodoを保存します（内部使用）。
+ *
+ * @param todos - 保存するTodoの配列
+ * @throws {Error} 保存に失敗した場合にエラーをスローします
  */
 function saveTodos(todos: Todo[]): void {
   try {
@@ -152,7 +168,11 @@ function saveTodos(todos: Todo[]): void {
 // ===== CRUD操作関数 =====
 
 /**
- * 新しいTodoを作成
+ * 新しいTodoを作成し、保存します。
+ *
+ * @param formData - Todo作成用のフォームデータ
+ * @returns 作成されたTodoオブジェクト
+ * @throws {Error} 作成に失敗した場合にエラーをスローします
  */
 export function createTodo(formData: TodoFormData): Todo {
   try {
@@ -183,7 +203,13 @@ export function createTodo(formData: TodoFormData): Todo {
 }
 
 /**
- * Todoを取得（フィルター・ページネーション対応）
+ * Todoを取得します。フィルターやページネーションを指定できます。
+ *
+ * @param filter - 適用するフィルター条件（オプション）
+ * @param page - 取得するページ番号（デフォルト: 1）
+ * @param pageSize - 1ページあたりの件数（デフォルト: 50）
+ * @returns Todo配列、総件数、次のページがあるかどうかのフラグを含むオブジェクト
+ * @throws {Error} 取得に失敗した場合にエラーをスローします
  */
 export function getTodos(filter?: TodoFilter, page: number = 1, pageSize: number = 50): {
   todos: Todo[];
@@ -224,7 +250,10 @@ export function getTodos(filter?: TodoFilter, page: number = 1, pageSize: number
 }
 
 /**
- * 特定のTodoを取得
+ * 指定されたIDを持つTodoを取得します。
+ *
+ * @param todoId - TodoのID
+ * @returns Todoオブジェクト、または見つからない場合はnull
  */
 export function getTodo(todoId: string): Todo | null {
   try {
@@ -237,7 +266,12 @@ export function getTodo(todoId: string): Todo | null {
 }
 
 /**
- * Todoを更新
+ * 指定されたTodoを更新します。
+ *
+ * @param todoId - 更新するTodoのID
+ * @param formData - 更新内容を含むフォームデータ
+ * @returns 更新後のTodoオブジェクト
+ * @throws {Error} 更新対象が見つからない場合や更新に失敗した場合にエラーをスローします
  */
 export function updateTodo(todoId: string, formData: TodoFormData): Todo {
   try {
@@ -272,7 +306,13 @@ export function updateTodo(todoId: string, formData: TodoFormData): Todo {
 }
 
 /**
- * Todoのステータスを更新
+ * Todoのステータスを更新します。
+ * 完了ステータスに変更された場合、完了日時も記録されます。
+ *
+ * @param todoId - 更新するTodoのID
+ * @param status - 新しいステータス
+ * @returns 更新後のTodoオブジェクト
+ * @throws {Error} 更新対象が見つからない場合や更新に失敗した場合にエラーをスローします
  */
 export function updateTodoStatus(todoId: string, status: TodoStatus): Todo {
   try {
@@ -302,7 +342,11 @@ export function updateTodoStatus(todoId: string, status: TodoStatus): Todo {
 }
 
 /**
- * Todoを削除
+ * 指定されたTodoを削除します。
+ *
+ * @param todoId - 削除するTodoのID
+ * @returns 削除に成功した場合はtrue
+ * @throws {Error} 削除対象が見つからない場合や削除に失敗した場合にエラーをスローします
  */
 export function deleteTodo(todoId: string): boolean {
   try {
@@ -324,7 +368,11 @@ export function deleteTodo(todoId: string): boolean {
 // ===== フィルター関数 =====
 
 /**
- * Todoにフィルターを適用
+ * Todoリストにフィルターを適用します（内部使用）。
+ *
+ * @param todos - フィルター対象のTodo配列
+ * @param filter - 適用するフィルター条件
+ * @returns フィルター後のTodo配列
  */
 function applyTodoFilter(todos: Todo[], filter: TodoFilter): Todo[] {
   return todos.filter(todo => {
@@ -384,7 +432,11 @@ function applyTodoFilter(todos: Todo[], filter: TodoFilter): Todo[] {
 // ===== 統計計算関数 =====
 
 /**
- * Todo統計を計算
+ * Todoの統計情報を計算します。
+ * 全体数、完了数、未完了数、期限切れ数、完了率、平均完了時間、生産性スコアなどを算出します。
+ *
+ * @returns Todo統計情報オブジェクト
+ * @throws {Error} 計算に失敗した場合にエラーをスローします
  */
 export function calculateTodoStats(): TodoStats {
   try {
@@ -453,7 +505,10 @@ export function calculateTodoStats(): TodoStats {
 // ===== 検索・分析関数 =====
 
 /**
- * 期限切れのTodoを取得
+ * 期限切れのTodo一覧を取得します。
+ *
+ * @returns 期限切れTodoの配列
+ * @throws {Error} 取得に失敗した場合にエラーをスローします
  */
 export function getOverdueTodos(): Todo[] {
   try {
@@ -466,7 +521,10 @@ export function getOverdueTodos(): Todo[] {
 }
 
 /**
- * 今日が期限のTodoを取得
+ * 今日が期限のTodo一覧を取得します。
+ *
+ * @returns 今日期限のTodo配列
+ * @throws {Error} 取得に失敗した場合にエラーをスローします
  */
 export function getTodosDueToday(): Todo[] {
   try {
@@ -484,7 +542,12 @@ export function getTodosDueToday(): Todo[] {
 }
 
 /**
- * 指定期間内に完了したTodoを取得
+ * 指定された期間内に完了したTodo一覧を取得します。
+ *
+ * @param startDate - 開始日
+ * @param endDate - 終了日
+ * @returns 指定期間に完了したTodoの配列
+ * @throws {Error} 取得に失敗した場合にエラーをスローします
  */
 export function getCompletedTodosByDateRange(startDate: Date, endDate: Date): Todo[] {
   try {
@@ -504,7 +567,11 @@ export function getCompletedTodosByDateRange(startDate: Date, endDate: Date): To
 }
 
 /**
- * タグによるTodo検索
+ * 指定されたタグを含むTodo一覧を取得します。
+ *
+ * @param tag - 検索するタグ
+ * @returns 一致するタグを持つTodoの配列
+ * @throws {Error} 検索に失敗した場合にエラーをスローします
  */
 export function getTodosByTag(tag: string): Todo[] {
   try {
@@ -521,7 +588,10 @@ export function getTodosByTag(tag: string): Todo[] {
 }
 
 /**
- * 使用されているタグの一覧を取得
+ * 使用されているすべてのタグの一覧を取得します。
+ * 重複を除去し、アルファベット順にソートして返します。
+ *
+ * @returns タグ文字列の配列
  */
 export function getAllUsedTags(): string[] {
   try {

@@ -8,10 +8,11 @@ const WEIGHT_GOALS_STORAGE_KEY = 'integrated_life_app_weight_goals';
 // ===== ユーティリティ関数 =====
 
 /**
- * BMI計算関数
- * @param weightKg 体重（kg）
- * @param heightCm 身長（cm）
- * @returns BMI値
+ * 身長と体重からBMI（Body Mass Index）を計算します。
+ *
+ * @param weightKg - 体重（kg）
+ * @param heightCm - 身長（cm）
+ * @returns 計算されたBMI値（小数点第2位以下四捨五入）
  */
 export function calculateBMI(weightKg: number, heightCm: number): number {
   const heightM = heightCm / 100;
@@ -19,9 +20,10 @@ export function calculateBMI(weightKg: number, heightCm: number): number {
 }
 
 /**
- * BMIカテゴリ判定
- * @param bmi BMI値
- * @returns BMIカテゴリ
+ * BMI値に基づいてカテゴリ（低体重、普通、肥満など）を判定します。
+ *
+ * @param bmi - BMI値
+ * @returns BMIカテゴリ ('underweight' | 'normal' | 'overweight' | 'obese')
  */
 export function getBMICategory(bmi: number): 'underweight' | 'normal' | 'overweight' | 'obese' {
   if (bmi < 18.5) return 'underweight';
@@ -31,11 +33,12 @@ export function getBMICategory(bmi: number): 'underweight' | 'normal' | 'overwei
 }
 
 /**
- * 体重単位変換
- * @param value 体重値
- * @param fromUnit 変換前単位
- * @param toUnit 変換後単位
- * @returns 変換後の体重値
+ * 体重の単位（kg/lb）を変換します。
+ *
+ * @param value - 変換する体重の値
+ * @param fromUnit - 変換元の単位 ('kg' | 'lb')
+ * @param toUnit - 変換先の単位 ('kg' | 'lb')
+ * @returns 変換後の体重の値（小数点第2位以下四捨五入）
  */
 export function convertWeightUnit(value: number, fromUnit: 'kg' | 'lb', toUnit: 'kg' | 'lb'): number {
   if (fromUnit === toUnit) return value;
@@ -52,7 +55,9 @@ export function convertWeightUnit(value: number, fromUnit: 'kg' | 'lb', toUnit: 
 }
 
 /**
- * 一意IDの生成
+ * 一意のIDを生成します（内部使用）。
+ *
+ * @returns 生成されたID文字列
  */
 function generateId(): string {
   return `weight_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
@@ -61,7 +66,9 @@ function generateId(): string {
 // ===== データ永続化関数 =====
 
 /**
- * ローカルストレージから体重記録を取得
+ * ローカルストレージから体重記録を取得します（内部使用）。
+ *
+ * @returns 体重記録の配列
  */
 function getStoredWeightRecords(): WeightRecord[] {
   try {
@@ -85,7 +92,10 @@ function getStoredWeightRecords(): WeightRecord[] {
 }
 
 /**
- * ローカルストレージに体重記録を保存
+ * ローカルストレージに体重記録を保存します（内部使用）。
+ *
+ * @param records - 保存する体重記録の配列
+ * @throws {Error} 保存に失敗した場合にエラーをスローします
  */
 function saveWeightRecords(records: WeightRecord[]): void {
   try {
@@ -97,7 +107,9 @@ function saveWeightRecords(records: WeightRecord[]): void {
 }
 
 /**
- * ローカルストレージから体重目標を取得
+ * ローカルストレージから体重目標を取得します（内部使用）。
+ *
+ * @returns 体重目標の配列
  */
 function getStoredWeightGoals(): WeightGoal[] {
   try {
@@ -117,7 +129,10 @@ function getStoredWeightGoals(): WeightGoal[] {
 }
 
 /**
- * ローカルストレージに体重目標を保存
+ * ローカルストレージに体重目標を保存します（内部使用）。
+ *
+ * @param goals - 保存する体重目標の配列
+ * @throws {Error} 保存に失敗した場合にエラーをスローします
  */
 function saveWeightGoals(goals: WeightGoal[]): void {
   try {
@@ -131,7 +146,12 @@ function saveWeightGoals(goals: WeightGoal[]): void {
 // ===== CRUD操作関数 =====
 
 /**
- * 新しい体重記録を作成
+ * 新しい体重記録を作成し、保存します。
+ *
+ * @param userId - ユーザーID
+ * @param formData - 体重データの入力フォームデータ
+ * @returns 作成された体重記録オブジェクト
+ * @throws {Error} 保存に失敗した場合にエラーをスローします
  */
 export function createWeightRecord(userId: string, formData: WeightFormData): WeightRecord {
   try {
@@ -167,7 +187,14 @@ export function createWeightRecord(userId: string, formData: WeightFormData): We
 }
 
 /**
- * 体重記録を取得（ページネーション対応）
+ * 指定されたユーザーの体重記録を取得します。
+ * ページネーションに対応しています。
+ *
+ * @param userId - ユーザーID
+ * @param page - 取得するページ番号（デフォルト: 1）
+ * @param pageSize - 1ページあたりの件数（デフォルト: 50）
+ * @returns レコード配列、総件数、次のページがあるかどうかのフラグを含むオブジェクト
+ * @throws {Error} 取得に失敗した場合にエラーをスローします
  */
 export function getWeightRecords(userId: string, page: number = 1, pageSize: number = 50): {
   records: WeightRecord[];
@@ -195,7 +222,10 @@ export function getWeightRecords(userId: string, page: number = 1, pageSize: num
 }
 
 /**
- * 特定の体重記録を取得
+ * 特定のIDを持つ体重記録を取得します。
+ *
+ * @param recordId - 体重記録ID
+ * @returns 体重記録オブジェクト、または見つからない場合はnull
  */
 export function getWeightRecord(recordId: string): WeightRecord | null {
   try {
@@ -208,7 +238,12 @@ export function getWeightRecord(recordId: string): WeightRecord | null {
 }
 
 /**
- * 体重記録を更新
+ * 指定された体重記録を更新します。
+ *
+ * @param recordId - 更新する体重記録のID
+ * @param formData - 更新データを含むフォームデータ
+ * @returns 更新後の体重記録オブジェクト
+ * @throws {Error} 更新対象が見つからない場合や更新に失敗した場合にエラーをスローします
  */
 export function updateWeightRecord(recordId: string, formData: WeightFormData): WeightRecord {
   try {
@@ -245,7 +280,11 @@ export function updateWeightRecord(recordId: string, formData: WeightFormData): 
 }
 
 /**
- * 体重記録を削除
+ * 指定された体重記録を削除します。
+ *
+ * @param recordId - 削除する体重記録のID
+ * @returns 削除に成功した場合はtrue
+ * @throws {Error} 削除対象が見つからない場合や削除に失敗した場合にエラーをスローします
  */
 export function deleteWeightRecord(recordId: string): boolean {
   try {
@@ -267,7 +306,12 @@ export function deleteWeightRecord(recordId: string): boolean {
 // ===== 統計計算関数 =====
 
 /**
- * 体重統計を計算
+ * ユーザーの体重統計情報を計算します。
+ * 現在の体重、前回の体重、変化量、平均値、BMIカテゴリなどを算出します。
+ *
+ * @param userId - ユーザーID
+ * @returns 体重統計情報オブジェクト
+ * @throws {Error} 統計の計算に失敗した場合にエラーをスローします
  */
 export function calculateWeightStats(userId: string): WeightStats {
   try {
@@ -329,7 +373,14 @@ export function calculateWeightStats(userId: string): WeightStats {
 // ===== 目標管理関数 =====
 
 /**
- * 体重目標を作成
+ * 新しい体重目標を作成し、保存します。
+ * 既存のアクティブな目標は自動的に無効化されます。
+ *
+ * @param userId - ユーザーID
+ * @param targetWeight - 目標体重
+ * @param targetDate - 目標達成予定日
+ * @returns 作成された体重目標オブジェクト
+ * @throws {Error} 作成に失敗した場合にエラーをスローします
  */
 export function createWeightGoal(userId: string, targetWeight: number, targetDate: Date): WeightGoal {
   try {
@@ -365,7 +416,10 @@ export function createWeightGoal(userId: string, targetWeight: number, targetDat
 }
 
 /**
- * アクティブな体重目標を取得
+ * ユーザーのアクティブな体重目標を取得します。
+ *
+ * @param userId - ユーザーID
+ * @returns アクティブな体重目標オブジェクト、または存在しない場合はnull
  */
 export function getActiveWeightGoal(userId: string): WeightGoal | null {
   try {
@@ -378,7 +432,13 @@ export function getActiveWeightGoal(userId: string): WeightGoal | null {
 }
 
 /**
- * 体重目標を更新
+ * 指定された体重目標を更新します。
+ *
+ * @param goalId - 更新する目標のID
+ * @param targetWeight - 新しい目標体重
+ * @param targetDate - 新しい目標達成予定日
+ * @returns 更新後の体重目標オブジェクト
+ * @throws {Error} 更新対象が見つからない場合や更新に失敗した場合にエラーをスローします
  */
 export function updateWeightGoal(goalId: string, targetWeight: number, targetDate: Date): WeightGoal {
   try {
@@ -406,7 +466,11 @@ export function updateWeightGoal(goalId: string, targetWeight: number, targetDat
 }
 
 /**
- * 体重目標を削除
+ * 指定された体重目標を削除します。
+ *
+ * @param goalId - 削除する目標のID
+ * @returns 削除に成功した場合はtrue
+ * @throws {Error} 削除対象が見つからない場合や削除に失敗した場合にエラーをスローします
  */
 export function deleteWeightGoal(goalId: string): boolean {
   try {
