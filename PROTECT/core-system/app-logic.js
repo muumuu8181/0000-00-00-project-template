@@ -101,6 +101,17 @@ window.exportHistory = () => {
     log('📤 履歴エクスポート完了');
 };
 
+// HTMLエスケープ関数
+function escapeHtml(unsafe) {
+    if (typeof unsafe !== 'string') return unsafe;
+    return unsafe
+         .replace(/&/g, "&amp;")
+         .replace(/</g, "&lt;")
+         .replace(/>/g, "&gt;")
+         .replace(/"/g, "&quot;")
+         .replace(/'/g, "&#039;");
+}
+
 // ユーザーの歩数データを読み込み
 function loadUserStepData(userId) {
     const userRef = database.ref(`users/${userId}/step_records`);
@@ -114,8 +125,8 @@ function loadUserStepData(userId) {
                 .sort((a, b) => new Date(b.date) - new Date(a.date));
             
             historyDiv.innerHTML = entries.map(entry => {
-                let displayText = `${entry.date}: ${entry.steps}歩`;
-                if (entry.memo) displayText += ` - ${entry.memo}`;
+                let displayText = `${escapeHtml(entry.date)}: ${entry.steps}歩`;
+                if (entry.memo) displayText += ` - ${escapeHtml(entry.memo)}`;
                 return `<div style="display: flex; justify-content: space-between; align-items: center; padding: 8px; border-bottom: 1px solid #eee; background: white; margin-bottom: 5px; border-radius: 3px;"><span>${displayText}</span><button onclick="deleteStepEntry('${entry.id}')" style="background: #dc3545; color: white; border: none; padding: 4px 8px; border-radius: 3px; cursor: pointer; font-size: 12px;">🗑️</button></div>`;
             }).join('');
             
