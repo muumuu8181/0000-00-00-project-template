@@ -102,7 +102,7 @@
                 this.initialized = true;
             }
 
-            collectError(errorInfo) {
+            async collectError(errorInfo) {
                 this.errorCount++;
                 const errorData = {
                     id: `error_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`,
@@ -116,17 +116,18 @@
                 };
 
                 // Firebaseに保存
-                database.ref('system/errors').push(errorData).then(() => {
+                try {
+                    await database.ref('system/errors').push(errorData);
                     console.log('🚨 エラー収集完了:', errorData.id);
                     if (window.addLog) {
                         addLog(`✅ Firebase保存成功: ${errorData.id}`);
                     }
-                }).catch((error) => {
+                } catch (error) {
                     console.error('エラー保存失敗:', error);
                     if (window.addLog) {
                         addLog(`❌ Firebase保存失敗: ${error.message}`, true);
                     }
-                });
+                }
             }
 
             reportError(message, details = {}) {
@@ -203,16 +204,15 @@
             addLog('💥 Promise rejection発生');
         };
 
-        window.testFirebaseError = function() {
+        window.testFirebaseError = async function() {
             addLog('🔴 Firebaseエラーテスト実行中...');
             // Firebase関連エラー（認証なしでデータベース操作）
-            database.ref('test-collection').push({ test: 'data' })
-                .then(() => {
-                    addLog('⚠️ Firebase操作が成功しました（予期しない動作）');
-                })
-                .catch(error => {
-                    addLog(`💥 Firebase操作エラー: ${error.message}`, true);
-                });
+            try {
+                await database.ref('test-collection').push({ test: 'data' });
+                addLog('⚠️ Firebase操作が成功しました（予期しない動作）');
+            } catch (error) {
+                addLog(`💥 Firebase操作エラー: ${error.message}`, true);
+            }
         };
 
         window.testManualReport = function() {
@@ -272,60 +272,56 @@
         };
         
         // 認証付き書き込み試行
-        function tryAuthenticatedWrite() {
+        async function tryAuthenticatedWrite() {
             const auth = firebase.auth();
             const googleProvider = new firebase.auth.GoogleAuthProvider();
             
-            auth.signInWithPopup(googleProvider)
-                .then((result) => {
-                    addLog(`✅ 認証成功: ${result.user.displayName}`);
-                    addLog('🔄 認証ユーザーとしてエラー保存試行...');
-                    
-                    // 認証ユーザーとして保存試行
-                    const testError = {
-                        id: `auth_test_${Date.now()}`,
-                        appName: "Error Test Page (Authenticated)",
-                        appVersion: "0.2.1",
-                        timestamp: Date.now(),
-                        type: "auth-test",
-                        message: "認証ユーザーテストエラー",
-                        userId: result.user.uid,
-                        userEmail: result.user.email
-                    };
-                    
-                    return database.ref('system/errors').push(testError);
-                })
-                .then(() => {
-                    addLog('✅ 認証ユーザーとして保存成功！');
-                })
-                .catch((error) => {
-                    addLog(`❌ 認証・保存エラー: ${error.message}`, true);
-                    if (error.code === 'auth/popup-blocked') {
-                        addLog('💡 ポップアップがブロックされました');
-                    }
-                });
+            try {
+                const result = await auth.signInWithPopup(googleProvider);
+                addLog(`✅ 認証成功: ${result.user.displayName}`);
+                addLog('🔄 認証ユーザーとしてエラー保存試行...');
+
+                // 認証ユーザーとして保存試行
+                const testError = {
+                    id: `auth_test_${Date.now()}`,
+                    appName: "Error Test Page (Authenticated)",
+                    appVersion: "0.2.1",
+                    timestamp: Date.now(),
+                    type: "auth-test",
+                    message: "認証ユーザーテストエラー",
+                    userId: result.user.uid,
+                    userEmail: result.user.email
+                };
+
+                await database.ref('system/errors').push(testError);
+                addLog('✅ 認証ユーザーとして保存成功！');
+            } catch (error) {
+                addLog(`❌ 認証・保存エラー: ${error.message}`, true);
+                if (error.code === 'auth/popup-blocked') {
+                    addLog('💡 ポップアップがブロックされました');
+                }
+            }
         }
 
-        window.checkFirebaseData = function() {
+        window.checkFirebaseData = async function() {
             addLog('🔍 Firebase接続確認中...');
             
             // Firebase接続テスト
-            database.ref('system/errors').limitToLast(1).once('value')
-                .then((snapshot) => {
-                    if (snapshot.exists()) {
-                        const data = snapshot.val();
-                        addLog('✅ Firebase接続成功 - エラーデータ取得');
-                        addLog(`📊 最新エラー: ${JSON.stringify(data, null, 2)}`);
-                    } else {
-                        addLog('⚠️ Firebase接続成功 - エラーデータなし（権限修正後に確認）');
-                    }
-                })
-                .catch((error) => {
-                    addLog(`❌ Firebase接続エラー: ${error.message}`, true);
-                    if (error.code === 'PERMISSION_DENIED') {
-                        addLog('💡 「🔧 権限エラー対処法」ボタンで修正方法確認');
-                    }
-                });
+            try {
+                const snapshot = await database.ref('system/errors').limitToLast(1).once('value');
+                if (snapshot.exists()) {
+                    const data = snapshot.val();
+                    addLog('✅ Firebase接続成功 - エラーデータ取得');
+                    addLog(`📊 最新エラー: ${JSON.stringify(data, null, 2)}`);
+                } else {
+                    addLog('⚠️ Firebase接続成功 - エラーデータなし（権限修正後に確認）');
+                }
+            } catch (error) {
+                addLog(`❌ Firebase接続エラー: ${error.message}`, true);
+                if (error.code === 'PERMISSION_DENIED') {
+                    addLog('💡 「🔧 権限エラー対処法」ボタンで修正方法確認');
+                }
+            }
             
             // 保存予定のデータ形式を表示
             const sampleData = {
@@ -345,12 +341,13 @@
         };
 
         // ログコピー機能
-        window.copyErrorLog = function() {
+        window.copyErrorLog = async function() {
             const logContent = document.getElementById('errorLogContent');
             const logText = logContent.textContent;
             
-            // クリップボードにコピー
-            navigator.clipboard.writeText(logText).then(() => {
+            try {
+                // クリップボードにコピー
+                await navigator.clipboard.writeText(logText);
                 addLog('✅ エラーログをクリップボードにコピー完了');
                 
                 // ボタンフィードバック
@@ -363,8 +360,7 @@
                     button.textContent = originalText;
                     button.style.background = '#17a2b8';
                 }, 2000);
-                
-            }).catch((error) => {
+            } catch (error) {
                 addLog(`❌ コピー失敗: ${error.message}`, true);
                 
                 // フォールバック: テキスト選択
@@ -376,7 +372,7 @@
                     selection.addRange(range);
                     addLog('💡 コピー失敗 - テキストを選択しました（Ctrl+Cでコピー）');
                 }
-            });
+            }
         };
 
         // ログクリア機能

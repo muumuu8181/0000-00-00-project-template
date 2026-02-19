@@ -2,7 +2,7 @@
 // このファイルは開発時のデバッグ用ツール群です
 
 // Firebase接続デバッグ
-window.debugFirebaseConnection = () => {
+window.debugFirebaseConnection = async () => {
     log('🔍 === Firebase Debug 開始 ===');
     
     // 1. Firebase設定確認
@@ -29,14 +29,15 @@ window.debugFirebaseConnection = () => {
     // 4. テストデータ書き込み
     if (currentUser) {
         const testRef = database.ref(`debug/${currentUser.uid}/test`);
-        testRef.set({
-            timestamp: firebase.database.ServerValue.TIMESTAMP,
-            message: 'Debug test from debugFirebaseConnection'
-        }).then(() => {
+        try {
+            await testRef.set({
+                timestamp: firebase.database.ServerValue.TIMESTAMP,
+                message: 'Debug test from debugFirebaseConnection'
+            });
             log('✅ テストデータ書き込み成功');
-        }).catch((error) => {
+        } catch (error) {
             log(`❌ テストデータ書き込み失敗: ${error.message}`);
-        });
+        }
     }
     
     log('🔍 === Firebase Debug 完了 ===');
@@ -172,7 +173,7 @@ window.checkFirebaseConfig = () => {
 };
 
 // その他のデバッグ関数（簡略版）
-window.copyDebugInfo = () => {
+window.copyDebugInfo = async () => {
     const debugInfo = `
 === デバッグ情報 ===
 URL: ${window.location.href}
@@ -185,12 +186,13 @@ Firebase SDK: ${typeof firebase !== 'undefined' ? '読み込み済み' : '読み
 認証状態: ${auth.currentUser ? `ログイン済み (${auth.currentUser.displayName})` : '未ログイン'}
 現在時刻: ${new Date().toLocaleString()}
 `;
-    navigator.clipboard.writeText(debugInfo).then(() => {
+    try {
+        await navigator.clipboard.writeText(debugInfo);
         log('📋 デバッグ情報をクリップボードにコピーしました');
-    }).catch(() => {
+    } catch (error) {
         log('❌ クリップボードへのコピーに失敗しました');
         console.log(debugInfo);
-    });
+    }
 };
 
 window.testPopup = () => {
