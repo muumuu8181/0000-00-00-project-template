@@ -162,6 +162,9 @@ export function createWeightRecord(userId: string, formData: WeightFormData): We
     return newRecord;
   } catch (error) {
     console.error('Error creating weight record:', error);
+    if (error instanceof Error) {
+      throw new Error(`体重記録の作成に失敗しました: ${error.message}`);
+    }
     throw new Error('体重記録の作成に失敗しました');
   }
 }
