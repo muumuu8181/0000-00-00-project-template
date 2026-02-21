@@ -1,0 +1,24 @@
+name: 'Auto PR Labeler'
+description: 'Automatically label Pull Requests based on changed files, PR title patterns, and branch names.'
+author: 'Jules'
+inputs:
+  github-token:
+    description: 'The GITHUB_TOKEN secret'
+    required: true
+  configuration-path:
+    description: 'The path for the label configurations'
+    required: false
+    default: '.github/labeler.yml'
+  configuration-content:
+    description: 'The content for the label configurations (YAML)'
+    required: false
+  enable-label-removal:
+    description: 'Whether to remove labels when they no longer match'
+    required: false
+    default: 'false'
+runs:
+  using: 'node20'
+  main: 'dist/index.js'
+branding:
+  icon: 'tag'
+  color: 'blue'
