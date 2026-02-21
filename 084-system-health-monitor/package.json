@@ -1,0 +1,78 @@
+{
+  "name": "system-health-monitor",
+  "title": "System Health Monitor",
+  "description": "Real-time CPU, memory, disk, and battery stats with sparklines.",
+  "icon": "command-icon.png",
+  "author": "Jules",
+  "categories": [
+    "System",
+    "Developer Tools"
+  ],
+  "license": "MIT",
+  "commands": [
+    {
+      "name": "index",
+      "title": "System Health",
+      "subtitle": "Monitor System Stats",
+      "description": "View system health metrics",
+      "mode": "menu-bar"
+    }
+  ],
+  "preferences": [
+    {
+      "name": "cpuThreshold",
+      "type": "textfield",
+      "required": false,
+      "title": "CPU Threshold (%)",
+      "description": "Notify when CPU usage exceeds this percentage",
+      "default": "90"
+    },
+    {
+      "name": "memoryThreshold",
+      "type": "textfield",
+      "required": false,
+      "title": "Memory Threshold (%)",
+      "description": "Notify when Memory usage exceeds this percentage",
+      "default": "90"
+    },
+    {
+      "name": "batteryThreshold",
+      "type": "textfield",
+      "required": false,
+      "title": "Battery Low Threshold (%)",
+      "description": "Notify when Battery drops below this percentage",
+      "default": "20"
+    },
+    {
+      "name": "pollInterval",
+      "type": "textfield",
+      "required": false,
+      "title": "Poll Interval (ms)",
+      "description": "How often to update stats (default: 2000)",
+      "default": "2000"
+    }
+  ],
+  "dependencies": {
+    "@raycast/api": "^1.79.0",
+    "@raycast/utils": "^1.16.3"
+  },
+  "devDependencies": {
+    "@raycast/eslint-config": "^1.0.11",
+    "@types/node": "22.13.10",
+    "@types/react": "19.0.10",
+    "eslint": "^8.57.0",
+    "prettier": "^3.2.5",
+    "react": "19.0.0",
+    "typescript": "^5.9.3",
+    "vitest": "^1.6.0"
+  },
+  "scripts": {
+    "build": "ray build -e dist",
+    "dev": "ray develop",
+    "fix-lint": "ray lint --fix",
+    "lint": "ray lint",
+    "prepublishOnly": "echo \"\\n\\nIt seems like you are trying to publish the Raycast extension to npm.\\n\\nIf you did intend to publish it to npm, remove the \\\"prepublishOnly\\\" script and rerun \\\"npm publish\\\" again.\\nIf you wanted to publish it to the Raycast Store instead, use \\\"npm run publish\\\" instead.\\n\\n\" && exit 1",
+    "publish": "npx @raycast/api@latest publish",
+    "test": "vitest run"
+  }
+}
