@@ -1,0 +1,22 @@
+name: 'Deploy Slack Notifier'
+description: 'Post rich deployment notifications to Slack on workflow success/failure.'
+author: 'GitHub Action Author'
+inputs:
+  webhook-url:
+    description: 'Slack Incoming Webhook URL'
+    required: true
+  status:
+    description: 'Job status (success, failure, cancelled)'
+    required: true
+  environment:
+    description: 'Deployment environment name'
+    required: false
+  message:
+    description: 'Custom message or title'
+    required: false
+  duration:
+    description: 'Duration in seconds'
+    required: false
+runs:
+  using: 'node20'
+  main: 'dist/src/main.js'
