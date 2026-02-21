@@ -1,0 +1,34 @@
+name: CI
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+
+    - name: Install Rust
+      uses: dtolnay/rust-toolchain@stable
+      with:
+        targets: wasm32-unknown-unknown
+        components: clippy, rustfmt
+
+    - name: Install wasm-pack
+      run: curl https://rustwasm.github.io/wasm-pack/installer/init.sh -sSf | sh
+
+    - name: Run tests
+      working-directory: 064-argon2-crypto-wasm
+      run: |
+        cargo test
+        wasm-pack test --headless --chrome
+
+    - name: Lint
+      working-directory: 064-argon2-crypto-wasm
+      run: |
+        cargo clippy -- -D warnings
+        cargo fmt -- --check
