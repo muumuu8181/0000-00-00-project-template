@@ -1,0 +1,49 @@
+blueprint:
+  name: Adaptive Thermostat Optimizer
+  description: Adjusts thermostat based on weather, occupancy, and price.
+  domain: automation
+  input:
+    thermostat_entity:
+      name: Thermostat
+      selector:
+        entity:
+          domain: climate
+    weather_entity:
+      name: Weather Forecast
+      selector:
+        entity:
+          domain: weather
+    occupancy_sensor:
+      name: Occupancy Sensor
+      selector:
+        entity:
+          domain: binary_sensor
+          device_class: occupancy
+    price_sensor:
+      name: Electricity Price
+      selector:
+        entity:
+          domain: sensor
+          device_class: monetary
+    optimization_command:
+      name: Optimization Shell Command
+      description: The shell command that runs the Python optimizer script.
+      default: shell_command.adaptive_thermostat_optimize
+      selector:
+        text:
+
+trigger:
+  - platform: state
+    entity_id: !input occupancy_sensor
+  - platform: state
+    entity_id: !input price_sensor
+  - platform: time_pattern
+    minutes: "/15"
+
+action:
+  - service: !input optimization_command
+    data:
+      thermostat: !input thermostat_entity
+      weather: !input weather_entity
+      occupancy: !input occupancy_sensor
+      price: !input price_sensor
