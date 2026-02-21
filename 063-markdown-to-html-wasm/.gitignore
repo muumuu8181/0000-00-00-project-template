@@ -1,0 +1,6 @@
+/target
+/pkg
+**/*.rs.bk
+node_modules/
+.DS_Store
+*.log
