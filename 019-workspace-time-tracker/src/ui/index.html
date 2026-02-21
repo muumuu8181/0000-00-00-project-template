@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Time Tracker Dashboard (Dev)</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body { font-family: sans-serif; padding: 20px; }
+        .chart-container { position: relative; height: 300px; width: 100%; margin-bottom: 40px; }
+        h2 { margin-top: 0; }
+    </style>
+</head>
+<body>
+    <h1>Time Tracker Dashboard (Dev Mode)</h1>
+
+    <div class="chart-container">
+        <h2>Daily Activity (Last 7 Days)</h2>
+        <canvas id="dailyChart"></canvas>
+    </div>
+
+    <div class="chart-container">
+        <h2>Project Breakdown (Last 7 Days)</h2>
+        <canvas id="projectChart"></canvas>
+    </div>
+
+    <script>
+        // MOCK DATA
+        const dailyLabels = ['2023-10-01', '2023-10-02', '2023-10-03', '2023-10-04', '2023-10-05', '2023-10-06', '2023-10-07'];
+        const dailyData = [120, 150, 90, 200, 180, 60, 0]; // minutes
+
+        const projectLabels = ['Project A', 'Project B', 'Project C'];
+        const projectData = [300, 450, 150]; // minutes
+
+        const dailyCtx = document.getElementById('dailyChart').getContext('2d');
+        const projectCtx = document.getElementById('projectChart').getContext('2d');
+
+        new Chart(dailyCtx, {
+            type: 'bar',
+            data: {
+                labels: dailyLabels,
+                datasets: [{
+                    label: 'Minutes',
+                    data: dailyData,
+                    backgroundColor: 'rgba(54, 162, 235, 0.5)',
+                    borderColor: 'rgba(54, 162, 235, 1)',
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: { beginAtZero: true }
+                }
+            }
+        });
+
+        new Chart(projectCtx, {
+            type: 'pie',
+            data: {
+                labels: projectLabels,
+                datasets: [{
+                    label: 'Minutes',
+                    data: projectData,
+                    backgroundColor: [
+                        'rgba(255, 99, 132, 0.5)',
+                        'rgba(54, 162, 235, 0.5)',
+                        'rgba(255, 206, 86, 0.5)',
+                        'rgba(75, 192, 192, 0.5)',
+                        'rgba(153, 102, 255, 0.5)',
+                        'rgba(255, 159, 64, 0.5)'
+                    ],
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false
+            }
+        });
+    </script>
+</body>
+</html>
