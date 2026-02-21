@@ -1,0 +1,11 @@
+{
+  "domain": "energy_monitor",
+  "name": "Energy Monitor Integration",
+  "codeowners": [],
+  "config_flow": true,
+  "documentation": "https://github.com/my-repo/071-energy-monitor-integration",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/my-repo/071-energy-monitor-integration/issues",
+  "requirements": [],
+  "version": "1.0.0"
+}
