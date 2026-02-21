@@ -1,0 +1,10 @@
+target/
+Cargo.lock
+*.wasm
+pkg/
+node_modules/
+www/node_modules/
+www/dist/
+.DS_Store
+*.log
+.env

@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v3
+
+    - name: Install Rust
+      uses: actions-rs/toolchain@v1
+      with:
+        toolchain: stable
+        override: true
+        components: clippy, rustfmt
+
+    - name: Check version
+      run: |
+        cargo --version
+        rustc --version
+
+    - name: Install wasm-pack
+      run: curl https://rustwasm.github.io/wasm-pack/installer/init.sh -sSf | sh
+
+    - name: Lint
+      run: |
+        cd 064-argon2-crypto-wasm
+        cargo clippy -- -D warnings
+        cargo fmt -- --check
+
+    - name: Build
+      run: |
+        cd 064-argon2-crypto-wasm
+        npx wasm-pack build
+
+    - name: Test
+      run: |
+        cd 064-argon2-crypto-wasm
+        cargo test
+        npx wasm-pack test --node
