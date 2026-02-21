@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Security Alert Hub</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+        }
+        .timeline {
+            position: relative;
+            padding: 20px 0;
+        }
+        .alert-item {
+            display: flex;
+            margin-bottom: 20px;
+            border-left: 4px solid #ddd;
+            padding-left: 15px;
+        }
+        .alert-item.critical { border-left-color: #e74c3c; }
+        .alert-item.warning { border-left-color: #f39c12; }
+        .alert-item.info { border-left-color: #3498db; }
+
+        .alert-time {
+            width: 150px;
+            color: #777;
+            font-size: 0.9em;
+        }
+        .alert-content {
+            flex-grow: 1;
+        }
+        .alert-title {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        .alert-message {
+            color: #555;
+        }
+        .alert-meta {
+            font-size: 0.8em;
+            color: #999;
+            margin-top: 5px;
+        }
+        .refresh-btn {
+            float: right;
+            padding: 8px 16px;
+            background: #3498db;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            text-decoration: none;
+        }
+        .refresh-btn:hover {
+            background: #2980b9;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="/" class="refresh-btn">Refresh</a>
+        <h1>Security Timeline</h1>
+
+        <div class="timeline">
+            {% if alerts %}
+                {% for alert in alerts %}
+                <div class="alert-item {{ alert.severity.value }}">
+                    <div class="alert-time">{{ alert.timestamp.strftime('%Y-%m-%d %H:%M:%S') }}</div>
+                    <div class="alert-content">
+                        <div class="alert-title">
+                            {{ alert.source }} - {{ alert.alert_type }}
+                            <span style="font-size:0.8em; padding:2px 6px; border-radius:4px; background:#eee; color:#666; margin-left:10px;">{{ alert.severity.value|upper }}</span>
+                        </div>
+                        <div class="alert-message">{{ alert.message }}</div>
+                        {% if alert.metadata %}
+                        <div class="alert-meta">
+                            {{ alert.metadata }}
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+                {% endfor %}
+            {% else %}
+                <p>No alerts recorded yet.</p>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>
