@@ -1,0 +1,7 @@
+textual
+psutil
+rich
+pytest
+ruff
+mypy
+types-psutil
