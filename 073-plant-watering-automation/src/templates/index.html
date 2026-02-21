@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plant Watering Automation</title>
+    <style>
+        body { font-family: sans-serif; max-width: 800px; margin: 0 auto; padding: 20px; line-height: 1.6; }
+        h1 { border-bottom: 2px solid #4CAF50; padding-bottom: 10px; }
+        h2 { color: #333; margin-top: 30px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        th, td { text-align: left; padding: 8px; border-bottom: 1px solid #ddd; }
+        th { background-color: #f2f2f2; }
+        .btn { background-color: #4CAF50; color: white; padding: 10px 20px; border: none; cursor: pointer; font-size: 16px; border-radius: 4px; }
+        .btn:hover { background-color: #45a049; }
+        .card { background: #f9f9f9; padding: 15px; border-radius: 8px; margin-bottom: 20px; border: 1px solid #ddd; }
+        .status-ok { color: green; font-weight: bold; }
+        .timestamp { color: #666; font-size: 0.9em; }
+    </style>
+</head>
+<body>
+    <h1>🌿 Plant Watering Automation</h1>
+
+    <div class="card">
+        <h2>System Status</h2>
+        <p>Status: <span class="status-ok">● Running</span></p>
+        <p><strong>Configuration:</strong></p>
+        <ul>
+            <li>Moisture Threshold: {{ config.moisture_threshold }}%</li>
+            <li>Rain Threshold: {{ config.rain_threshold }}%</li>
+            <li>Watering Duration: {{ config.watering_duration }}s</li>
+        </ul>
+        <button class="btn" onclick="triggerCheck()">💧 Trigger Manual Check</button>
+        <p id="trigger-msg" style="margin-top: 10px; color: blue;"></p>
+    </div>
+
+    <h2>Recent Sensor Readings</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Time</th>
+                <th>Moisture (%)</th>
+                <th>Temperature (°C)</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for reading in readings %}
+            <tr>
+                <td class="timestamp">{{ reading.timestamp }}</td>
+                <td>{{ reading.moisture }}</td>
+                <td>{{ reading.temperature if reading.temperature else '-' }}</td>
+            </tr>
+            {% else %}
+            <tr><td colspan="3">No readings recorded yet.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <h2>Recent Actions</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Time</th>
+                <th>Action</th>
+                <th>Details</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for action in actions %}
+            <tr>
+                <td class="timestamp">{{ action.timestamp }}</td>
+                <td><strong>{{ action.action }}</strong></td>
+                <td>{{ action.details }}</td>
+            </tr>
+            {% else %}
+            <tr><td colspan="3">No actions recorded yet.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <script>
+        async function triggerCheck() {
+            const msgEl = document.getElementById('trigger-msg');
+            msgEl.textContent = "Triggering check...";
+            try {
+                const response = await fetch('/trigger', { method: 'POST' });
+                const result = await response.json();
+                if (result.status === 'success') {
+                    msgEl.textContent = "Check triggered successfully! Refresh page to see results.";
+                    msgEl.style.color = "green";
+                    setTimeout(() => location.reload(), 2000);
+                } else {
+                    msgEl.textContent = "Error: " + result.message;
+                    msgEl.style.color = "red";
+                }
+            } catch (error) {
+                msgEl.textContent = "Network error.";
+                msgEl.style.color = "red";
+            }
+        }
+    </script>
+</body>
+</html>
