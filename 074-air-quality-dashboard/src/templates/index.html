@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Air Quality Dashboard</title>
+    <style>
+        body { font-family: sans-serif; max-width: 800px; margin: 0 auto; padding: 20px; background-color: #f4f4f9; }
+        .card { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); margin-bottom: 20px; }
+        .metric { display: flex; justify-content: space-between; margin-bottom: 10px; border-bottom: 1px solid #eee; padding-bottom: 5px; }
+        .metric:last-child { border-bottom: none; }
+        .label { font-weight: bold; color: #555; }
+        .value { font-weight: bold; }
+        .health-Good { color: green; }
+        .health-Moderate { color: orange; }
+        .health-Unhealthy { color: red; }
+        .health-Hazardous { color: purple; }
+        .alert { background-color: #ffebee; color: #c62828; padding: 10px; border-radius: 4px; margin-bottom: 10px; border: 1px solid #ef9a9a; }
+        .recommendation { background-color: #e8f5e9; color: #2e7d32; padding: 10px; border-radius: 4px; margin-bottom: 5px; border: 1px solid #a5d6a7; }
+        h1 { color: #333; }
+        h2 { color: #444; margin-top: 0; }
+    </style>
+    <meta http-equiv="refresh" content="30">
+</head>
+<body>
+    <h1>Air Quality Dashboard</h1>
+
+    {% if alerts %}
+    <div class="card" style="border-left: 5px solid #c62828;">
+        <h2>Alerts</h2>
+        {% for alert in alerts %}
+            <div class="alert">⚠️ {{ alert }}</div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <div class="card">
+        <h2>Current Status</h2>
+        <div class="metric">
+            <span class="label">Overall Health</span>
+            <span class="value health-{{ health_level }}">{{ health_level }}</span>
+        </div>
+        <div class="metric">
+            <span class="label">PM2.5</span>
+            <span class="value">{{ "%.1f"|format(avg_pm25) if avg_pm25 is not none else "N/A" }} µg/m³</span>
+        </div>
+        <div class="metric">
+            <span class="label">CO2</span>
+            <span class="value">{{ "%.0f"|format(avg_co2) if avg_co2 is not none else "N/A" }} ppm</span>
+        </div>
+        <div class="metric">
+            <span class="label">VOC</span>
+            <span class="value">{{ "%.0f"|format(avg_voc) if avg_voc is not none else "N/A" }} ppb</span>
+        </div>
+        <div class="metric">
+            <span class="label">Temperature</span>
+            <span class="value">{{ "%.1f"|format(avg_temp) if avg_temp is not none else "N/A" }} °C</span>
+        </div>
+        <div class="metric">
+            <span class="label">Humidity</span>
+            <span class="value">{{ "%.0f"|format(avg_hum) if avg_hum is not none else "N/A" }} %</span>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>Recommendations</h2>
+        {% for rec in recommendations %}
+            <div class="recommendation">💡 {{ rec }}</div>
+        {% endfor %}
+    </div>
+
+    <p style="text-align: center; color: #888; font-size: 0.8em;">Auto-refreshes every 30 seconds</p>
+</body>
+</html>

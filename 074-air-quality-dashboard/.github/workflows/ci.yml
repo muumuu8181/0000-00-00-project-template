@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - '074-air-quality-dashboard/**'
+  pull_request:
+    branches: [ main ]
+    paths:
+      - '074-air-quality-dashboard/**'
+
+defaults:
+  run:
+    working-directory: ./074-air-quality-dashboard
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: "3.10"
+
+    - name: Install dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install aiohttp pytest pytest-asyncio pytest-aiohttp ruff black mypy python-dotenv Jinja2
+
+    - name: Run lint
+      run: |
+        python -m ruff check .
+        python -m mypy .
+
+    - name: Run tests
+      run: |
+        python -m pytest
