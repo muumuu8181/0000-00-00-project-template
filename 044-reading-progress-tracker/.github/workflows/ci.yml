@@ -1,0 +1,41 @@
+name: CI - Reading Progress Tracker
+
+on:
+  push:
+    paths:
+      - '044-reading-progress-tracker/**'
+      - '.github/workflows/ci.yml'
+  pull_request:
+    paths:
+      - '044-reading-progress-tracker/**'
+      - '.github/workflows/ci.yml'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: 044-reading-progress-tracker
+
+    steps:
+    - uses: actions/checkout@v4
+
+    - name: Use Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: '20.x'
+        cache: 'npm'
+        cache-dependency-path: 044-reading-progress-tracker/package-lock.json
+
+    - name: Install dependencies
+      run: npm ci
+
+    - name: Lint
+      run: npm run lint
+
+    - name: Build
+      run: npm run build
+
+    - name: Test
+      run: npm test

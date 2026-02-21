@@ -1,0 +1,26 @@
+.reading-progress-wrapper {
+    margin: 1rem 0;
+    font-family: var(--font-ui, sans-serif);
+}
+
+.reading-progress-container {
+    width: 100%;
+    background-color: var(--background-modifier-border, #e0e0e0);
+    border-radius: 4px;
+    height: 12px;
+    overflow: hidden;
+    position: relative;
+}
+
+.reading-progress-bar {
+    height: 100%;
+    background-color: var(--interactive-accent, #7b68ee);
+    transition: width 0.3s ease;
+}
+
+.reading-progress-text {
+    font-size: 0.85em;
+    color: var(--text-muted, #888);
+    margin-top: 4px;
+    text-align: right;
+}
