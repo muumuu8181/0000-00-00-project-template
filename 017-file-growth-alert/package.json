@@ -1,0 +1,53 @@
+{
+  "name": "file-growth-alert",
+  "displayName": "File Growth Alert",
+  "description": "Alerts when a file grows beyond a configured threshold.",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "configuration": {
+      "title": "File Growth Alert",
+      "properties": {
+        "fileGrowthAlert.maxHistorySize": {
+          "type": "number",
+          "default": 10,
+          "description": "Maximum number of file size entries to keep in history."
+        },
+        "fileGrowthAlert.growthThreshold": {
+          "type": "number",
+          "default": 1024,
+          "description": "Threshold in bytes to trigger a growth alert."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "lint": "eslint src --ext ts",
+    "test": "mocha -r ts-node/register --project tsconfig.test.json tests/**/*.test.ts"
+  },
+  "devDependencies": {
+    "@types/chai": "^4.3.5",
+    "@types/mocha": "^10.0.1",
+    "@types/node": "18.x",
+    "@types/vscode": "^1.80.0",
+    "@typescript-eslint/eslint-plugin": "^6.4.0",
+    "@typescript-eslint/parser": "^6.4.0",
+    "chai": "^4.3.7",
+    "eslint": "^8.47.0",
+    "mocha": "^10.2.0",
+    "prettier": "^3.0.0",
+    "ts-node": "^10.9.1",
+    "typescript": "^5.1.6"
+  }
+}
