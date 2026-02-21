@@ -1,0 +1,13 @@
+# Core
+tiktoken
+anthropic
+click
+rich
+python-dotenv
+
+# Dev
+pytest
+pytest-mock
+ruff
+mypy
+httpx
