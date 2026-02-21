@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reading Time Settings</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Reading Time Settings</h1>
+    <div class="field">
+      <label for="wpm">Words Per Minute (WPM)</label>
+      <input type="number" id="wpm" min="50" max="1000" step="10" placeholder="200">
+    </div>
+    <div class="actions">
+      <button id="save">Save Settings</button>
+      <span id="status"></span>
+    </div>
+    <p class="info">Average reading speed is about 200-250 WPM.</p>
+  </div>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>
