@@ -1,0 +1,38 @@
+{
+  "name": "obsidian-smart-link-suggester",
+  "version": "1.0.0",
+  "description": "Suggest relevant internal wiki-links while typing based on semantic similarity and graph proximity.",
+  "main": "main.js",
+  "scripts": {
+    "dev": "vite build --watch",
+    "build": "vite build",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "eslint . --ext .ts",
+    "lint:fix": "eslint . --ext .ts --fix",
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": [
+    "obsidian",
+    "obsidian-plugin",
+    "tfidf",
+    "similarity"
+  ],
+  "author": "Jules",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@typescript-eslint/eslint-plugin": "^6.0.0",
+    "@typescript-eslint/parser": "^6.0.0",
+    "builtin-modules": "^3.3.0",
+    "eslint": "^8.45.0",
+    "eslint-config-prettier": "^8.8.0",
+    "jsdom": "^28.1.0",
+    "obsidian": "^1.4.0",
+    "prettier": "^3.0.0",
+    "tslib": "^2.6.0",
+    "typescript": "^5.1.0",
+    "vite": "^4.4.0",
+    "vitest": "^0.33.0"
+  }
+}

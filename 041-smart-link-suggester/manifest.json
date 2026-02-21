@@ -1,0 +1,10 @@
+{
+  "id": "smart-link-suggester",
+  "name": "Smart Link Suggester",
+  "version": "1.0.0",
+  "minAppVersion": "0.15.0",
+  "description": "Suggest relevant internal wiki-links while typing based on semantic similarity and graph proximity.",
+  "author": "Jules",
+  "authorUrl": "https://github.com/Jules",
+  "isDesktopOnly": false
+}
