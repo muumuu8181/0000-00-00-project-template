@@ -1,0 +1,11 @@
+click
+rich
+openai
+anthropic
+jinja2
+pytest
+ruff
+black
+mypy
+types-requests
+pytest-mock
