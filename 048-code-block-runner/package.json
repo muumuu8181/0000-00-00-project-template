@@ -1,0 +1,29 @@
+{
+  "name": "code-block-runner",
+  "version": "1.0.0",
+  "description": "Execute code blocks inside Obsidian notes",
+  "main": "main.js",
+  "scripts": {
+    "dev": "node esbuild.config.mjs",
+    "build": "tsc -noEmit -skipLibCheck && node esbuild.config.mjs production",
+    "test": "vitest run",
+    "lint": "eslint . --ext .ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": ["obsidian", "plugin", "code-runner"],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^16.11.6",
+    "@types/react": "^16.9.0",
+    "@typescript-eslint/eslint-plugin": "^5.2.0",
+    "@typescript-eslint/parser": "^5.2.0",
+    "builtin-modules": "^3.3.0",
+    "esbuild": "^0.24.0",
+    "eslint": "^8.2.0",
+    "obsidian": "^1.7.0",
+    "tslib": "2.3.1",
+    "typescript": "^5.0.0",
+    "vitest": "^0.34.0"
+  }
+}
