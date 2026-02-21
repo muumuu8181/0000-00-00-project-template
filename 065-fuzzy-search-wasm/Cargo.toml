@@ -1,0 +1,19 @@
+[package]
+name = "fuzzy-search-wasm"
+version = "0.1.0"
+authors = ["Jules"]
+edition = "2021"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+wasm-bindgen = "0.2"
+aho-corasick = "1.1"
+nucleo-matcher = "0.3"
+serde = { version = "1.0", features = ["derive"] }
+serde-wasm-bindgen = "0.6"
+console_error_panic_hook = "0.1"
+
+[dev-dependencies]
+wasm-bindgen-test = "0.3"
