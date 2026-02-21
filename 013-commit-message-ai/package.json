@@ -1,0 +1,69 @@
+{
+  "name": "commit-message-ai",
+  "displayName": "Commit Message AI",
+  "description": "Generate conventional commit messages from staged git diffs using an LLM.",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "commit-message-ai.generate",
+        "title": "Generate Commit Message (AI)"
+      }
+    ],
+    "configuration": {
+      "title": "Commit Message AI",
+      "properties": {
+        "commitMessageAi.openaiApiKey": {
+          "type": "string",
+          "default": "",
+          "description": "OpenAI API Key"
+        },
+        "commitMessageAi.model": {
+          "type": "string",
+          "default": "gpt-3.5-turbo",
+          "description": "OpenAI Model to use"
+        },
+        "commitMessageAi.template": {
+          "type": "string",
+          "default": "Generate a concise conventional commit message for the following diff.",
+          "description": "Custom prompt template for commit message generation."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src --ext ts",
+    "test": "mocha -r ts-node/register 'tests/**/*.test.ts'"
+  },
+  "devDependencies": {
+    "@types/chai": "^4.3.5",
+    "@types/mocha": "^10.0.1",
+    "@types/node": "16.x",
+    "@types/sinon": "^10.0.15",
+    "@types/vscode": "^1.75.0",
+    "@typescript-eslint/eslint-plugin": "^5.59.1",
+    "@typescript-eslint/parser": "^5.59.1",
+    "chai": "^4.3.7",
+    "eslint": "^8.39.0",
+    "mocha": "^10.2.0",
+    "sinon": "^15.0.4",
+    "ts-node": "^10.9.1",
+    "typescript": "^5.0.4"
+  },
+  "dependencies": {
+    "openai": "^3.2.1",
+    "simple-git": "^3.19.0"
+  }
+}
