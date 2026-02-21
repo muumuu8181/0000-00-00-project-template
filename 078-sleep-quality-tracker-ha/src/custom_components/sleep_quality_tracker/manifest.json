@@ -1,0 +1,15 @@
+{
+  "domain": "sleep_quality_tracker",
+  "name": "Sleep Quality Tracker",
+  "version": "1.0.0",
+  "documentation": "https://github.com/jules/078-sleep-quality-tracker-ha",
+  "requirements": [
+    "aiohttp>=3.9.0"
+  ],
+  "codeowners": [
+    "@jules"
+  ],
+  "config_flow": true,
+  "dependencies": [],
+  "iot_class": "cloud_polling"
+}
