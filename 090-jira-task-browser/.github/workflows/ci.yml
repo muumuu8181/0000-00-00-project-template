@@ -1,0 +1,40 @@
+name: CI (090-jira-task-browser)
+
+on:
+  push:
+    paths:
+      - '090-jira-task-browser/**'
+  pull_request:
+    paths:
+      - '090-jira-task-browser/**'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node-version: [18.x]
+
+    steps:
+    - uses: actions/checkout@v3
+
+    - name: Use Node.js ${{ matrix.node-version }}
+      uses: actions/setup-node@v3
+      with:
+        node-version: ${{ matrix.node-version }}
+
+    - name: Install dependencies
+      working-directory: ./090-jira-task-browser
+      run: npm install
+
+    - name: Lint
+      working-directory: ./090-jira-task-browser
+      run: npm run lint
+
+    - name: Typecheck
+      working-directory: ./090-jira-task-browser
+      run: npx tsc --noEmit
+
+    - name: Test
+      working-directory: ./090-jira-task-browser
+      run: npm test
