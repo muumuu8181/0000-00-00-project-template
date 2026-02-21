@@ -1,0 +1,40 @@
+{
+  "name": "obsidian-pomodoro-timer",
+  "version": "1.0.0",
+  "description": "Built-in Pomodoro timer in the Obsidian status bar",
+  "main": "main.js",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && npm run build:plugin && npm run build:demo",
+    "build:plugin": "node esbuild.config.mjs production",
+    "build:demo": "vite build",
+    "test": "vitest run",
+    "lint": "eslint src/**/*.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": [
+    "obsidian",
+    "obsidian-plugin",
+    "pomodoro"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@typescript-eslint/eslint-plugin": "^6.19.0",
+    "@typescript-eslint/parser": "^6.19.0",
+    "builtin-modules": "^5.0.0",
+    "esbuild": "^0.27.3",
+    "eslint": "^8.56.0",
+    "eslint-config-prettier": "^9.1.0",
+    "obsidian": "latest",
+    "prettier": "^3.2.4",
+    "tslib": "2.6.2",
+    "typescript": "^5.3.3",
+    "vite": "^5.0.12",
+    "vitest": "^1.2.1"
+  },
+  "dependencies": {
+    "moment": "^2.29.4"
+  }
+}
