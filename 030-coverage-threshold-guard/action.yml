@@ -1,0 +1,25 @@
+name: 'Coverage Threshold Guard'
+description: 'Fail CI if coverage drops below threshold'
+inputs:
+  coverage_file:
+    description: 'Path to lcov file'
+    required: true
+  threshold:
+    description: 'Coverage threshold'
+    required: true
+  token:
+    description: 'GitHub Token'
+    required: true
+  previous_coverage:
+    description: 'Previous coverage percentage'
+    required: false
+outputs:
+  coverage:
+    description: 'Current coverage percentage'
+  delta:
+    description: 'Coverage delta'
+  success:
+    description: 'Success status (true/false)'
+runs:
+  using: 'node20'
+  main: 'dist/index.js'

@@ -1,0 +1,31 @@
+name: CI (030-coverage-threshold-guard)
+
+on:
+  push:
+    paths:
+      - '030-coverage-threshold-guard/**'
+  pull_request:
+    paths:
+      - '030-coverage-threshold-guard/**'
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: 030-coverage-threshold-guard
+
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Install
+        run: make install
+      - name: Lint
+        run: make lint
+      - name: Build
+        run: make build
+      - name: Test
+        run: make test
