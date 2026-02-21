@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Image Optimizer WASM</title>
+    <style>
+      body { font-family: system-ui, sans-serif; max-width: 800px; margin: 0 auto; padding: 20px; }
+      .controls { display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; border: 1px solid #ccc; padding: 20px; border-radius: 8px; }
+      label { display: flex; gap: 10px; align-items: center; }
+      #preview img { max-width: 100%; border: 1px solid #ddd; margin-top: 10px; }
+      button { padding: 10px; background: #007bff; color: white; border: none; border-radius: 4px; cursor: pointer; }
+      button:disabled { background: #ccc; }
+      .error { color: red; }
+    </style>
+  </head>
+  <body>
+    <div id="app">
+      <h1>Image Optimizer (WASM)</h1>
+      <p>Resize, compress, and convert images entirely in your browser using Rust & WebAssembly.</p>
+
+      <div class="controls">
+        <label>
+          Select Image:
+          <input type="file" id="fileInput" accept="image/*" />
+        </label>
+
+        <label>
+          Format:
+          <select id="formatSelect">
+            <option value="png">PNG</option>
+            <option value="jpeg" selected>JPEG</option>
+            <option value="webp">WebP</option>
+          </select>
+        </label>
+
+        <label>
+          Width (px): <input type="number" id="widthInput" placeholder="Original" min="1" />
+        </label>
+
+        <label>
+          Height (px): <input type="number" id="heightInput" placeholder="Original" min="1" />
+        </label>
+
+        <label>
+          Quality (1-100):
+          <input type="range" id="qualityInput" min="1" max="100" value="80" />
+          <span id="qualityValue">80</span>
+        </label>
+
+        <button id="processBtn" disabled>Process Image</button>
+      </div>
+
+      <div id="preview">
+        <h3>Result</h3>
+        <p id="status">Waiting for input...</p>
+        <img id="resultImage" style="display:none" />
+        <br/>
+        <a id="downloadLink" style="display:none" download="optimized-image">Download Optimized Image</a>
+      </div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
