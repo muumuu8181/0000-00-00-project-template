@@ -1,0 +1,42 @@
+name: CI (Bundle Size Reporter)
+
+on:
+  push:
+    paths:
+      - '022-bundle-size-reporter/**'
+  pull_request:
+    paths:
+      - '022-bundle-size-reporter/**'
+
+defaults:
+  run:
+    working-directory: 022-bundle-size-reporter
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+          cache-dependency-path: '022-bundle-size-reporter/package-lock.json'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Typecheck
+        run: npm run check-types
+
+      - name: Test
+        run: npm test
+
+      - name: Build
+        run: npm run build
