@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "JSON Response Beautifier",
+  "version": "1.0.0",
+  "description": "Automatically format JSON and XML responses with syntax highlighting, search, and copy path.",
+  "permissions": [],
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}
