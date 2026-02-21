@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSS Dark Mode Injector Demo</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      margin: 0;
+      padding: 40px;
+      line-height: 1.6;
+      background-color: #f0f0f0;
+      color: #333;
+    }
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      background: white;
+      padding: 40px;
+      border-radius: 12px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+    h1 { margin-top: 0; color: #111; }
+    .card {
+      border: 1px solid #ddd;
+      padding: 20px;
+      margin: 20px 0;
+      border-radius: 8px;
+      background: #fafafa;
+    }
+    img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 4px;
+      display: block;
+      margin: 10px 0;
+    }
+    button {
+      padding: 12px 24px;
+      font-size: 16px;
+      cursor: pointer;
+      background: #007bff;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      transition: background 0.2s;
+    }
+    button:hover {
+      background: #0056b3;
+    }
+    .note {
+      font-size: 0.9em;
+      color: #666;
+      font-style: italic;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>CSS Dark Mode Injector Demo</h1>
+    <p>This page represents a typical "light mode" website that lacks a native dark theme.</p>
+
+    <div class="card">
+      <h2>Text Content</h2>
+      <p>This text should be light on a dark background when the injector is active.</p>
+      <p class="note">Notice how the background becomes dark and text becomes light.</p>
+    </div>
+
+    <div class="card">
+      <h2>Media Preservation</h2>
+      <p>Images and videos should maintain their original colors (not be inverted).</p>
+      <!-- Using a placeholder image with specific colors to verify inversion -->
+      <img src="https://via.placeholder.com/600x200/0000FF/FFFFFF?text=Blue+Background+Should+Stay+Blue" alt="Color Test Image">
+    </div>
+
+    <div class="actions">
+      <button id="toggle-btn">Toggle Dark Mode</button>
+    </div>
+  </div>
+
+  <script type="module" src="/src/index.ts"></script>
+  <script>
+    // Wait for the module to load and expose the manager
+    document.getElementById('toggle-btn').addEventListener('click', () => {
+      if (window.darkModeManager) {
+        window.darkModeManager.toggle();
+        console.log('Toggled dark mode');
+      } else {
+        console.error('Dark Mode Manager not yet loaded');
+      }
+    });
+  </script>
+</body>
+</html>
