@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Text Diff Wasm Demo</title>
+</head>
+<body>
+    <h1>Text Diff Wasm Demo</h1>
+    <div style="display: flex; gap: 10px;">
+        <textarea id="old" rows="10" cols="40">The quick brown fox jumps over the lazy dog.</textarea>
+        <textarea id="new" rows="10" cols="40">The quick brown fox jumps over the lazy doge.</textarea>
+    </div>
+    <button id="compare">Compare</button>
+    <h3>Result:</h3>
+    <pre id="output"></pre>
+    <script type="module" src="/index.js"></script>
+</body>
+</html>

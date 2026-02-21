@@ -1,0 +1,47 @@
+name: Text Diff Wasm CI
+
+on:
+  push:
+    paths:
+      - '068-text-diff-wasm/**'
+  pull_request:
+    paths:
+      - '068-text-diff-wasm/**'
+
+defaults:
+  run:
+    working-directory: 068-text-diff-wasm
+
+jobs:
+  test:
+    name: Test and Lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: stable
+          components: clippy, rustfmt
+
+      - name: Install wasm-pack
+        run: curl https://rustwasm.github.io/wasm-pack/installer/init.sh -sSf | sh
+
+      - name: Cache Cargo dependencies
+        uses: actions/cache@v3
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            068-text-diff-wasm/target
+          key: ${{ runner.os }}-cargo-${{ hashFiles('068-text-diff-wasm/Cargo.lock') }}
+
+      - name: Lint
+        run: make lint
+
+      - name: Test
+        run: make test
+
+      - name: Build
+        run: make build
