@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>QR Code Generator WASM</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; }
+        .controls { display: flex; flex-direction: column; gap: 10px; max-width: 400px; margin-bottom: 20px; }
+        .output { border: 1px solid #ccc; padding: 10px; min-height: 200px; display: flex; align-items: center; justify-content: center; overflow: auto; }
+        label { display: flex; justify-content: space-between; }
+        input[type="number"] { width: 60px; }
+    </style>
+</head>
+<body>
+    <h1>QR Code Generator (WASM)</h1>
+    <div class="controls">
+        <label>Text: <input type="text" id="text" value="Hello Rust!"></label>
+        <label>ECC Level:
+            <select id="ecc">
+                <option value="L">L</option>
+                <option value="M" selected>M</option>
+                <option value="Q">Q</option>
+                <option value="H">H</option>
+            </select>
+        </label>
+        <label>Micro QR: <input type="checkbox" id="micro"></label>
+        <label>Size (px): <input type="number" id="width" value="256"></label>
+        <label>Margin: <input type="number" id="margin" value="4"></label>
+        <label>Foreground: <input type="color" id="fg" value="#000000"></label>
+        <label>Background: <input type="color" id="bg" value="#ffffff"></label>
+
+        <button id="btn-svg">Generate SVG</button>
+        <button id="btn-png">Generate PNG</button>
+        <button id="btn-matrix">Generate Matrix (Custom Modules)</button>
+    </div>
+
+    <div id="result" class="output"></div>
+
+    <script type="module">
+        import init, { QrOptions, generate_qr_svg, generate_qr_png, generate_qr_matrix } from './pkg/qrcode_generator_wasm.js';
+
+        async function run() {
+            await init();
+
+            function getOptions() {
+                const opts = new QrOptions();
+                opts.ecc_level = document.getElementById('ecc').value;
+                opts.is_micro = document.getElementById('micro').checked;
+                opts.width = parseInt(document.getElementById('width').value, 10);
+                opts.margin = parseInt(document.getElementById('margin').value, 10);
+                opts.fg_color = document.getElementById('fg').value;
+                opts.bg_color = document.getElementById('bg').value;
+                return opts;
+            }
+
+            document.getElementById('btn-svg').addEventListener('click', () => {
+                const text = document.getElementById('text').value;
+                const opts = getOptions();
+                try {
+                    const svg = generate_qr_svg(text, opts);
+                    document.getElementById('result').innerHTML = svg;
+                } catch (e) {
+                    alert('Error: ' + e);
+                    console.error(e);
+                }
+            });
+
+            document.getElementById('btn-png').addEventListener('click', () => {
+                const text = document.getElementById('text').value;
+                const opts = getOptions();
+                try {
+                    const pngBytes = generate_qr_png(text, opts);
+                    const blob = new Blob([pngBytes], { type: 'image/png' });
+                    const url = URL.createObjectURL(blob);
+                    const img = document.createElement('img');
+                    img.src = url;
+                    document.getElementById('result').innerHTML = '';
+                    document.getElementById('result').appendChild(img);
+                } catch (e) {
+                    alert('Error: ' + e);
+                    console.error(e);
+                }
+            });
+
+            document.getElementById('btn-matrix').addEventListener('click', () => {
+                const text = document.getElementById('text').value;
+                const opts = getOptions();
+                try {
+                    const matrix = generate_qr_matrix(text, opts);
+                    console.log("QR Matrix:", matrix);
+
+                    // Render custom modules (e.g. rounded dots)
+                    let html = `<div style="display: grid; grid-template-columns: repeat(${matrix.length}, 10px); gap: 1px; background: #eee; padding: 10px;">`;
+                    for(let row of matrix) {
+                        for(let isDark of row) {
+                            html += `<div style="width:10px; height:10px; background:${isDark ? opts.fg_color : opts.bg_color}; border-radius: 50%;"></div>`;
+                        }
+                    }
+                    html += '</div>';
+                    document.getElementById('result').innerHTML = html;
+                } catch (e) {
+                    alert('Error: ' + e);
+                    console.error(e);
+                }
+            });
+        }
+
+        run();
+    </script>
+</body>
+</html>
