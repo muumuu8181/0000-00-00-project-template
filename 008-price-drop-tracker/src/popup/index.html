@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Price Drop Tracker</title>
+  <style>
+    body { width: 350px; padding: 15px; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    h2 { margin-top: 0; font-size: 18px; }
+    .product-list { list-style: none; padding: 0; margin: 0; }
+    .product-item { border-bottom: 1px solid #eee; padding: 10px 0; display: flex; justify-content: space-between; align-items: center; }
+    .product-info { flex: 1; margin-right: 10px; overflow: hidden; }
+    .product-title { font-weight: 600; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; margin-bottom: 4px; }
+    .product-price { color: #2e7d32; font-size: 13px; font-weight: 500; }
+    .delete-btn { color: #d32f2f; cursor: pointer; background: none; border: none; font-size: 16px; padding: 4px 8px; border-radius: 4px; transition: background 0.2s; }
+    .delete-btn:hover { background: #ffebee; }
+    .empty-state { color: #666; text-align: center; margin-top: 20px; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <h2>Tracked Items</h2>
+  <ul id="product-list" class="product-list"></ul>
+  <script type="module" src="./index.ts"></script>
+</body>
+</html>
