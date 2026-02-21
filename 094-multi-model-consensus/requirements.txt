@@ -1,0 +1,11 @@
+openai
+anthropic
+google-generativeai
+rich
+click
+python-dotenv
+pytest
+pytest-asyncio
+ruff
+black
+mypy
