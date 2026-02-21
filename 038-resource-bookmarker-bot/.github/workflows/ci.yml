@@ -1,0 +1,49 @@
+name: CI
+
+on:
+  push:
+    paths:
+      - '038-resource-bookmarker-bot/**'
+  pull_request:
+    paths:
+      - '038-resource-bookmarker-bot/**'
+
+defaults:
+  run:
+    working-directory: ./038-resource-bookmarker-bot
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.11", "3.12"]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: |
+          pip install -r requirements.txt
+
+      - name: Lint with Ruff
+        run: |
+          ruff check .
+
+      - name: Check formatting with Black
+        run: |
+          black --check .
+
+      - name: Type check with Mypy
+        run: |
+          mypy src/ tests/
+
+      - name: Run tests
+        run: |
+          pytest tests/
