@@ -1,0 +1,13 @@
+{
+  "name": "077-grocery-reminder-automation",
+  "version": "1.0.0",
+  "description": "Grocery Inventory Management Panel",
+  "scripts": {
+    "start": "make dev",
+    "test": "make test",
+    "lint": "make lint"
+  },
+  "keywords": ["home-assistant", "inventory", "nfc"],
+  "author": "",
+  "license": "MIT"
+}

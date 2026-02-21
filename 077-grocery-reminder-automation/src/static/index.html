@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grocery Reminder</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .low-stock {
+            @apply border-red-500 bg-red-50;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 min-h-screen p-4">
+    <div class="max-w-2xl mx-auto">
+        <header class="mb-6 flex justify-between items-center">
+            <h1 class="text-3xl font-bold text-gray-800">Pantry Inventory</h1>
+            <div class="flex gap-2">
+                <button id="shopping-list-btn" class="bg-yellow-500 text-white px-4 py-2 rounded-lg hover:bg-yellow-600 transition relative">
+                    Shopping List
+                    <span id="shopping-count" class="hidden absolute -top-2 -right-2 bg-red-600 text-white text-xs rounded-full px-2 py-1">0</span>
+                </button>
+                <button id="add-btn" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition">
+                    + Add Item
+                </button>
+            </div>
+        </header>
+
+        <div id="shopping-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden flex items-center justify-center z-50">
+            <div class="bg-white p-6 rounded-lg w-full max-w-md shadow-xl max-h-[80vh] overflow-y-auto">
+                <div class="flex justify-between items-center mb-4">
+                    <h2 class="text-xl font-bold">Shopping List</h2>
+                    <button id="close-shopping" class="text-gray-500 hover:text-gray-700">✕</button>
+                </div>
+                <div id="shopping-list-content" class="space-y-2">
+                    <!-- Shopping list items -->
+                </div>
+                <div class="mt-4 text-right">
+                    <button id="print-list" class="bg-gray-200 text-gray-800 px-3 py-1 rounded text-sm hover:bg-gray-300">Print</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="add-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden flex items-center justify-center">
+            <div class="bg-white p-6 rounded-lg w-full max-w-md shadow-xl">
+                <h2 class="text-xl font-bold mb-4">Add New Item</h2>
+                <form id="add-form" class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700">Name</label>
+                        <input type="text" name="name" required class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700">Quantity</label>
+                        <input type="number" name="quantity" value="1" min="0" required class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700">Low Stock Threshold</label>
+                        <input type="number" name="threshold" value="1" min="0" required class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700">NFC Tag ID (Optional)</label>
+                        <input type="text" name="nfc_tag_id" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2">
+                    </div>
+                    <div class="flex justify-end gap-2 mt-4">
+                        <button type="button" id="cancel-add" class="bg-gray-200 text-gray-800 px-4 py-2 rounded hover:bg-gray-300">Cancel</button>
+                        <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">Save</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div id="item-list" class="grid gap-4">
+            <!-- Items will be injected here -->
+        </div>
+
+        <!-- Simulate NFC Scan Area -->
+        <div class="mt-8 p-4 bg-white rounded-lg shadow border border-dashed border-gray-400">
+            <h3 class="text-lg font-semibold mb-2">Simulate NFC Scan</h3>
+            <div class="flex gap-2">
+                <input type="text" id="scan-input" placeholder="Enter Tag ID" class="flex-1 border border-gray-300 rounded p-2">
+                <button id="scan-inc" class="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700">+1</button>
+                <button id="scan-dec" class="bg-orange-600 text-white px-4 py-2 rounded hover:bg-orange-700">-1</button>
+            </div>
+            <div id="scan-message" class="mt-2 text-sm text-gray-600"></div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
