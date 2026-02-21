@@ -1,0 +1,45 @@
+{
+  "name": "snippet-quick-launcher",
+  "title": "Snippet Quick Launcher",
+  "description": "Search and insert code snippets from a local JSON library.",
+  "icon": "command-icon.png",
+  "author": "user",
+  "license": "MIT",
+  "commands": [
+    {
+      "name": "index",
+      "title": "Search Snippets",
+      "subtitle": "Quick Launcher",
+      "description": "Search and insert snippets",
+      "mode": "view"
+    }
+  ],
+  "dependencies": {
+    "@raycast/api": "^1.79.0",
+    "@raycast/utils": "^1.16.0",
+    "react": "^18.3.1"
+  },
+  "overrides": {
+    "@types/react": "18.3.3"
+  },
+  "devDependencies": {
+    "@types/node": "20.8.10",
+    "@types/react": "18.3.3",
+    "@typescript-eslint/eslint-plugin": "^7.1.0",
+    "@typescript-eslint/parser": "^7.1.0",
+    "eslint": "^8.57.0",
+    "eslint-config-prettier": "^9.1.0",
+    "prettier": "^3.2.5",
+    "typescript": "^5.4.5",
+    "vitest": "^1.6.0"
+  },
+  "scripts": {
+    "build": "ray build -e dist",
+    "dev": "ray develop",
+    "fix-lint": "ray lint --fix",
+    "lint": "ray lint",
+    "postinstall": "rm -rf node_modules/@raycast/api/node_modules/@types/react",
+    "publish": "npx @raycast/api@latest publish",
+    "test": "vitest run"
+  }
+}
