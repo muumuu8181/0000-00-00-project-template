@@ -1,0 +1,17 @@
+fastapi
+uvicorn
+websockets
+langchain
+langchain-community
+langchain-openai
+sqlalchemy
+aiosqlite
+rich
+ruff
+black
+mypy
+pytest
+pytest-asyncio
+httpx
+python-dotenv
+greenlet

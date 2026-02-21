@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chain Debugger</title>
+    <style>
+        body { font-family: monospace; padding: 20px; background: #f0f0f0; }
+        .container { max-width: 800px; margin: 0 auto; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .input-group { display: flex; gap: 10px; margin-bottom: 20px; }
+        input[type="text"] { flex: 1; padding: 10px; font-family: monospace; border: 1px solid #ccc; border-radius: 4px; }
+        button { padding: 10px 20px; cursor: pointer; background: #007bff; color: white; border: none; border-radius: 4px; }
+        button:hover { background: #0056b3; }
+
+        .step { margin-left: 20px; border-left: 2px solid #ddd; padding-left: 10px; margin-bottom: 10px; }
+        .step.llm { border-color: #28a745; }
+        .step.tool { border-color: #ffc107; }
+        .step.chain { border-color: #17a2b8; }
+
+        .step-header { display: flex; justify-content: space-between; align-items: center; background: #fafafa; padding: 5px; cursor: pointer; }
+        .step-title { font-weight: bold; }
+        .step-status { font-size: 0.8em; padding: 2px 6px; border-radius: 4px; }
+        .status-running { background: #e2e3e5; color: #383d41; }
+        .status-completed { background: #d4edda; color: #155724; }
+        .status-failed { background: #f8d7da; color: #721c24; }
+
+        .step-details { display: none; padding: 10px; background: #fff; border: 1px solid #eee; overflow-x: auto; }
+        .step-details.open { display: block; }
+
+        pre { margin: 0; white-space: pre-wrap; word-break: break-all; background: #f8f9fa; padding: 5px; border-radius: 4px; }
+        .timestamp { color: #888; font-size: 0.8em; margin-top: 5px; }
+
+        #history { margin-top: 30px; border-top: 1px solid #eee; padding-top: 20px; }
+        .session-item { padding: 10px; border-bottom: 1px solid #eee; cursor: pointer; display: flex; justify-content: space-between; }
+        .session-item:hover { background: #f9f9f9; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Chain of Thought Debugger</h1>
+
+        <div class="input-group">
+            <input type="text" id="prompt" placeholder="Ask something..." value="How do I debug async python?">
+            <button onclick="runChain()">Run</button>
+        </div>
+
+        <div id="active-session">
+            <h3>Current Session: <span id="current-session-id">-</span> <span id="current-status" class="step-status status-running" style="display:none">Running</span></h3>
+            <div id="steps-container"></div>
+        </div>
+
+        <div id="history">
+            <h3>History</h3>
+            <div id="history-list">Loading...</div>
+        </div>
+    </div>
+
+    <script>
+        const wsProtocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
+        const ws = new WebSocket(`${wsProtocol}//${location.host}/ws`);
+        let currentSessionId = null;
+
+        function escapeHtml(text) {
+            if (typeof text !== 'string') return text;
+            return text
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+
+        ws.onopen = () => console.log("Connected to WS");
+        ws.onmessage = (event) => {
+            const data = JSON.parse(event.data);
+
+            if (data.type === 'step_start') {
+                if (data.session_id === currentSessionId) {
+                    addStep(data.step);
+                }
+            } else if (data.type === 'step_end') {
+                if (data.session_id === currentSessionId) {
+                    updateStep(data.step);
+                }
+            } else if (data.type === 'session_update') {
+                if (data.session_id === currentSessionId) {
+                    document.getElementById('current-status').textContent = data.status;
+                    document.getElementById('current-status').className = `step-status status-${escapeHtml(data.status)}`;
+                }
+                loadHistory();
+            }
+        };
+
+        async function runChain() {
+            const input = document.getElementById('prompt').value;
+            if (!input) return;
+
+            const res = await fetch('/api/run', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({input_text: input})
+            });
+            const data = await res.json();
+            currentSessionId = data.session_id;
+
+            document.getElementById('current-session-id').textContent = currentSessionId;
+            document.getElementById('steps-container').innerHTML = '';
+            document.getElementById('current-status').style.display = 'inline';
+            document.getElementById('current-status').textContent = 'running';
+            document.getElementById('current-status').className = 'step-status status-running';
+        }
+
+        function addStep(step) {
+            const container = document.getElementById('steps-container');
+            const el = document.createElement('div');
+            el.id = `step-${step.id}`;
+            el.className = `step ${escapeHtml(step.type)}`;
+            el.innerHTML = `
+                <div class="step-header" onclick="toggleDetails('${step.id}')">
+                    <span class="step-title">[${escapeHtml(step.type.toUpperCase())}] ${escapeHtml(step.name)}</span>
+                    <span class="step-status status-${escapeHtml(step.status)}">${escapeHtml(step.status)}</span>
+                </div>
+                <div class="step-details" id="details-${step.id}">
+                    <div><strong>Input:</strong> <pre>${escapeHtml(JSON.stringify(step.input, null, 2))}</pre></div>
+                    <div id="output-${step.id}"><strong>Output:</strong> <em>Running...</em></div>
+                    <div class="timestamp">Start: ${new Date(step.start_time * 1000).toLocaleTimeString()}</div>
+                </div>
+            `;
+            container.appendChild(el);
+
+            // Auto scroll to bottom
+            el.scrollIntoView({behavior: "smooth", block: "end"});
+        }
+
+        function updateStep(step) {
+            const el = document.getElementById(`step-${step.id}`);
+            if (!el) return;
+
+            el.querySelector('.step-status').textContent = step.status;
+            el.querySelector('.step-status').className = `step-status status-${escapeHtml(step.status)}`;
+
+            const outputDiv = document.getElementById(`output-${step.id}`);
+            outputDiv.innerHTML = `<strong>Output:</strong> <pre>${escapeHtml(JSON.stringify(step.output, null, 2))}</pre>`;
+
+            if (step.end_time) {
+                const details = document.getElementById(`details-${step.id}`);
+                const endTimestamp = document.createElement('div');
+                endTimestamp.className = 'timestamp';
+                endTimestamp.textContent = `End: ${new Date(step.end_time * 1000).toLocaleTimeString()}`;
+                details.appendChild(endTimestamp);
+            }
+        }
+
+        function toggleDetails(id) {
+            const el = document.getElementById(`details-${id}`);
+            el.classList.toggle('open');
+        }
+
+        async function loadHistory() {
+            const res = await fetch('/api/sessions');
+            const sessions = await res.json();
+            const list = document.getElementById('history-list');
+            list.innerHTML = sessions.map(s => `
+                <div class="session-item" onclick="loadSession('${s.id}')">
+                    <span>${new Date(s.created_at * 1000).toLocaleString()} - ${escapeHtml(s.status)}</span>
+                    <small>${escapeHtml(s.input_text.substring(0, 30))}...</small>
+                </div>
+            `).join('');
+        }
+
+        async function loadSession(id) {
+            const res = await fetch(`/api/sessions/${id}`);
+            const data = await res.json();
+            currentSessionId = id;
+            document.getElementById('current-session-id').textContent = id;
+            document.getElementById('current-status').textContent = data.session.status;
+            document.getElementById('current-status').className = `step-status status-${escapeHtml(data.session.status)}`;
+            document.getElementById('current-status').style.display = 'inline';
+
+            const container = document.getElementById('steps-container');
+            container.innerHTML = '';
+
+            data.steps.forEach(step => {
+                 const el = document.createElement('div');
+                el.id = `step-${step.id}`;
+                el.className = `step ${escapeHtml(step.type)}`;
+                el.innerHTML = `
+                    <div class="step-header" onclick="toggleDetails('${step.id}')">
+                        <span class="step-title">[${escapeHtml(step.type.toUpperCase())}] ${escapeHtml(step.name)}</span>
+                        <span class="step-status status-${escapeHtml(step.status)}">${escapeHtml(step.status)}</span>
+                    </div>
+                    <div class="step-details" id="details-${step.id}">
+                        <div><strong>Input:</strong> <pre>${escapeHtml(JSON.stringify(step.input, null, 2))}</pre></div>
+                        <div id="output-${step.id}"><strong>Output:</strong> <pre>${escapeHtml(JSON.stringify(step.output, null, 2))}</pre></div>
+                        <div class="timestamp">Start: ${new Date(step.start_time * 1000).toLocaleTimeString()}</div>
+                        ${step.end_time ? `<div class="timestamp">End: ${new Date(step.end_time * 1000).toLocaleTimeString()}</div>` : ''}
+                    </div>
+                `;
+                container.appendChild(el);
+            });
+        }
+
+        loadHistory();
+    </script>
+</body>
+</html>

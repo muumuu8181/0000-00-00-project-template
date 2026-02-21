@@ -1,0 +1,31 @@
+name: CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+    - name: Set up Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.12'
+    - name: Install dependencies
+      run: |
+        pip install --upgrade pip
+        pip install -r 099-chain-of-thought-debugger/requirements.txt
+    - name: Run Lint and Format Check
+      run: |
+        cd 099-chain-of-thought-debugger
+        ruff check .
+        black --check .
+        mypy src tests
+    - name: Run Tests
+      run: |
+        cd 099-chain-of-thought-debugger
+        pytest tests/ -v
