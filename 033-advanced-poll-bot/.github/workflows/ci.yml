@@ -1,0 +1,34 @@
+name: CI
+
+on:
+  push:
+    paths:
+      - '033-advanced-poll-bot/**'
+  pull_request:
+    paths:
+      - '033-advanced-poll-bot/**'
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ./033-advanced-poll-bot
+
+    steps:
+    - uses: actions/checkout@v3
+
+    - name: Set up Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: "3.12"
+
+    - name: Install dependencies
+      run: |
+        pip install -r requirements.txt
+
+    - name: Lint (Ruff + Black + Mypy)
+      run: make lint
+
+    - name: Test (Pytest)
+      run: make test
