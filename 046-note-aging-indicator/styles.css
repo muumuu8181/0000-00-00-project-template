@@ -1,0 +1,28 @@
+.aging-30::after {
+    content: '●';
+    color: #f1c40f;
+    margin-left: 5px;
+    font-size: 0.8em;
+    opacity: 0.8;
+}
+
+.aging-90::after {
+    content: '●';
+    color: #e67e22;
+    margin-left: 5px;
+    font-size: 0.8em;
+    opacity: 0.9;
+}
+
+.aging-180::after {
+    content: '●';
+    color: #e74c3c;
+    margin-left: 5px;
+    font-size: 0.8em;
+    opacity: 1;
+}
+
+/* Dark mode adjustments if needed */
+.theme-dark .aging-30::after {
+    color: #f39c12;
+}
