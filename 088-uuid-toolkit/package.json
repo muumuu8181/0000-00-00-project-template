@@ -1,0 +1,49 @@
+{
+  "$schema": "https://www.raycast.com/schemas/extension.json",
+  "name": "uuid-toolkit",
+  "title": "UUID Toolkit",
+  "description": "Generate UUIDs (v1/v4/v5/v7), NanoIDs, and CUIDs with format options.",
+  "icon": "command-icon.png",
+  "author": "jules",
+  "categories": [
+    "Developer Tools"
+  ],
+  "license": "MIT",
+  "commands": [
+    {
+      "name": "generate",
+      "title": "Generate IDs",
+      "subtitle": "UUID, NanoID, CUID",
+      "description": "Generate various types of unique identifiers",
+      "mode": "view"
+    }
+  ],
+  "dependencies": {
+    "@paralleldrive/cuid2": "^2.2.2",
+    "@raycast/api": "^1.69.0",
+    "@raycast/utils": "^1.13.0",
+    "nanoid": "^5.0.0",
+    "uuid": "^10.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "20.8.10",
+    "@types/react": "^19.2.14",
+    "@types/uuid": "^10.0.0",
+    "@typescript-eslint/eslint-plugin": "^6.21.0",
+    "@typescript-eslint/parser": "^6.21.0",
+    "eslint": "^8.57.1",
+    "eslint-config-prettier": "^9.1.2",
+    "eslint-plugin-prettier": "^4.2.5",
+    "prettier": "^2.5.1",
+    "typescript": "^5.0.0",
+    "vitest": "^1.0.0"
+  },
+  "scripts": {
+    "build": "ray build -e dist",
+    "dev": "ray develop",
+    "fix-lint": "ray lint --fix",
+    "lint": "ray lint",
+    "publish": "npx @raycast/api@latest publish",
+    "test": "vitest run"
+  }
+}
