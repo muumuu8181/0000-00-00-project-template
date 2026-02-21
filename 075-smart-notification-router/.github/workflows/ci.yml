@@ -1,0 +1,58 @@
+name: CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+      - name: Install dependencies
+        run: |
+          pip install ruff black
+      - name: Lint with Ruff
+        run: ruff check 075-smart-notification-router/
+      - name: Check formatting with Black
+        run: black --check 075-smart-notification-router/
+
+  typecheck:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+      - name: Install dependencies
+        run: |
+          cd 075-smart-notification-router
+          pip install .[dev]
+      - name: Typecheck with Mypy
+        run: |
+          cd 075-smart-notification-router
+          mypy src/ tests/
+
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+      - name: Install dependencies
+        run: |
+          cd 075-smart-notification-router
+          pip install .[dev]
+      - name: Run Tests
+        run: |
+          cd 075-smart-notification-router
+          pytest
