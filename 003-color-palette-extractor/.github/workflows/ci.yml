@@ -1,0 +1,40 @@
+name: CI (Color Palette Extractor)
+
+on:
+  push:
+    paths:
+      - '003-color-palette-extractor/**'
+  pull_request:
+    paths:
+      - '003-color-palette-extractor/**'
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ./003-color-palette-extractor
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Typecheck
+        run: npm run compile
+
+      - name: Test
+        run: npm run test
+
+      - name: Build
+        run: npm run build

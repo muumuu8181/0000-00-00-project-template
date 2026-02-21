@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Color Palette Extractor</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>Palette Extractor</h1>
+    </header>
+
+    <main>
+      <button id="capture-btn" class="primary-btn">Capture Visible Tab</button>
+
+      <div id="loading" class="hidden">Processing...</div>
+
+      <div id="results" class="hidden">
+        <h2>Dominant Colors</h2>
+        <div id="color-grid" class="color-grid"></div>
+
+        <div class="export-section">
+          <h3>Export</h3>
+          <div class="tabs">
+            <button class="tab-btn active" data-tab="css">CSS</button>
+            <button class="tab-btn" data-tab="tailwind">Tailwind</button>
+            <button class="tab-btn" data-tab="json">JSON</button>
+            <button class="tab-btn" data-tab="figma">Figma</button>
+          </div>
+          <textarea id="export-output" readonly></textarea>
+          <button id="copy-btn">Copy to Clipboard</button>
+        </div>
+      </div>
+
+      <div id="error" class="hidden error-msg"></div>
+    </main>
+  </div>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>
