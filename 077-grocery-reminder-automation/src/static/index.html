@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grocery Reminder</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+</head>
+<body class="bg-gray-100 p-6">
+    <div class="max-w-4xl mx-auto">
+        <h1 class="text-3xl font-bold mb-6 text-gray-800">Pantry Inventory</h1>
+
+        <!-- Add Item Form -->
+        <div class="bg-white p-6 rounded-lg shadow-md mb-6">
+            <h2 class="text-xl font-semibold mb-4">Add New Item</h2>
+            <form id="addItemForm" class="flex gap-4">
+                <input type="text" id="itemName" placeholder="Item Name" class="border p-2 rounded flex-grow" required>
+                <input type="number" id="itemQty" placeholder="Quantity" class="border p-2 rounded w-24" step="0.1" required>
+                <input type="number" id="itemMin" placeholder="Min" class="border p-2 rounded w-24" step="0.1" value="1.0">
+                <input type="text" id="itemNfc" placeholder="NFC ID (Optional)" class="border p-2 rounded w-32">
+                <button type="submit" class="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600">Add</button>
+            </form>
+        </div>
+
+        <!-- Scan Simulation -->
+        <div class="bg-white p-6 rounded-lg shadow-md mb-6">
+            <h2 class="text-xl font-semibold mb-4">Simulate NFC Scan</h2>
+            <div class="flex gap-4">
+                <input type="text" id="scanNfcId" placeholder="NFC ID to Scan" class="border p-2 rounded flex-grow">
+                <select id="scanAction" class="border p-2 rounded">
+                    <option value="increment">Increment (+)</option>
+                    <option value="decrement">Decrement (-)</option>
+                </select>
+                <button onclick="simulateScan()" class="bg-green-500 text-white px-4 py-2 rounded hover:bg-green-600">Scan</button>
+            </div>
+            <div id="scanResult" class="mt-2 text-sm"></div>
+        </div>
+
+        <!-- Inventory List -->
+        <div class="bg-white p-6 rounded-lg shadow-md">
+            <h2 class="text-xl font-semibold mb-4">Current Stock</h2>
+            <table class="w-full text-left border-collapse">
+                <thead>
+                    <tr>
+                        <th class="border-b p-2">Name</th>
+                        <th class="border-b p-2">Quantity</th>
+                        <th class="border-b p-2">Min Threshold</th>
+                        <th class="border-b p-2">Status</th>
+                        <th class="border-b p-2">NFC ID</th>
+                        <th class="border-b p-2">Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="inventoryTableBody">
+                    <!-- Items will be populated here -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

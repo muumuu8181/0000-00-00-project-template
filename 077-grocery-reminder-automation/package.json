@@ -1,0 +1,10 @@
+{
+  "name": "grocery-reminder-automation",
+  "version": "1.0.0",
+  "description": "Grocery Reminder Automation",
+  "scripts": {
+    "start": "make dev"
+  },
+  "author": "",
+  "license": "MIT"
+}
