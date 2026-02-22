@@ -82,3 +82,6 @@ archive/
 # Firebase secrets
 *firebase-config-real*
 *firebase-config-prod*
+
+# Rust
+target/

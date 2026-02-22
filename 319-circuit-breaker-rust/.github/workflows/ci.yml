@@ -1,0 +1,43 @@
+name: Circuit Breaker Rust CI
+
+on:
+  push:
+    paths:
+      - '319-circuit-breaker-rust/**'
+  pull_request:
+    paths:
+      - '319-circuit-breaker-rust/**'
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: 319-circuit-breaker-rust
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy, rustfmt
+
+      - name: Cache Cargo registry
+        uses: actions/cache@v3
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            319-circuit-breaker-rust/target
+          key: ${{ runner.os }}-cargo-${{ hashFiles('319-circuit-breaker-rust/Cargo.lock') }}
+
+      - name: Check formatting
+        run: cargo fmt --all -- --check
+
+      - name: Lint with Clippy
+        run: cargo clippy -- -D warnings
+
+      - name: Run tests
+        run: cargo test
