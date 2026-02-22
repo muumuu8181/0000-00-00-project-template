@@ -1,0 +1,40 @@
+name: CI (376-http-client-ts)
+
+on:
+  push:
+    paths:
+      - '376-http-client-ts/**'
+  pull_request:
+    paths:
+      - '376-http-client-ts/**'
+  workflow_dispatch:
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: ./376-http-client-ts
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+          cache-dependency-path: 376-http-client-ts/package-lock.json
+
+      - name: Install dependencies
+        run: make install
+
+      - name: Lint
+        run: make lint
+
+      - name: Build
+        run: make build
+
+      - name: Test
+        run: make test
