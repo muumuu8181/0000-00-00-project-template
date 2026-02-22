@@ -1,0 +1,14 @@
+# Binaries
+bin/
+main
+# Environment variables
+.env
+# Dependencies
+vendor/
+# Mac OS
+.DS_Store
+# IDEs
+.idea/
+.vscode/
+# Test coverage
+coverage.out
