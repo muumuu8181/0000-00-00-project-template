@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  push:
+    branches: [ main, master ]
+    paths:
+      - '119-dns-resolver-go/**'
+  pull_request:
+    branches: [ main, master ]
+    paths:
+      - '119-dns-resolver-go/**'
+  workflow_dispatch:
+
+defaults:
+  run:
+    working-directory: 119-dns-resolver-go
+
+jobs:
+  lint:
+    name: Lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.21'
+          cache-dependency-path: 119-dns-resolver-go/go.sum
+      - name: golangci-lint
+        uses: golangci/golangci-lint-action@v6
+        with:
+          version: latest
+          working-directory: 119-dns-resolver-go
+
+  test:
+    name: Test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.21'
+          cache-dependency-path: 119-dns-resolver-go/go.sum
+      - name: Build
+        run: go build -v ./...
+      - name: Test
+        run: go test -v -race ./...
