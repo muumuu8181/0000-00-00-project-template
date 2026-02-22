@@ -1,0 +1,58 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Component {
+  id          String   @id @default(uuid())
+  name        String
+  description String?
+  status      String   @default("OPERATIONAL") // OPERATIONAL, DEGRADED, OUTAGE, MAINTENANCE
+  group       String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  history     ComponentHistory[]
+}
+
+model ComponentHistory {
+  id          String    @id @default(uuid())
+  componentId String
+  component   Component @relation(fields: [componentId], references: [id])
+  date        DateTime
+  status      String    // OPERATIONAL, DEGRADED, OUTAGE, MAINTENANCE
+  createdAt   DateTime  @default(now())
+
+  @@unique([componentId, date])
+}
+
+model Incident {
+  id          String           @id @default(uuid())
+  title       String
+  status      String           @default("INVESTIGATING") // INVESTIGATING, IDENTIFIED, MONITORING, RESOLVED
+  createdAt   DateTime         @default(now())
+  updatedAt   DateTime         @updatedAt
+  resolvedAt  DateTime?
+  updates     IncidentUpdate[]
+}
+
+model IncidentUpdate {
+  id         String   @id @default(uuid())
+  incidentId String
+  incident   Incident @relation(fields: [incidentId], references: [id])
+  message    String
+  status     String // Status at the time of update
+  createdAt  DateTime @default(now())
+}
+
+model Subscriber {
+  id        String   @id @default(uuid())
+  email     String   @unique
+  createdAt DateTime @default(now())
+}
