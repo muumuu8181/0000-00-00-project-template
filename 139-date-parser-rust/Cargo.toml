@@ -1,0 +1,11 @@
+[package]
+name = "date_parser_rust"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+chrono = { version = "0.4", features = ["serde"] }
+chrono-tz = "0.8"
+regex = "1.10"
+thiserror = "1.0"
+lazy_static = "1.4"
