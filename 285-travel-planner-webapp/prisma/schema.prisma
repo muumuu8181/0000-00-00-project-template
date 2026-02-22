@@ -1,0 +1,61 @@
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model Trip {
+  id             Int             @id @default(autoincrement())
+  name           String
+  startDate      DateTime
+  endDate        DateTime
+  budget         Float           @default(0)
+  createdAt      DateTime        @default(now())
+  updatedAt      DateTime        @updatedAt
+  activities     Activity[]
+  accommodations Accommodation[]
+  budgetItems    BudgetItem[]
+  packingItems   PackingItem[]
+}
+
+model Activity {
+  id       Int      @id @default(autoincrement())
+  tripId   Int
+  name     String
+  date     DateTime
+  time     String?
+  location String?
+  notes    String?
+  trip     Trip     @relation(fields: [tripId], references: [id], onDelete: Cascade)
+}
+
+model Accommodation {
+  id       Int      @id @default(autoincrement())
+  tripId   Int
+  name     String
+  address  String?
+  checkIn  DateTime
+  checkOut DateTime
+  notes    String?
+  trip     Trip     @relation(fields: [tripId], references: [id], onDelete: Cascade)
+}
+
+model BudgetItem {
+  id          Int     @id @default(autoincrement())
+  tripId      Int
+  description String
+  amount      Float
+  category    String?
+  trip        Trip    @relation(fields: [tripId], references: [id], onDelete: Cascade)
+}
+
+model PackingItem {
+  id        Int     @id @default(autoincrement())
+  tripId    Int
+  name      String
+  isChecked Boolean @default(false)
+  trip      Trip    @relation(fields: [tripId], references: [id], onDelete: Cascade)
+}
