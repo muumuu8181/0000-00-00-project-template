@@ -1,0 +1,42 @@
+name: 024-changelog-auto-generator CI
+
+on:
+  push:
+    paths:
+      - '024-changelog-auto-generator/**'
+  pull_request:
+    paths:
+      - '024-changelog-auto-generator/**'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: 024-changelog-auto-generator
+
+    steps:
+    - uses: actions/checkout@v3
+
+    - name: Use Node.js
+      uses: actions/setup-node@v3
+      with:
+        node-version: '18.x'
+        cache: 'npm'
+        cache-dependency-path: '024-changelog-auto-generator/package-lock.json'
+
+    - name: Install dependencies
+      run: npm ci
+
+    - name: Check formatting
+      run: npx prettier --check .
+
+    - name: Lint
+      run: npm run lint
+
+    - name: Typecheck
+      run: npx tsc --noEmit
+
+    - name: Test
+      run: npm test
