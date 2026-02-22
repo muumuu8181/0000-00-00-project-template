@@ -1,0 +1,46 @@
+[project]
+name = "csv-diff-reporter"
+version = "0.1.0"
+description = "Compare two CSV files and report added, removed, and changed rows."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [
+    {name = "Jules", email = "jules@example.com"}
+]
+dependencies = [
+    "typer>=0.9.0",
+    "duckdb>=0.9.2",
+    "rich>=13.7.0",
+    "pandas>=2.1.4",
+    "tabulate>=0.9.0"
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project.scripts]
+csv-diff = "csv_diff_reporter.cli:app"
+
+[tool.ruff]
+line-length = 88
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W", "B"]
+ignore = []
+
+[tool.mypy]
+strict = true
+python_version = "3.10"
+warn_return_any = true
+warn_unused_configs = true
+
+[tool.pytest.ini_options]
+minversion = "6.0"
+addopts = "-ra -q"
+testpaths = [
+    "tests",
+]
+pythonpath = ["src"]
