@@ -1,0 +1,37 @@
+name: Rust CI
+
+on:
+  push:
+    branches: [ "main", "master" ]
+  pull_request:
+    branches: [ "main", "master" ]
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v3
+
+    - name: Set up Rust
+      uses: actions-rs/toolchain@v1
+      with:
+        profile: minimal
+        toolchain: stable
+        override: true
+        components: rustfmt, clippy
+
+    - name: Check Format
+      run: cargo fmt --all -- --check
+      working-directory: ./343-event-emitter-rust
+
+    - name: Lint with Clippy
+      run: cargo clippy -- -D warnings
+      working-directory: ./343-event-emitter-rust
+
+    - name: Run Tests
+      run: cargo test
+      working-directory: ./343-event-emitter-rust
