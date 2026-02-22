@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  push:
+    paths:
+      - '187-profile-service-go/**'
+  pull_request:
+    paths:
+      - '187-profile-service-go/**'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: 187-profile-service-go
+
+    steps:
+    - uses: actions/checkout@v4
+
+    - name: Set up Go
+      uses: actions/setup-go@v5
+      with:
+        go-version: 1.22
+
+    - name: Get dependencies
+      run: go mod download
+
+    - name: Verify dependencies
+      run: go mod verify
+
+    - name: Build
+      run: go build -v ./...
+
+    - name: Run tests
+      run: go test -v ./...
+
+    - name: Golangci-lint
+      uses: golangci/golangci-lint-action@v6
+      with:
+        version: v1.64.4
+        working-directory: 187-profile-service-go
+        args: --timeout=5m
