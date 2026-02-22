@@ -1,0 +1,36 @@
+name: CI (378-diff-algorithm-go)
+
+on:
+  push:
+    paths:
+      - '378-diff-algorithm-go/**'
+  pull_request:
+    paths:
+      - '378-diff-algorithm-go/**'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: 378-diff-algorithm-go
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: '1.22'
+
+      - name: Build
+        run: go build -v ./...
+
+      - name: Test
+        run: go test -v ./...
+
+      - name: Lint
+        uses: golangci/golangci-lint-action@v6
+        with:
+          version: v1.60
+          working-directory: 378-diff-algorithm-go
