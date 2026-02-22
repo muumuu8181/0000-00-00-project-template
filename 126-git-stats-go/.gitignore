@@ -1,0 +1,17 @@
+# Binaries
+bin/
+126-git-stats-go
+*.exe
+*.dll
+
+# Go
+vendor/
+# go.sum is usually committed, but vendor is not unless using vendoring.
+# Keeping go.sum is good practice.
+
+# IDE
+.idea/
+.vscode/
+
+# Env
+.env
