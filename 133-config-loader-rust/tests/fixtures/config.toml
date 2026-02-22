@@ -1,0 +1,7 @@
+[server]
+host = "toml-host"
+port = 8080
+debug = false
+
+[database]
+url = "toml-db"
