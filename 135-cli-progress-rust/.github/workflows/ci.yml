@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+    paths:
+      - '135-cli-progress-rust/**'
+  pull_request:
+    paths:
+      - '135-cli-progress-rust/**'
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v4
+
+    - name: Build
+      working-directory: 135-cli-progress-rust
+      run: cargo build --verbose
+
+    - name: Run tests
+      working-directory: 135-cli-progress-rust
+      run: cargo test --verbose
+
+    - name: Clippy
+      working-directory: 135-cli-progress-rust
+      run: cargo clippy -- -D warnings
+
+    - name: Format
+      working-directory: 135-cli-progress-rust
+      run: cargo fmt --check
