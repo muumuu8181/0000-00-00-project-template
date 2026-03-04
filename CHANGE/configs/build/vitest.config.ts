@@ -5,7 +5,7 @@ export default defineConfig({
   test: {
     globals: true,
     environment: 'jsdom',
-    include: ['CHANGE/improvements/tests/unit/**/*.test.ts', 'CHANGE/improvements/tests/integration/**/*.test.ts'],
+    include: ['CHANGE/improvements/tests/unit/**/*.test.{ts,tsx}', 'CHANGE/improvements/tests/integration/**/*.test.{ts,tsx}'],
     exclude: ['CHANGE/improvements/tests/e2e/**/*']
   },
   resolve: {
