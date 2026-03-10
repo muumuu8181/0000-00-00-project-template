@@ -1,0 +1,8 @@
+server:
+  host: "yaml-host"
+  port: 9090
+  debug: true
+
+database:
+  url: "yaml-db"
+  pool_size: 10
