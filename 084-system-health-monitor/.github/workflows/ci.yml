@@ -1,0 +1,40 @@
+name: 084-system-health-monitor
+
+on:
+  push:
+    paths:
+      - '084-system-health-monitor/**'
+  pull_request:
+    paths:
+      - '084-system-health-monitor/**'
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: 084-system-health-monitor
+
+    steps:
+    - uses: actions/checkout@v4
+
+    - name: Use Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: '20'
+        cache: 'npm'
+        cache-dependency-path: 084-system-health-monitor/package-lock.json
+
+    - name: Install dependencies
+      run: npm ci
+
+    - name: Lint
+      run: npm run lint
+
+    - name: Test
+      run: npm run test
+
+    - name: Build
+      run: npm run build
