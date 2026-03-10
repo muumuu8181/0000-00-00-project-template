@@ -1,0 +1,15 @@
+fastapi
+uvicorn
+sqlalchemy[asyncio]
+aiosqlite
+pydantic
+jinja2
+python-dotenv
+pytest
+httpx
+pytest-asyncio
+ruff
+mypy
+black
+types-python-dateutil
+python-multipart
