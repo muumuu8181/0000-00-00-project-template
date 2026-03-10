@@ -1,0 +1,14 @@
+[package]
+name = "event_emitter_rust"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+tokio = { version = "1.38", features = ["full"] }
+uuid = { version = "1.9", features = ["v4", "fast-rng"] }
+thiserror = "2.0"
+futures = "0.3"
+async-trait = "0.1"
+
+[dev-dependencies]
+tokio = { version = "1.38", features = ["full", "test-util"] }
