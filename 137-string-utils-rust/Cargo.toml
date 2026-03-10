@@ -1,0 +1,8 @@
+[package]
+name = "string_utils"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+unicode-segmentation = "1.10"
+unicode-normalization = "0.1"
