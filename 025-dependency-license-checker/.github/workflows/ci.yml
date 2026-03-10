@@ -1,0 +1,42 @@
+name: Dependency License Checker CI
+
+on:
+  push:
+    paths:
+      - '025-dependency-license-checker/**'
+  pull_request:
+    paths:
+      - '025-dependency-license-checker/**'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: 025-dependency-license-checker
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+          cache-dependency-path: 025-dependency-license-checker/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Build
+        run: npm run build
+
+      - name: Test
+        run: npm test
+
+      - name: Self-Scan
+        run: |
+          npm start -- --allow "MIT, ISC, Apache-2.0, BSD-2-Clause, BSD-3-Clause, CC0-1.0, 0BSD" --fail-on-violation false
