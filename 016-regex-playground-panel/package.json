@@ -1,0 +1,41 @@
+{
+  "name": "regex-playground-panel",
+  "displayName": "Regex Playground Panel",
+  "description": "Open a side panel to test, visualize, and explain regular expressions with match highlighting, group breakdowns, and PCRE/JavaScript toggle.",
+  "version": "0.1.0",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "regex-playground.open",
+        "title": "Open Regex Playground"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile",
+    "test": "mocha out/tests/**/*.test.js",
+    "lint": "eslint src --ext ts"
+  },
+  "devDependencies": {
+    "@types/mocha": "^10.0.0",
+    "@types/node": "^18.x",
+    "@types/vscode": "^1.80.0",
+    "@typescript-eslint/eslint-plugin": "^6.x",
+    "@typescript-eslint/parser": "^6.x",
+    "eslint": "^8.x",
+    "glob": "^8.x",
+    "mocha": "^10.x",
+    "typescript": "^5.x"
+  }
+}
