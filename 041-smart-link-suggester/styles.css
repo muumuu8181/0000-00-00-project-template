@@ -1,0 +1,17 @@
+/* Styles for Smart Link Suggester */
+
+.smart-link-suggestion {
+  display: flex;
+  flex-direction: column;
+}
+
+.suggestion-score {
+  font-size: 0.8em;
+  color: var(--text-muted);
+}
+
+.suggestion-reason {
+  font-size: 0.7em;
+  font-style: italic;
+  color: var(--text-muted);
+}
