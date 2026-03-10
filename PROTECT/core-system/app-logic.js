@@ -8,12 +8,27 @@ window.saveStepRecord = async () => {
         return;
     }
 
-    const date = document.getElementById('recordDate').value;
-    const steps = document.getElementById('stepCount').value;
-    const memo = document.getElementById('memo').value;
+    const dateEl = document.getElementById('recordDate');
+    const stepsEl = document.getElementById('stepCount');
+    const memoEl = document.getElementById('memo');
 
-    if (!date || !steps) {
+    if (!dateEl || !stepsEl) {
+        log('❌ 必要な要素が見つかりません');
+        return;
+    }
+
+    const date = dateEl.value;
+    const stepsStr = stepsEl.value;
+    const memo = memoEl ? memoEl.value : '';
+
+    if (!date || !stepsStr) {
         log('❌ 日付と歩数を入力してください');
+        return;
+    }
+
+    const stepsVal = parseInt(stepsStr, 10);
+    if (isNaN(stepsVal)) {
+        log('❌ 歩数は数値で入力してください');
         return;
     }
 
@@ -23,7 +38,7 @@ window.saveStepRecord = async () => {
         const now = new Date();
         const stepData = {
             date: date,
-            steps: parseInt(steps),
+            steps: stepsVal,
             memo: memo || '',
             userEmail: currentUser.email,
             timestamp: firebase.database.ServerValue.TIMESTAMP,
@@ -33,11 +48,11 @@ window.saveStepRecord = async () => {
 
         const userRef = database.ref(`users/${currentUser.uid}/step_records`);
         await userRef.push(stepData);
-        log(`✅ 保存完了: ${date} - ${steps}歩`);
+        log(`✅ 保存完了: ${date} - ${stepsVal}歩`);
         
         // 入力フィールドをクリア
-        document.getElementById('stepCount').value = '';
-        document.getElementById('memo').value = '';
+        stepsEl.value = '';
+        if (memoEl) memoEl.value = '';
         
         // データを再読み込み
         loadUserStepData(currentUser.uid);
@@ -86,6 +101,11 @@ window.exportHistory = () => {
     }
     
     const historyDiv = document.getElementById('stepHistory');
+    if (!historyDiv) {
+        log('❌ 履歴データが見つかりません');
+        return;
+    }
+
     const historyText = historyDiv.innerText;
     
     const blob = new Blob([historyText], { type: 'text/plain' });
@@ -108,6 +128,8 @@ function loadUserStepData(userId) {
         const data = snapshot.val();
         const historyDiv = document.getElementById('stepHistory');
         
+        if (!historyDiv) return;
+
         if (data) {
             const entries = Object.entries(data)
                 .map(([key, value]) => ({ id: key, ...value }))

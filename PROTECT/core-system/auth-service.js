@@ -118,20 +118,31 @@ function showPopupGuide(isMobile) {
 
 // UI表示制御
 function showUserInterface(user) {
-    document.getElementById('authSection').classList.add('hidden');
-    document.getElementById('userInfo').classList.remove('hidden');
-    document.getElementById('userPanel').classList.remove('hidden');
-    document.getElementById('userName').textContent = user.displayName;
+    const authSection = document.getElementById('authSection');
+    if (authSection) authSection.classList.add('hidden');
+
+    const userInfo = document.getElementById('userInfo');
+    if (userInfo) userInfo.classList.remove('hidden');
+
+    const userPanel = document.getElementById('userPanel');
+    if (userPanel) userPanel.classList.remove('hidden');
+
+    const userName = document.getElementById('userName');
+    if (userName) userName.textContent = user.displayName;
     
     // 今日の日付を自動設定
     const today = new Date().toISOString().split('T')[0];
-    document.getElementById('recordDate').value = today;
+    const recordDate = document.getElementById('recordDate');
+    if (recordDate) recordDate.value = today;
     
     // 歩数データを読み込み
     loadUserStepData(user.uid);
 }
 
 function showLoginInterface() {
-    document.getElementById('authSection').classList.remove('hidden');
-    document.getElementById('userPanel').classList.add('hidden');
+    const authSection = document.getElementById('authSection');
+    if (authSection) authSection.classList.remove('hidden');
+
+    const userPanel = document.getElementById('userPanel');
+    if (userPanel) userPanel.classList.add('hidden');
 }

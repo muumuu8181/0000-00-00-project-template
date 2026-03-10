@@ -321,18 +321,34 @@ export function calculateSleepStats(userId: string): SleepStats {
     const averageSleepDuration = Math.round(totalDuration / records.length);
     
     // 平均就寝時刻と起床時刻の計算
-    const bedTimes = records.map(record => {
-      const bedTime = record.sleep.bedTime;
-      return bedTime.getHours() * 60 + bedTime.getMinutes();
-    });
+    // 深夜0時をまたぐ平均計算のため、正午(12:00)を境界として計算
+    const calculateCircularAverage = (dates: Date[]) => {
+      if (dates.length === 0) return 0;
+
+      const minutesList = dates.map(date => {
+        let minutes = date.getHours() * 60 + date.getMinutes();
+        // 00:00〜11:59の場合は24時間を加算（翌日扱いとして計算）
+        if (minutes < 12 * 60) {
+          minutes += 24 * 60;
+        }
+        return minutes;
+      });
+
+      let average = Math.round(minutesList.reduce((sum, time) => sum + time, 0) / minutesList.length);
+
+      // 24時間を超えている場合は戻す
+      if (average >= 24 * 60) {
+        average -= 24 * 60;
+      }
+
+      return average;
+    };
+
+    const bedTimeDates = records.map(r => r.sleep.bedTime);
+    const wakeTimeDates = records.map(r => r.sleep.wakeTime);
     
-    const wakeTimes = records.map(record => {
-      const wakeTime = record.sleep.wakeTime;
-      return wakeTime.getHours() * 60 + wakeTime.getMinutes();
-    });
-    
-    const avgBedTimeMinutes = Math.round(bedTimes.reduce((sum, time) => sum + time, 0) / bedTimes.length);
-    const avgWakeTimeMinutes = Math.round(wakeTimes.reduce((sum, time) => sum + time, 0) / wakeTimes.length);
+    const avgBedTimeMinutes = calculateCircularAverage(bedTimeDates);
+    const avgWakeTimeMinutes = calculateCircularAverage(wakeTimeDates);
     
     const averageBedTime = formatMinutesToHoursMinutes(avgBedTimeMinutes);
     const averageWakeTime = formatMinutesToHoursMinutes(avgWakeTimeMinutes);
