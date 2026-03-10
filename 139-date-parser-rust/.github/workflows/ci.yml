@@ -1,0 +1,32 @@
+name: 139-date-parser-rust CI
+
+on:
+  push:
+    paths:
+      - '139-date-parser-rust/**'
+  pull_request:
+    paths:
+      - '139-date-parser-rust/**'
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: 139-date-parser-rust
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Rust
+        run: rustup update stable && rustup default stable && rustup component add clippy rustfmt
+
+      - name: Check Format
+        run: cargo fmt -- --check
+
+      - name: Clippy
+        run: cargo clippy -- -D warnings
+
+      - name: Test
+        run: cargo test
