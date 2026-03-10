@@ -1,0 +1,10 @@
+pytest
+pytest-cov
+pytest-asyncio
+ruff
+black
+mypy
+python-dotenv
+openai
+requests
+types-requests
