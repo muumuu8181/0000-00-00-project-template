@@ -134,45 +134,83 @@ export function setErrorState(error: string | null): AppState {
   }
 }
 
+// ===== 共通ヘルパー =====
+
+/**
+ * 非同期サービス操作を処理するヘルパー関数
+ */
+async function handleServiceOperation<T>(
+  operation: () => Promise<T> | T,
+  options: {
+    useLoading?: boolean;
+    updateErrorState?: boolean;
+    successMessage?: string;
+    errorMessage?: string;
+    defaultData?: T;
+  } = {}
+): Promise<ApiResponse<T>> {
+  const {
+    useLoading = true,
+    updateErrorState = true,
+    successMessage,
+    errorMessage: defaultErrorMessage = 'Operation failed',
+    defaultData
+  } = options;
+
+  try {
+    if (useLoading) setLoadingState(true);
+    
+    const data = await operation();
+    
+    if (useLoading) setLoadingState(false);
+    
+    return {
+      success: true,
+      data,
+      message: successMessage,
+      timestamp: new Date()
+    };
+  } catch (error) {
+    if (useLoading) setLoadingState(false);
+
+    const errorMessage = error instanceof Error ? error.message : defaultErrorMessage;
+
+    if (updateErrorState) setErrorState(errorMessage);
+    
+    return {
+      success: false,
+      data: defaultData || ({} as T),
+      error: errorMessage,
+      timestamp: new Date()
+    };
+  }
+}
+
 // ===== 体重管理サービス =====
 
 /**
  * 体重記録を作成
  */
 export async function createWeightRecord(formData: WeightFormData): Promise<ApiResponse<WeightRecord>> {
-  try {
-    setLoadingState(true);
-    
-    const record = WeightService.createWeightRecord(USER_ID, formData);
-    
-    logActivity('weight', '体重記録を追加', {
-      weight: record.weight.value,
-      unit: record.weight.unit
-    });
-    
-    // インサイト生成
-    generateWeightInsights();
-    
-    setLoadingState(false);
-    
-    return {
-      success: true,
-      data: record,
-      message: '体重記録を保存しました',
-      timestamp: new Date()
-    };
-  } catch (error) {
-    setLoadingState(false);
-    const errorMessage = error instanceof Error ? error.message : '体重記録の作成に失敗しました';
-    setErrorState(errorMessage);
-    
-    return {
-      success: false,
-      data: {} as WeightRecord,
-      error: errorMessage,
-      timestamp: new Date()
-    };
-  }
+  return handleServiceOperation(
+    async () => {
+      const record = WeightService.createWeightRecord(USER_ID, formData);
+
+      logActivity('weight', '体重記録を追加', {
+        weight: record.weight.value,
+        unit: record.weight.unit
+      });
+
+      // インサイト生成
+      generateWeightInsights();
+
+      return record;
+    },
+    {
+      successMessage: '体重記録を保存しました',
+      errorMessage: '体重記録の作成に失敗しました'
+    }
+  );
 }
 
 /**
@@ -183,54 +221,27 @@ export async function getWeightRecords(page: number = 1, pageSize: number = 50):
   totalCount: number;
   hasMore: boolean;
 }>> {
-  try {
-    setLoadingState(true);
-    
-    const result = WeightService.getWeightRecords(USER_ID, page, pageSize);
-    
-    setLoadingState(false);
-    
-    return {
-      success: true,
-      data: result,
-      timestamp: new Date()
-    };
-  } catch (error) {
-    setLoadingState(false);
-    const errorMessage = error instanceof Error ? error.message : '体重記録の取得に失敗しました';
-    setErrorState(errorMessage);
-    
-    return {
-      success: false,
-      data: { records: [], totalCount: 0, hasMore: false },
-      error: errorMessage,
-      timestamp: new Date()
-    };
-  }
+  return handleServiceOperation(
+    () => WeightService.getWeightRecords(USER_ID, page, pageSize),
+    {
+      errorMessage: '体重記録の取得に失敗しました',
+      defaultData: { records: [], totalCount: 0, hasMore: false }
+    }
+  );
 }
 
 /**
  * 体重統計を取得
  */
 export async function getWeightStats(): Promise<ApiResponse<WeightStats>> {
-  try {
-    const stats = WeightService.calculateWeightStats(USER_ID);
-    
-    return {
-      success: true,
-      data: stats,
-      timestamp: new Date()
-    };
-  } catch (error) {
-    const errorMessage = error instanceof Error ? error.message : '体重統計の取得に失敗しました';
-    
-    return {
-      success: false,
-      data: {} as WeightStats,
-      error: errorMessage,
-      timestamp: new Date()
-    };
-  }
+  return handleServiceOperation(
+    () => WeightService.calculateWeightStats(USER_ID),
+    {
+      useLoading: false,
+      updateErrorState: false,
+      errorMessage: '体重統計の取得に失敗しました'
+    }
+  );
 }
 
 // ===== 睡眠管理サービス =====
@@ -239,39 +250,25 @@ export async function getWeightStats(): Promise<ApiResponse<WeightStats>> {
  * 睡眠記録を作成
  */
 export async function createSleepRecord(formData: SleepFormData): Promise<ApiResponse<SleepRecord>> {
-  try {
-    setLoadingState(true);
-    
-    const record = SleepService.createSleepRecord(USER_ID, formData);
-    
-    logActivity('sleep', '睡眠記録を追加', {
-      sleepDuration: record.sleep.sleepDuration,
-      sleepQuality: record.sleep.sleepQuality
-    });
-    
-    // インサイト生成
-    generateSleepInsights();
-    
-    setLoadingState(false);
-    
-    return {
-      success: true,
-      data: record,
-      message: '睡眠記録を保存しました',
-      timestamp: new Date()
-    };
-  } catch (error) {
-    setLoadingState(false);
-    const errorMessage = error instanceof Error ? error.message : '睡眠記録の作成に失敗しました';
-    setErrorState(errorMessage);
-    
-    return {
-      success: false,
-      data: {} as SleepRecord,
-      error: errorMessage,
-      timestamp: new Date()
-    };
-  }
+  return handleServiceOperation(
+    async () => {
+      const record = SleepService.createSleepRecord(USER_ID, formData);
+
+      logActivity('sleep', '睡眠記録を追加', {
+        sleepDuration: record.sleep.sleepDuration,
+        sleepQuality: record.sleep.sleepQuality
+      });
+
+      // インサイト生成
+      generateSleepInsights();
+
+      return record;
+    },
+    {
+      successMessage: '睡眠記録を保存しました',
+      errorMessage: '睡眠記録の作成に失敗しました'
+    }
+  );
 }
 
 /**
@@ -282,54 +279,27 @@ export async function getSleepRecords(page: number = 1, pageSize: number = 50): 
   totalCount: number;
   hasMore: boolean;
 }>> {
-  try {
-    setLoadingState(true);
-    
-    const result = SleepService.getSleepRecords(USER_ID, page, pageSize);
-    
-    setLoadingState(false);
-    
-    return {
-      success: true,
-      data: result,
-      timestamp: new Date()
-    };
-  } catch (error) {
-    setLoadingState(false);
-    const errorMessage = error instanceof Error ? error.message : '睡眠記録の取得に失敗しました';
-    setErrorState(errorMessage);
-    
-    return {
-      success: false,
-      data: { records: [], totalCount: 0, hasMore: false },
-      error: errorMessage,
-      timestamp: new Date()
-    };
-  }
+  return handleServiceOperation(
+    () => SleepService.getSleepRecords(USER_ID, page, pageSize),
+    {
+      errorMessage: '睡眠記録の取得に失敗しました',
+      defaultData: { records: [], totalCount: 0, hasMore: false }
+    }
+  );
 }
 
 /**
  * 睡眠統計を取得
  */
 export async function getSleepStats(): Promise<ApiResponse<SleepStats>> {
-  try {
-    const stats = SleepService.calculateSleepStats(USER_ID);
-    
-    return {
-      success: true,
-      data: stats,
-      timestamp: new Date()
-    };
-  } catch (error) {
-    const errorMessage = error instanceof Error ? error.message : '睡眠統計の取得に失敗しました';
-    
-    return {
-      success: false,
-      data: {} as SleepStats,
-      error: errorMessage,
-      timestamp: new Date()
-    };
-  }
+  return handleServiceOperation(
+    () => SleepService.calculateSleepStats(USER_ID),
+    {
+      useLoading: false,
+      updateErrorState: false,
+      errorMessage: '睡眠統計の取得に失敗しました'
+    }
+  );
 }
 
 // ===== Todo管理サービス =====
@@ -338,40 +308,26 @@ export async function getSleepStats(): Promise<ApiResponse<SleepStats>> {
  * Todoを作成
  */
 export async function createTodo(formData: TodoFormData): Promise<ApiResponse<Todo>> {
-  try {
-    setLoadingState(true);
-    
-    const todo = TodoService.createTodo(formData);
-    
-    logActivity('todo', 'Todoを追加', {
-      title: todo.title,
-      priority: todo.priority,
-      category: todo.category
-    });
-    
-    // インサイト生成
-    generateTodoInsights();
-    
-    setLoadingState(false);
-    
-    return {
-      success: true,
-      data: todo,
-      message: 'Todoを作成しました',
-      timestamp: new Date()
-    };
-  } catch (error) {
-    setLoadingState(false);
-    const errorMessage = error instanceof Error ? error.message : 'Todoの作成に失敗しました';
-    setErrorState(errorMessage);
-    
-    return {
-      success: false,
-      data: {} as Todo,
-      error: errorMessage,
-      timestamp: new Date()
-    };
-  }
+  return handleServiceOperation(
+    async () => {
+      const todo = TodoService.createTodo(formData);
+
+      logActivity('todo', 'Todoを追加', {
+        title: todo.title,
+        priority: todo.priority,
+        category: todo.category
+      });
+
+      // インサイト生成
+      generateTodoInsights();
+
+      return todo;
+    },
+    {
+      successMessage: 'Todoを作成しました',
+      errorMessage: 'Todoの作成に失敗しました'
+    }
+  );
 }
 
 /**
@@ -382,94 +338,53 @@ export async function getTodos(filter?: any, page: number = 1, pageSize: number 
   totalCount: number;
   hasMore: boolean;
 }>> {
-  try {
-    setLoadingState(true);
-    
-    const result = TodoService.getTodos(filter, page, pageSize);
-    
-    setLoadingState(false);
-    
-    return {
-      success: true,
-      data: result,
-      timestamp: new Date()
-    };
-  } catch (error) {
-    setLoadingState(false);
-    const errorMessage = error instanceof Error ? error.message : 'Todoの取得に失敗しました';
-    setErrorState(errorMessage);
-    
-    return {
-      success: false,
-      data: { todos: [], totalCount: 0, hasMore: false },
-      error: errorMessage,
-      timestamp: new Date()
-    };
-  }
+  return handleServiceOperation(
+    () => TodoService.getTodos(filter, page, pageSize),
+    {
+      errorMessage: 'Todoの取得に失敗しました',
+      defaultData: { todos: [], totalCount: 0, hasMore: false }
+    }
+  );
 }
 
 /**
  * Todoのステータスを更新
  */
 export async function updateTodoStatus(todoId: string, status: any): Promise<ApiResponse<Todo>> {
-  try {
-    setLoadingState(true);
-    
-    const todo = TodoService.updateTodoStatus(todoId, status);
-    
-    logActivity('todo', `Todoステータス更新: ${status}`, {
-      todoId: todo.id,
-      title: todo.title,
-      status: status
-    });
-    
-    // インサイト生成
-    generateTodoInsights();
-    
-    setLoadingState(false);
-    
-    return {
-      success: true,
-      data: todo,
-      message: 'Todoのステータスを更新しました',
-      timestamp: new Date()
-    };
-  } catch (error) {
-    setLoadingState(false);
-    const errorMessage = error instanceof Error ? error.message : 'Todoステータスの更新に失敗しました';
-    setErrorState(errorMessage);
-    
-    return {
-      success: false,
-      data: {} as Todo,
-      error: errorMessage,
-      timestamp: new Date()
-    };
-  }
+  return handleServiceOperation(
+    async () => {
+      const todo = TodoService.updateTodoStatus(todoId, status);
+
+      logActivity('todo', `Todoステータス更新: ${status}`, {
+        todoId: todo.id,
+        title: todo.title,
+        status: status
+      });
+
+      // インサイト生成
+      generateTodoInsights();
+
+      return todo;
+    },
+    {
+      successMessage: 'Todoのステータスを更新しました',
+      errorMessage: 'Todoステータスの更新に失敗しました'
+    }
+  );
 }
 
 /**
  * Todo統計を取得
  */
 export async function getTodoStats(): Promise<ApiResponse<TodoStats>> {
-  try {
-    const stats = TodoService.calculateTodoStats();
-    
-    return {
-      success: true,
-      data: stats,
-      timestamp: new Date()
-    };
-  } catch (error) {
-    const errorMessage = error instanceof Error ? error.message : 'Todo統計の取得に失敗しました';
-    
-    return {
-      success: false,
-      data: {} as TodoStats,
-      error: errorMessage,
-      timestamp: new Date()
-    };
-  }
+  return handleServiceOperation(
+    () => TodoService.calculateTodoStats(),
+    {
+      useLoading: false,
+      updateErrorState: false,
+      errorMessage: 'Todo統計の取得に失敗しました'
+    }
+  );
 }
 
 // ===== ダッシュボードサービス =====
@@ -478,46 +393,28 @@ export async function getTodoStats(): Promise<ApiResponse<TodoStats>> {
  * ダッシュボードデータを取得
  */
 export async function getDashboardData(): Promise<ApiResponse<DashboardData>> {
-  try {
-    setLoadingState(true);
-    
-    // 各統計データを並行取得
-    const [weightStatsResult, sleepStatsResult, todoStatsResult] = await Promise.all([
-      getWeightStats(),
-      getSleepStats(),
-      getTodoStats()
-    ]);
-    
-    const recentActivities = getRecentActivities(10);
-    const insights = getActiveInsights();
-    
-    const dashboardData: DashboardData = {
-      weightStats: weightStatsResult.data,
-      sleepStats: sleepStatsResult.data,
-      todoStats: todoStatsResult.data,
-      recentActivities,
-      insights
-    };
-    
-    setLoadingState(false);
-    
-    return {
-      success: true,
-      data: dashboardData,
-      timestamp: new Date()
-    };
-  } catch (error) {
-    setLoadingState(false);
-    const errorMessage = error instanceof Error ? error.message : 'ダッシュボードデータの取得に失敗しました';
-    setErrorState(errorMessage);
-    
-    return {
-      success: false,
-      data: {} as DashboardData,
-      error: errorMessage,
-      timestamp: new Date()
-    };
-  }
+  return handleServiceOperation(
+    async () => {
+      // 各統計データを並行取得
+      const [weightStatsResult, sleepStatsResult, todoStatsResult] = await Promise.all([
+        getWeightStats(),
+        getSleepStats(),
+        getTodoStats()
+      ]);
+
+      const recentActivities = getRecentActivities(10);
+      const insights = getActiveInsights();
+
+      return {
+        weightStats: weightStatsResult.data,
+        sleepStats: sleepStatsResult.data,
+        todoStats: todoStatsResult.data,
+        recentActivities,
+        insights
+      };
+    },
+    { errorMessage: 'ダッシュボードデータの取得に失敗しました' }
+  );
 }
 
 // ===== アクティビティログ =====
