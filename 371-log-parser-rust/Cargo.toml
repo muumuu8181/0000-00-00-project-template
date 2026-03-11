@@ -1,0 +1,19 @@
+[package]
+name = "log-parser"
+version = "0.1.0"
+edition = "2021"
+authors = ["Jules"]
+description = "A log parser library supporting Apache, Nginx, JSON, and Syslog formats."
+license = "MIT"
+
+[dependencies]
+nom = "7.1"
+regex = "1.10"
+chrono = { version = "0.4", features = ["serde"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+thiserror = "1.0"
+
+[dev-dependencies]
+anyhow = "1.0"
+tempfile = "3.8"
