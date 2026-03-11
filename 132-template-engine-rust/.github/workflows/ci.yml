@@ -1,0 +1,37 @@
+name: CI - Template Engine Rust
+
+on:
+  push:
+    paths:
+      - '132-template-engine-rust/**'
+  pull_request:
+    paths:
+      - '132-template-engine-rust/**'
+
+jobs:
+  test:
+    name: Test & Lint
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: 132-template-engine-rust
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy, rustfmt
+
+      - name: Build
+        run: cargo build --verbose
+
+      - name: Run tests
+        run: cargo test --verbose
+
+      - name: Lint (Clippy)
+        run: cargo clippy --all-targets --all-features -- -D warnings
+
+      - name: Format Check
+        run: cargo fmt --all -- --check
