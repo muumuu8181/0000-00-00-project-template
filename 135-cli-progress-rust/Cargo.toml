@@ -1,0 +1,9 @@
+[package]
+name = "cli-progress-rust"
+version = "0.1.0"
+edition = "2021"
+description = "Terminal progress bar library for Rust with multi-bar support, ETA calculation, custom styles, and spinner variants."
+license = "MIT"
+
+[dependencies]
+crossterm = "0.27"
