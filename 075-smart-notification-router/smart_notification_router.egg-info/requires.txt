@@ -1,0 +1,9 @@
+appdaemon
+
+[dev]
+pytest
+pytest-asyncio
+ruff
+black
+mypy
+types-setuptools

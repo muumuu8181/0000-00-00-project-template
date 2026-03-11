@@ -1,0 +1,16 @@
+Metadata-Version: 2.4
+Name: smart-notification-router
+Version: 0.1.0
+Summary: Intelligent notification routing for Home Assistant via AppDaemon
+License: MIT
+Requires-Python: >=3.10
+License-File: LICENSE
+Requires-Dist: appdaemon
+Provides-Extra: dev
+Requires-Dist: pytest; extra == "dev"
+Requires-Dist: pytest-asyncio; extra == "dev"
+Requires-Dist: ruff; extra == "dev"
+Requires-Dist: black; extra == "dev"
+Requires-Dist: mypy; extra == "dev"
+Requires-Dist: types-setuptools; extra == "dev"
+Dynamic: license-file
