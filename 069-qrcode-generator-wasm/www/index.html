@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title>QR Code Generator WASM</title>
+    <style>
+      body { font-family: sans-serif; padding: 20px; }
+      .controls { display: flex; flex-direction: column; gap: 10px; max-width: 400px; margin-bottom: 20px; }
+      .row { display: flex; align-items: center; justify-content: space-between; }
+      label { display: flex; align-items: center; gap: 10px; }
+      #output { border: 1px solid #ccc; padding: 10px; min-height: 200px; display: flex; justify-content: center; align-items: center; background: #eee; }
+      #error { color: red; margin-top: 10px; }
+    </style>
+  </head>
+  <body>
+    <h1>QR Code Generator (WASM)</h1>
+    <div class="controls">
+      <div class="row">
+        <label>Text:</label>
+        <input type="text" id="text" value="Hello WASM">
+      </div>
+      <div class="row">
+        <label>Error Correction:</label>
+        <select id="ec-level">
+          <option value="L">L (7%)</option>
+          <option value="M" selected>M (15%)</option>
+          <option value="Q">Q (25%)</option>
+          <option value="H">H (30%)</option>
+        </select>
+      </div>
+      <div class="row">
+        <label>Micro QR:</label>
+        <input type="checkbox" id="micro-qr">
+      </div>
+      <div class="row">
+        <label>Dark Color:</label>
+        <input type="color" id="dark-color" value="#000000">
+      </div>
+      <div class="row">
+        <label>Light Color:</label>
+        <input type="color" id="light-color" value="#ffffff">
+      </div>
+      <div class="row">
+        <label>Format:</label>
+        <select id="format">
+          <option value="svg">SVG</option>
+          <option value="png">PNG</option>
+        </select>
+      </div>
+      <button id="generate-btn">Generate</button>
+    </div>
+    <div id="output"></div>
+    <div id="error"></div>
+    <script src="./bootstrap.js"></script>
+  </body>
+</html>
