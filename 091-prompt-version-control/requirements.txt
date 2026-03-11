@@ -1,0 +1,8 @@
+click
+rich
+openai
+anthropic
+pytest
+ruff
+mypy
+python-dotenv

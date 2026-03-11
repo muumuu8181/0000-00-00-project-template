@@ -1,0 +1,25 @@
+[project]
+name = "prompt-version-control"
+version = "0.1.0"
+description = "Git-like version control system for LLM prompts"
+authors = [{name = "Jules", email = "jules@example.com"}]
+requires-python = ">=3.10"
+
+[tool.ruff]
+line-length = 88
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "B", "I"]
+ignore = []
+
+[tool.mypy]
+python_version = "3.10"
+strict = true
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = "test_*.py"
+python_classes = "Test*"
+python_functions = "test_*"
