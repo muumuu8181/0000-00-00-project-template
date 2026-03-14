@@ -1,0 +1,38 @@
+title: Air Quality Dashboard
+views:
+  - title: Overview
+    cards:
+      - type: vertical-stack
+        cards:
+          - type: markdown
+            content: >
+              ## Air Quality Status
+
+              **Level:** {{ states('sensor.air_quality_recommendation') }}
+
+              {{ state_attr('sensor.air_quality_recommendation', 'message') }}
+
+          - type: entities
+            title: Current Readings
+            entities:
+              - entity: sensor.air_quality_pm2_5
+              - entity: sensor.air_quality_co2
+              - entity: sensor.air_quality_voc
+              - entity: sensor.air_quality_humidity
+              - entity: sensor.air_quality_temperature
+
+          - type: conditional
+            conditions:
+              - entity: sensor.air_quality_recommendation
+                state: "Hazardous"
+            card:
+              type: markdown
+              content: |
+                # 🚨 CRITICAL ALERT
+                {{ state_attr('sensor.air_quality_recommendation', 'alerts') }}
+
+          - type: history-graph
+            entities:
+              - sensor.air_quality_pm2_5
+              - sensor.air_quality_co2
+            hours_to_show: 24

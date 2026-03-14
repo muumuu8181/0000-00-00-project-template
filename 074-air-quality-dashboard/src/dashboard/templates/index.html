@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Air Quality Dashboard</title>
+    <style>
+        body { font-family: sans-serif; max-width: 800px; margin: 0 auto; padding: 20px; }
+        .card { border: 1px solid #ccc; padding: 15px; border-radius: 8px; margin-bottom: 20px; }
+        .metric { display: flex; justify-content: space-between; margin-bottom: 10px; }
+        .metric-value { font-weight: bold; }
+        .status-Good { color: green; }
+        .status-Moderate { color: orange; }
+        .status-Unhealthy { color: red; }
+        .status-Hazardous { color: purple; font-weight: bold; }
+        .alert { background-color: #ffeeba; border: 1px solid #ffdf7e; padding: 10px; border-radius: 5px; margin-bottom: 10px; }
+        .alert.critical { background-color: #f8d7da; border-color: #f5c6cb; color: #721c24; }
+    </style>
+    <script>
+        function refresh() {
+            window.location.reload();
+        }
+        setInterval(refresh, 5000);
+    </script>
+</head>
+<body>
+    <h1>Air Quality Dashboard</h1>
+
+    <div class="card">
+        <h2>Current Readings</h2>
+        <div class="metric"><span>PM2.5:</span> <span class="metric-value">{{ data.pm25 | round(1) }} µg/m³</span></div>
+        <div class="metric"><span>CO2:</span> <span class="metric-value">{{ data.co2 | round(0) }} ppm</span></div>
+        <div class="metric"><span>VOC:</span> <span class="metric-value">{{ data.voc | round(0) }} ppb</span></div>
+        <div class="metric"><span>Humidity:</span> <span class="metric-value">{{ data.humidity | round(1) }} %</span></div>
+        <div class="metric"><span>Temperature:</span> <span class="metric-value">{{ data.temperature | round(1) }} °C</span></div>
+        <small>Last updated: {{ data.timestamp }}</small>
+    </div>
+
+    <div class="card">
+        <h2>Health Recommendation</h2>
+        <h3 class="status-{{ recommendation.level }}">{{ recommendation.level }}</h3>
+        <p>{{ recommendation.message }}</p>
+        {% if recommendation.action_required %}
+            <p><strong>Action Required!</strong></p>
+        {% endif %}
+    </div>
+
+    {% if alerts %}
+    <div class="card">
+        <h2>Active Alerts</h2>
+        {% for alert in alerts %}
+            <div class="alert {{ alert.severity }}">
+                <strong>{{ alert.parameter }}:</strong> {{ alert.message }} (Value: {{ alert.value | round(1) }})
+            </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+</body>
+</html>

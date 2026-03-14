@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+    paths:
+      - '074-air-quality-dashboard/**'
+  pull_request:
+    paths:
+      - '074-air-quality-dashboard/**'
+
+defaults:
+  run:
+    working-directory: 074-air-quality-dashboard
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Lint
+        run: make lint
+
+      - name: Test
+        run: make test
