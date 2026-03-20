@@ -1,0 +1,77 @@
+{
+  "name": "todo-density-heatmap",
+  "displayName": "TODO Density Heatmap",
+  "description": "Visualize TODO/FIXME/HACK comment density as a heatmap.",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished",
+    "onCommand:todo-density.showHeatmap"
+  ],
+  "main": "./out/src/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "todo-density-view-container",
+          "title": "TODO Density",
+          "icon": "$(output)"
+        }
+      ]
+    },
+    "views": {
+      "todo-density-view-container": [
+        {
+          "id": "todo-density-list-view",
+          "name": "TODOs"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "todo-density.showHeatmap",
+        "title": "Show Heatmap"
+      },
+      {
+        "command": "todo-density.refresh",
+        "title": "Refresh TODOs",
+        "icon": "$(refresh)"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "todo-density.refresh",
+          "when": "view == todo-density-list-view",
+          "group": "navigation"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "lint": "eslint src --ext ts",
+    "test": "npm run compile && mocha --ui tdd --reporter spec out/tests/**/*.test.js"
+  },
+  "devDependencies": {
+    "@types/d3": "^7.4.3",
+    "@types/mocha": "^10.0.7",
+    "@types/node": "^20.x",
+    "@types/vscode": "^1.90.0",
+    "@typescript-eslint/eslint-plugin": "^7.14.1",
+    "@typescript-eslint/parser": "^7.14.1",
+    "eslint": "^8.57.0",
+    "mocha": "^10.4.0",
+    "typescript": "^5.4.5"
+  },
+  "dependencies": {
+    "d3": "^7.9.0"
+  }
+}
