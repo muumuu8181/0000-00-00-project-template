@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    strategy:
+      matrix:
+        node-version: [18.x]
+
+    steps:
+    - uses: actions/checkout@v3
+
+    - name: Use Node.js ${{ matrix.node-version }}
+      uses: actions/setup-node@v3
+      with:
+        node-version: ${{ matrix.node-version }}
+        cache: 'npm'
+        cache-dependency-path: 020-snippet-ai-tagger/package-lock.json
+
+    - name: Install Dependencies
+      working-directory: ./020-snippet-ai-tagger
+      run: npm ci
+
+    - name: Lint
+      working-directory: ./020-snippet-ai-tagger
+      run: npm run lint
+
+    - name: Typecheck
+      working-directory: ./020-snippet-ai-tagger
+      run: npm run compile
+
+    - name: Test
+      working-directory: ./020-snippet-ai-tagger
+      run: npm test

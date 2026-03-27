@@ -1,0 +1,53 @@
+{
+  "name": "snippet-ai-tagger",
+  "displayName": "Snippet AI Tagger",
+  "description": "Manage VS Code snippets with AI-generated tags, semantic search, and usage analytics.",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "snippet-ai-tagger.addSnippet",
+        "title": "Snippet AI: Add Snippet"
+      },
+      {
+        "command": "snippet-ai-tagger.searchSnippets",
+        "title": "Snippet AI: Search Snippets"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src --ext ts",
+    "test": "mocha --require ts-node/register --recursive \"tests/**/*.test.ts\""
+  },
+  "devDependencies": {
+    "@types/chai": "^4.3.5",
+    "@types/mocha": "^10.0.1",
+    "@types/node": "18.x",
+    "@types/sinon": "^21.0.0",
+    "@types/vscode": "^1.80.0",
+    "@typescript-eslint/eslint-plugin": "^5.59.8",
+    "@typescript-eslint/parser": "^5.59.8",
+    "chai": "^4.3.7",
+    "eslint": "^8.41.0",
+    "mocha": "^10.2.0",
+    "sinon": "^15.2.0",
+    "ts-node": "^10.9.1",
+    "typescript": "^5.1.3"
+  },
+  "dependencies": {
+    "fuse.js": "^6.6.2",
+    "openai": "^4.0.0"
+  }
+}
