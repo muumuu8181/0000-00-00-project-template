@@ -1,0 +1,10 @@
+{
+  "id": "code-block-runner",
+  "name": "Code Block Runner",
+  "version": "1.0.0",
+  "minAppVersion": "0.15.0",
+  "description": "Execute code blocks inside Obsidian notes",
+  "author": "Code Block Runner",
+  "authorUrl": "https://github.com/muumuu8181/0000-00-00-project-template",
+  "isDesktopOnly": true
+}
