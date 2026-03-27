@@ -1,0 +1,32 @@
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model Note {
+  id         String   @id @default(cuid())
+  title      String
+  content    String
+  isPinned   Boolean  @default(false)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+  notebookId String?
+  notebook   Notebook? @relation(fields: [notebookId], references: [id])
+  tags       Tag[]
+}
+
+model Notebook {
+  id    String @id @default(cuid())
+  name  String @unique
+  notes Note[]
+}
+
+model Tag {
+  id    String @id @default(cuid())
+  name  String @unique
+  notes Note[]
+}
