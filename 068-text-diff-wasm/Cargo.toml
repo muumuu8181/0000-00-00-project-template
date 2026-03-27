@@ -1,0 +1,20 @@
+[package]
+name = "text-diff-wasm"
+version = "0.1.0"
+edition = "2021"
+authors = ["Jules"]
+description = "A Myers diff algorithm compiled to WebAssembly for fast, accurate text/code diff generation."
+license = "MIT"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+wasm-bindgen = "0.2"
+similar = { version = "2.4", features = ["unicode", "inline"] }
+serde = { version = "1.0", features = ["derive"] }
+serde-wasm-bindgen = "0.6"
+console_error_panic_hook = "0.1.7"
+
+[dev-dependencies]
+wasm-bindgen-test = "0.3"

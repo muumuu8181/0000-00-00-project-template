@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+    branches: [ main, master ]
+    paths:
+      - '068-text-diff-wasm/**'
+  pull_request:
+    branches: [ main, master ]
+    paths:
+      - '068-text-diff-wasm/**'
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: 068-text-diff-wasm
+
+    steps:
+    - uses: actions/checkout@v3
+
+    - name: Install Rust
+      uses: dtolnay/rust-toolchain@stable
+      with:
+        toolchain: stable
+        components: clippy, rustfmt
+
+    - name: Install wasm-pack
+      run: curl https://rustwasm.github.io/wasm-pack/installer/init.sh -sSf | sh
+
+    - name: Run Lint
+      run: make lint
+
+    - name: Run Unit Tests (Rust)
+      run: make test
+
+    - name: Run Wasm Tests (Headless Chrome)
+      run: wasm-pack test --headless --chrome
+
+    - name: Build Wasm
+      run: make build
