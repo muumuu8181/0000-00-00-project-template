@@ -1,62 +1,63 @@
 {
   "project": {
-    "name": "step-tracker-app",
-    "created": "2025-08-30T00:00:00.000Z",
+    "name": "recipe-manager-app",
+    "created": "2025-10-26T00:00:00.000Z",
     "template": "custom",
-    "version": "0.42"
+    "version": "1.0.0"
   },
   "app": {
-    "name": "万歩計日々記録アプリ",
-    "nameEn": "Step Tracker App",
-    "description": "日々の歩数を記録・管理するアプリ",
+    "name": "レシピ管理アプリ",
+    "nameEn": "Recipe Manager",
+    "description": "レシピの登録、検索、栄養計算、買い物リスト管理アプリ",
     "version": "1.0.0",
     "author": "",
     "license": "MIT"
   },
   "database": {
-    "collection": "step_records",
-    "subCollections": [],
+    "collection": "recipes",
+    "subCollections": ["shoppingList"],
     "structure": {
-      "date": "string",
-      "steps": "number",
-      "memo": "string",
+      "title": "string",
+      "ingredients": "array",
+      "instructions": "string",
+      "tags": "array",
       "createdAt": "string",
       "updatedAt": "string"
     }
   },
   "ui": {
-    "primaryColor": "#ff0080",
-    "secondaryColor": "#8000ff",
-    "dangerColor": "#dc3545",
-    "successColor": "#00ff80",
-    "warningColor": "#ffff00",
-    "infoColor": "#00ffff",
+    "primaryColor": "#4ade80",
+    "secondaryColor": "#64748b",
+    "dangerColor": "#ef4444",
+    "successColor": "#22c55e",
+    "warningColor": "#f59e0b",
+    "infoColor": "#3b82f6",
     "buttons": {
-      "save": "💾 保存",
-      "delete": "🗑️ 削除",
-      "edit": "✏️ 編集",
-      "cancel": "❌ キャンセル",
-      "login": "Googleでログイン",
-      "logout": "ログアウト"
+      "save": "Save Recipe",
+      "delete": "Delete",
+      "edit": "Edit",
+      "cancel": "Cancel",
+      "login": "Login",
+      "logout": "Logout"
     },
     "labels": {
-      "itemSize": "アイテムサイズ",
-      "color": "色",
-      "title": "タイトル",
-      "type": "タイプ"
+      "itemSize": "Size",
+      "color": "Color",
+      "title": "Title",
+      "type": "Type"
     },
     "defaultValue": 10,
     "gridSize": 30,
-    "panelMode": true,
+    "panelMode": false,
     "gridMode": false
   },
   "features": {
-    "authentication": true,
-    "realtimeSync": true,
-    "offlineSupport": false,
-    "multiDevice": true,
-    "dataExport": false,
-    "dataImport": false,
+    "authentication": false,
+    "realtimeSync": false,
+    "offlineSupport": true,
+    "multiDevice": false,
+    "dataExport": true,
+    "dataImport": true,
     "darkMode": false,
     "multiLanguage": false
   },
@@ -67,32 +68,27 @@
     "ssl": true
   },
   "development": {
-    "localServerPort": 8000,
-    "hotReload": false,
+    "localServerPort": 3000,
+    "hotReload": true,
     "debugMode": true,
-    "testFramework": "none"
+    "testFramework": "vitest"
   },
   "paths": {
     "app": "CREATE/web/app/",
     "assets": "CREATE/web/assets/",
-    "react_components": "CREATE/app/web/src/",
+    "react_components": "CREATE/web/app/src/",
     "core_system": "PROTECT/core-system/",
     "configs": "CHANGE/configs/",
     "tests": "CHANGE/improvements/tests/"
   },
   "metadata": {
-    "lastModified": "2025-01-10T00:00:00.000Z",
+    "lastModified": "2025-10-26T00:00:00.000Z",
     "modifiedBy": "AI Assistant",
     "changeLog": [
       {
-        "version": "0.34",
-        "date": "2025-01-10",
-        "changes": "グリッドトグル問題修正"
-      },
-      {
-        "version": "0.35",
-        "date": "2025-01-10",
-        "changes": "README充実化（GitHub公開手順追加）、デバッグ機能保護、日付必須化"
+        "version": "1.0.0",
+        "date": "2025-10-26",
+        "changes": "Initial Recipe Manager Implementation"
       }
     ]
   }
