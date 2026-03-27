@@ -1,0 +1,10 @@
+{
+  "id": "obsidian-note-aging-indicator",
+  "name": "Note Aging Indicator",
+  "version": "1.0.0",
+  "minAppVersion": "0.15.0",
+  "description": "Show how old and stale each note is using color-coded aging indicators in the file explorer.",
+  "author": "Obsidian Plugin Dev",
+  "authorUrl": "",
+  "isDesktopOnly": false
+}
