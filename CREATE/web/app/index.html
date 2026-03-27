@@ -163,6 +163,12 @@
             </div>
         </div>
 
+        <!-- パネル5: 習慣トラッカー (React App) -->
+        <div class="section-panel panel-L">
+            <span class="panel-number">[5-L]</span>
+            <div id="habit-tracker-root"></div>
+        </div>
+
         <!-- ⚠️ パネル3: ログ（削除禁止） -->
         <div class="section-panel panel-L">
             <span class="panel-number">[3-L]</span>
@@ -191,7 +197,15 @@
         
     </div>
 
+    <script type="module" src="./src/main.tsx"></script>
+
     <script>
         // Firebase初期化（外部ファイルから）
         document.addEventListener('DOMContentLoaded', () => {
             if (typeof initializeFirebase === 'function') {
+                initializeFirebase();
+            }
+        });
+    </script>
+</body>
+</html>
