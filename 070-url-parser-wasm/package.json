@@ -1,0 +1,13 @@
+{
+  "name": "url-parser-wasm",
+  "version": "0.1.0",
+  "description": "WASM URL Parser",
+  "scripts": {
+    "build": "wasm-pack build --target web",
+    "test": "wasm-pack test --headless --firefox",
+    "start": "cd www && npm start"
+  },
+  "devDependencies": {
+    "wasm-pack": "^0.12.1"
+  }
+}

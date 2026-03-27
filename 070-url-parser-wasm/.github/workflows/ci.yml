@@ -1,0 +1,38 @@
+name: URL Parser WASM CI
+
+on:
+  push:
+    paths:
+      - '070-url-parser-wasm/**'
+  pull_request:
+    paths:
+      - '070-url-parser-wasm/**'
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install Rust
+        run: |
+          rustup toolchain install stable
+          rustup default stable
+          rustup target add wasm32-unknown-unknown
+
+      - name: Build and Test
+        working-directory: 070-url-parser-wasm
+        run: |
+          # Install deps including wasm-pack
+          make install-deps
+          # Run lint
+          make lint
+          # Run tests
+          make test
+          # Verify build
+          make build
