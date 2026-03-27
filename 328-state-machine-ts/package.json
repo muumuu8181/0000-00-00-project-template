@@ -1,0 +1,30 @@
+{
+  "name": "328-state-machine-ts",
+  "version": "1.0.0",
+  "description": "Typed finite state machine with discriminated unions and DOT export",
+  "main": "src/index.ts",
+  "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "build": "tsc",
+    "lint": "eslint . --ext .ts",
+    "format": "prettier --write ."
+  },
+  "keywords": [
+    "state-machine",
+    "typescript",
+    "fsm",
+    "dot",
+    "graphviz"
+  ],
+  "author": "Jules",
+  "license": "MIT",
+  "devDependencies": {
+    "typescript": "^5.0.0",
+    "vitest": "^1.0.0",
+    "eslint": "^8.0.0",
+    "prettier": "^3.0.0",
+    "@typescript-eslint/parser": "^6.0.0",
+    "@typescript-eslint/eslint-plugin": "^6.0.0"
+  }
+}
