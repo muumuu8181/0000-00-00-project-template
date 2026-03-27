@@ -1,0 +1,10 @@
+{
+  "id": "obsidian-pomodoro-timer",
+  "name": "Pomodoro Timer",
+  "version": "1.0.0",
+  "minAppVersion": "0.15.0",
+  "description": "Built-in Pomodoro timer in the Obsidian status bar",
+  "author": "Obsidian Pomodoro Timer",
+  "authorUrl": "",
+  "isDesktopOnly": false
+}
