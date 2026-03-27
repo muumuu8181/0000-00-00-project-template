@@ -1,0 +1,29 @@
+name: CI (Price Drop Tracker)
+
+on:
+  push:
+    paths:
+      - '008-price-drop-tracker/**'
+  pull_request:
+    paths:
+      - '008-price-drop-tracker/**'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ./008-price-drop-tracker
+
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+          cache-dependency-path: '008-price-drop-tracker/package-lock.json'
+
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm run test
