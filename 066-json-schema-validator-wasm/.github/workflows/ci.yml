@@ -1,0 +1,33 @@
+name: 066-json-schema-validator-wasm
+
+on:
+  push:
+    paths:
+      - '066-json-schema-validator-wasm/**'
+  pull_request:
+    paths:
+      - '066-json-schema-validator-wasm/**'
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: 066-json-schema-validator-wasm
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+      - uses: jetli/wasm-pack-action@v0.4.0
+      - name: Install dependencies
+        run: |
+            sudo apt-get update
+            sudo apt-get install -y build-essential
+      - name: Build
+        run: make build
+      - name: Test
+        run: make test
+      - name: Lint
+        run: make lint
