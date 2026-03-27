@@ -1,0 +1,36 @@
+name: 104-git-history-exporter CI
+
+on:
+  push:
+    paths:
+      - '104-git-history-exporter/**'
+  pull_request:
+    paths:
+      - '104-git-history-exporter/**'
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: 104-git-history-exporter
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: |
+          pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Lint
+        run: make lint
+
+      - name: Test
+        run: make test
