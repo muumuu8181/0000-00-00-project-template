@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JSON Schema Validator WASM</title>
+    <style>
+        body { font-family: sans-serif; max-width: 800px; margin: 0 auto; padding: 20px; }
+        textarea { width: 100%; height: 150px; margin-bottom: 10px; font-family: monospace; }
+        .error { color: red; }
+        .success { color: green; }
+        pre { background: #f0f0f0; padding: 10px; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <h1>JSON Schema Validator (WASM)</h1>
+
+    <h3>Schema</h3>
+    <textarea id="schema">{"type": "string"}</textarea>
+
+    <h3>Instance</h3>
+    <textarea id="instance">"hello"</textarea>
+
+    <button id="validateBtn">Validate</button>
+
+    <h3>Result</h3>
+    <div id="result"></div>
+
+    <script type="module">
+        import init, { validate } from './pkg/json_schema_validator_wasm.js';
+
+        async function run() {
+            await init();
+
+            document.getElementById('validateBtn').addEventListener('click', () => {
+                const schema = document.getElementById('schema').value;
+                const instance = document.getElementById('instance').value;
+                const resultDiv = document.getElementById('result');
+
+                try {
+                    const result = validate(schema, instance);
+                    console.log(result);
+
+                    if (result.valid) {
+                        resultDiv.innerHTML = '<div class="success">Valid!</div>';
+                    } else {
+                        const errorDiv = document.createElement('div');
+                        errorDiv.className = 'error';
+                        errorDiv.textContent = 'Invalid:';
+                        resultDiv.innerHTML = '';
+                        resultDiv.appendChild(errorDiv);
+
+                        const ul = document.createElement('ul');
+                        result.errors.forEach(err => {
+                            const li = document.createElement('li');
+                            li.textContent = `${err.message} (at ${err.instance_path})`;
+                            ul.appendChild(li);
+                        });
+                        resultDiv.appendChild(ul);
+                    }
+                } catch (e) {
+                    console.error(e);
+                    resultDiv.textContent = `Error: ${e}`;
+                    resultDiv.className = 'error';
+                }
+            });
+        }
+
+        run();
+    </script>
+</body>
+</html>

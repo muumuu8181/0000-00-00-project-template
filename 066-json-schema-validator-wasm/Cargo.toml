@@ -1,0 +1,33 @@
+[package]
+name = "json-schema-validator-wasm"
+version = "0.1.0"
+authors = ["Jules"]
+edition = "2021"
+description = "JSON Schema validator compiled to WebAssembly"
+license = "MIT"
+repository = "https://github.com/your-repo/json-schema-validator-wasm"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[features]
+default = ["console_error_panic_hook"]
+
+[dependencies]
+wasm-bindgen = "0.2"
+jsonschema = { version = "0.17", default-features = false }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+getrandom = { version = "0.2", features = ["js"] }
+serde-wasm-bindgen = "0.6"
+# Pin ahash to 0.8.6 to avoid pulling in getrandom 0.3 which requires explicit wasm config
+ahash = "=0.8.6"
+
+# The `console_error_panic_hook` crate provides better debugging of panics by
+# logging them with `console.error`. This is great for development, but requires
+# all the `std::fmt` and `std::panicking` infrastructure, so isn't great for
+# code size when deploying.
+console_error_panic_hook = { version = "0.1.6", optional = true }
+
+[dev-dependencies]
+wasm-bindgen-test = "0.3"
