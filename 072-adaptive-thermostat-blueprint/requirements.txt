@@ -1,0 +1,10 @@
+flask
+requests
+python-dotenv
+# Testing & Code Quality
+pytest
+pytest-mock
+ruff
+black
+mypy
+types-requests
