@@ -195,3 +195,14 @@
         // Firebase初期化（外部ファイルから）
         document.addEventListener('DOMContentLoaded', () => {
             if (typeof initializeFirebase === 'function') {
+                // Call initializeFirebase if defined
+                try {
+                    initializeFirebase();
+                } catch(e) {
+                    console.log('Firebase init not ready yet');
+                }
+            }
+        });
+    </script>
+</body>
+</html>
