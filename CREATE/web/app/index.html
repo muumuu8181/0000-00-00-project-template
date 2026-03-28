@@ -187,6 +187,7 @@
             <button class="universal-copy-btn" onclick="checkFirebaseConfig()" style="background: #dc3545; color: white; border: none; padding: 8px 12px; border-radius: 5px; cursor: pointer; margin: 5px;">🔧 Firebase設定</button>
             <button class="universal-copy-btn" onclick="testPopup()" style="background: #20c997; color: white; border: none; padding: 8px 12px; border-radius: 5px; cursor: pointer; margin: 5px;">🧪 ポップアップテスト</button>
             <button class="universal-copy-btn" onclick="window.open('test-error.html', '_blank')" style="background: #e74c3c; color: white; border: none; padding: 8px 12px; border-radius: 5px; cursor: pointer; margin: 5px;">🚨 エラーテスト</button>
+            <button class="universal-copy-btn" onclick="window.location.href='file-share.html'" style="background: #007bff; color: white; border: none; padding: 8px 12px; border-radius: 5px; cursor: pointer; margin: 5px;">🔐 ファイル共有</button>
         </div>
         
     </div>
@@ -195,3 +196,10 @@
         // Firebase初期化（外部ファイルから）
         document.addEventListener('DOMContentLoaded', () => {
             if (typeof initializeFirebase === 'function') {
+
+                initializeFirebase();
+            }
+        });
+    </script>
+</body>
+</html>
