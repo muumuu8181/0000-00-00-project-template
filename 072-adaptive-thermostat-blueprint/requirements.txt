@@ -1,0 +1,7 @@
+requests
+pytest
+ruff
+black
+mypy
+types-requests
+python-dotenv
