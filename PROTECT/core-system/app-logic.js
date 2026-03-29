@@ -4,7 +4,7 @@
 // 歩数記録保存
 window.saveStepRecord = async () => {
     if (!currentUser) {
-        log('❌ ログインが必要です');
+        console.log('❌ ログインが必要です');
         return;
     }
 
@@ -13,12 +13,12 @@ window.saveStepRecord = async () => {
     const memo = document.getElementById('memo').value;
 
     if (!date || !steps) {
-        log('❌ 日付と歩数を入力してください');
+        console.log('❌ 日付と歩数を入力してください');
         return;
     }
 
     try {
-        log('💾 歩数データを保存中...');
+        console.log('💾 歩数データを保存中...');
         
         const now = new Date();
         const stepData = {
@@ -33,7 +33,7 @@ window.saveStepRecord = async () => {
 
         const userRef = database.ref(`users/${currentUser.uid}/step_records`);
         await userRef.push(stepData);
-        log(`✅ 保存完了: ${date} - ${steps}歩`);
+        console.log(`✅ 保存完了: ${date} - ${steps}歩`);
         
         // 入力フィールドをクリア
         document.getElementById('stepCount').value = '';
@@ -42,14 +42,14 @@ window.saveStepRecord = async () => {
         // データを再読み込み
         loadUserStepData(currentUser.uid);
     } catch (error) {
-        log(`❌ 保存エラー: ${error.message}`);
+        console.log(`❌ 保存エラー: ${error.message}`);
     }
 };
 
 // 歩数記録削除
 window.deleteStepEntry = async (entryId) => {
     if (!currentUser) {
-        log('❌ ログインが必要です');
+        console.log('❌ ログインが必要です');
         return;
     }
     
@@ -58,30 +58,30 @@ window.deleteStepEntry = async (entryId) => {
     }
     
     try {
-        log(`🗑️ 歩数データ削除中: ${entryId}`);
+        console.log(`🗑️ 歩数データ削除中: ${entryId}`);
         const entryRef = database.ref(`users/${currentUser.uid}/step_records/${entryId}`);
         await entryRef.remove();
-        log(`✅ 削除完了: ${entryId}`);
+        console.log(`✅ 削除完了: ${entryId}`);
     } catch (error) {
-        log(`❌ 削除エラー: ${error.message}`);
+        console.log(`❌ 削除エラー: ${error.message}`);
     }
 };
 
 // 履歴更新
 window.refreshHistory = () => {
     if (!currentUser) {
-        log('❌ ログインが必要です');
+        console.log('❌ ログインが必要です');
         return;
     }
     
-    log('🔄 履歴を更新中...');
+    console.log('🔄 履歴を更新中...');
     loadUserStepData(currentUser.uid);
 };
 
 // 履歴エクスポート
 window.exportHistory = () => {
     if (!currentUser) {
-        log('❌ ログインが必要です');
+        console.log('❌ ログインが必要です');
         return;
     }
     
@@ -98,7 +98,7 @@ window.exportHistory = () => {
     document.body.removeChild(a);
     URL.revokeObjectURL(url);
     
-    log('📤 履歴エクスポート完了');
+    console.log('📤 履歴エクスポート完了');
 };
 
 // ユーザーの歩数データを読み込み
@@ -119,10 +119,10 @@ function loadUserStepData(userId) {
                 return `<div style="display: flex; justify-content: space-between; align-items: center; padding: 8px; border-bottom: 1px solid #eee; background: white; margin-bottom: 5px; border-radius: 3px;"><span>${displayText}</span><button onclick="deleteStepEntry('${entry.id}')" style="background: #dc3545; color: white; border: none; padding: 4px 8px; border-radius: 3px; cursor: pointer; font-size: 12px;">🗑️</button></div>`;
             }).join('');
             
-            log(`📊 履歴読み込み完了: ${entries.length}件`);
+            console.log(`📊 履歴読み込み完了: ${entries.length}件`);
         } else {
             historyDiv.innerHTML = '<p style="text-align: center; color: #666;">まだ記録がありません</p>';
-            log('📊 履歴: データなし');
+            console.log('📊 履歴: データなし');
         }
     });
 }
