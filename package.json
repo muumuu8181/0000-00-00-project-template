@@ -9,11 +9,12 @@
     "check:unused": "knip --config CHANGE/configs/tools/knip.json && ts-prune --project CHANGE/configs/typescript/tsconfig.json && depcruise -v .dependency-cruiser.cjs",
     "test": "vitest run --config CHANGE/configs/build/vitest.config.ts",
     "test:e2e": "playwright test --config CHANGE/configs/build/playwright.config.ts",
-    "lint": "eslint . --ext .ts,.tsx,.js,.jsx",
+    "lint": "cross-env ESLINT_USE_FLAT_CONFIG=false eslint . --ext .ts,.tsx,.js,.jsx",
     "format": "prettier --write .",
     "dev": "vite --config CHANGE/configs/build/vite.config.ts",
     "build": "vite build --config CHANGE/configs/build/vite.config.ts",
-    "preview": "vite preview --config CHANGE/configs/build/vite.config.ts"
+    "preview": "vite preview --config CHANGE/configs/build/vite.config.ts",
+    "prepare": "husky"
   },
   "keywords": [
     "universal-template",
@@ -51,17 +52,27 @@
     "test": "CHANGE-変更する/improvements/tests"
   },
   "type": "commonjs",
+  "lint-staged": {
+    "*.{js,jsx,ts,tsx}": [
+      "cross-env ESLINT_USE_FLAT_CONFIG=false eslint --fix",
+      "vitest related --run --config CHANGE/configs/build/vitest.config.ts"
+    ]
+  },
   "devDependencies": {
     "@playwright/test": "^1.54.2",
     "@types/react": "^19.1.10",
     "@types/react-dom": "^19.1.7",
+    "@typescript-eslint/eslint-plugin": "^8.56.0",
     "@typescript-eslint/parser": "^8.40.0",
     "@vitejs/plugin-react": "^5.0.1",
     "@vitest/ui": "^3.2.4",
+    "cross-env": "^10.1.0",
     "dependency-cruiser": "^17.0.1",
     "eslint": "^9.33.0",
+    "husky": "^9.1.7",
     "jsdom": "^26.1.0",
     "knip": "^5.62.0",
+    "lint-staged": "^16.2.7",
     "playwright": "^1.54.2",
     "prettier": "^3.6.2",
     "react": "^19.1.1",
