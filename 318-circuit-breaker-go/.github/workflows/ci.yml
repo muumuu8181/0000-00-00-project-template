@@ -1,0 +1,42 @@
+name: 318-circuit-breaker-go CI
+
+on:
+  push:
+    paths:
+      - '318-circuit-breaker-go/**'
+  pull_request:
+    paths:
+      - '318-circuit-breaker-go/**'
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: 318-circuit-breaker-go
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.22'
+          cache: false
+      - name: golangci-lint
+        uses: golangci/golangci-lint-action@v4
+        with:
+          version: latest
+          working-directory: 318-circuit-breaker-go
+          args: --timeout=5m
+
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: 318-circuit-breaker-go
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.22'
+          cache: false
+      - run: go mod tidy
+      - run: go test -v -race ./...
