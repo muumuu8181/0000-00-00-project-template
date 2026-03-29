@@ -1,0 +1,63 @@
+esphome:
+  name: plant-monitor
+  friendly_name: Plant Monitor
+
+esp32:
+  board: esp32dev
+  framework:
+    type: arduino
+
+# Enable logging
+logger:
+
+# Enable Home Assistant API
+api:
+  password: ""
+
+ota:
+  password: ""
+
+wifi:
+  ssid: "MyWiFiNetwork"
+  password: "MyWiFiPassword"
+
+  # Enable fallback hotspot (captive portal) in case wifi connection fails
+  ap:
+    ssid: "Plant-Monitor Fallback Hotspot"
+    password: "fallback_password"
+
+captive_portal:
+
+sensor:
+  - platform: adc
+    pin: GPIO34
+    name: "Plant Soil Moisture Raw"
+    update_interval: 60s
+    attenuation: 11db
+    # Calibrate based on dry/wet readings (example values)
+    filters:
+      - calibrate_linear:
+          - 2.8 -> 0.0  # Dry (in air)
+          - 1.1 -> 100.0 # Wet (in water)
+      - lambda: |
+          if (x < 0) return 0;
+          if (x > 100) return 100;
+          return x;
+    unit_of_measurement: "%"
+    id: soil_moisture
+
+  # Clean sensor for HA
+  - platform: template
+    name: "Plant Soil Moisture"
+    id: plant_soil_moisture
+    lambda: return id(soil_moisture).state;
+    update_interval: 60s
+    unit_of_measurement: "%"
+    accuracy_decimals: 1
+
+switch:
+  - platform: gpio
+    pin: GPIO26
+    name: "Plant Water Pump"
+    id: plant_water_pump
+    icon: "mdi:water-pump"
