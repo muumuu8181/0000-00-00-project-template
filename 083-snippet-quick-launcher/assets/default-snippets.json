@@ -1,0 +1,23 @@
+[
+  {
+    "id": "1",
+    "title": "Log Message",
+    "content": "console.log(\"{{message}}\");",
+    "description": "Log a message to the console",
+    "tags": ["javascript", "log"]
+  },
+  {
+    "id": "2",
+    "title": "React Functional Component",
+    "content": "import React from 'react';\n\ninterface {{ComponentName}}Props {\n  children: React.ReactNode;\n}\n\nexport const {{ComponentName}}: React.FC<{{ComponentName}}Props> = ({ children }) => {\n  return (\n    <div>{children}</div>\n  );\n};",
+    "description": "A basic React functional component template",
+    "tags": ["react", "typescript"]
+  },
+  {
+    "id": "3",
+    "title": "Python Print",
+    "content": "print(f\"{{variable}}: {{{variable}}}\")",
+    "description": "Print variable name and value in Python f-string",
+    "tags": ["python", "print"]
+  }
+]
