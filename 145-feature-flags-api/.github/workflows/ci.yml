@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  push:
+    paths:
+      - '145-feature-flags-api/**'
+  pull_request:
+    paths:
+      - '145-feature-flags-api/**'
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: 145-feature-flags-api
+
+    steps:
+    - uses: actions/checkout@v3
+
+    - name: Set up Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: "3.10"
+
+    - name: Install dependencies
+      run: make install
+
+    - name: Lint
+      run: make lint
+
+    - name: Test
+      run: make test
