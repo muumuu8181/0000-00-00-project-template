@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Markdown Editor</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="toolbar">
+            <div class="toolbar-group">
+                <button id="btn-image" title="画像を挿入">🖼️ 画像</button>
+                <button id="btn-table" title="表を挿入">📊 表</button>
+                <button id="btn-math" title="数式を挿入">∑ 数式</button>
+            </div>
+            <div class="toolbar-group">
+                <button id="btn-export-md" title="Markdownとして保存">⬇️ MD保存</button>
+                <button id="btn-export-html" title="HTMLとして保存">⬇️ HTML保存</button>
+            </div>
+        </header>
+        <div class="main-content">
+            <div id="editor" class="pane"></div>
+            <div id="preview" class="pane markdown-body"></div>
+        </div>
+    </div>
+    <script type="module" src="./app.js"></script>
+</body>
+</html>
