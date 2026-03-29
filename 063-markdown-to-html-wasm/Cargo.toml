@@ -1,0 +1,19 @@
+[package]
+name = "markdown-to-html-wasm"
+version = "0.1.0"
+authors = ["Jules"]
+edition = "2021"
+description = "A Blazing-fast Markdown to HTML converter in WebAssembly using Rust's pulldown-cmark."
+license = "MIT"
+repository = "https://github.com/your-repo/markdown-to-html-wasm"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+wasm-bindgen = "0.2"
+pulldown-cmark = "0.9"
+console_error_panic_hook = "0.1"
+
+[dev-dependencies]
+wasm-bindgen-test = "0.3"

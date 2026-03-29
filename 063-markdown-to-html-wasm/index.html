@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Markdown to HTML Wasm</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            margin: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        h1 {
+            color: #333;
+        }
+        .container {
+            display: flex;
+            width: 100%;
+            max-width: 1200px;
+            gap: 20px;
+            height: 80vh;
+        }
+        .pane {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            padding: 10px;
+            overflow: auto;
+        }
+        textarea {
+            width: 100%;
+            height: 100%;
+            resize: none;
+            border: none;
+            outline: none;
+            font-family: monospace;
+            font-size: 14px;
+        }
+        #output {
+            background-color: #f9f9f9;
+        }
+    </style>
+</head>
+<body>
+    <h1>Markdown to HTML (Wasm)</h1>
+    <div class="container">
+        <div class="pane">
+            <h3>Markdown</h3>
+            <textarea id="input" placeholder="Type Markdown here..."># Hello World
+
+Type some **markdown** here correctly!
+
+- List item 1
+- List item 2
+
+| Table | Header |
+|-------|--------|
+| Cell  | Cell   |
+            </textarea>
+        </div>
+        <div class="pane">
+            <h3>HTML Output</h3>
+            <div id="output"></div>
+        </div>
+    </div>
+
+    <script type="module">
+        import init, { markdown_to_html, init_panic_hook } from './pkg/markdown_to_html_wasm.js';
+
+        async function run() {
+            await init();
+            init_panic_hook();
+
+            const input = document.getElementById('input');
+            const output = document.getElementById('output');
+
+            const update = () => {
+                const html = markdown_to_html(input.value);
+                output.innerHTML = html;
+            };
+
+            input.addEventListener('input', update);
+
+            // Initial render
+            update();
+        }
+
+        run();
+    </script>
+</body>
+</html>
