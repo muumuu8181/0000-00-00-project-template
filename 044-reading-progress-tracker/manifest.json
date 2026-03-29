@@ -1,0 +1,10 @@
+{
+	"id": "reading-progress-tracker",
+	"name": "Reading Progress Tracker",
+	"version": "1.0.0",
+	"minAppVersion": "0.15.0",
+	"description": "Track reading progress for books and articles stored in Obsidian via frontmatter metadata.",
+	"author": "Jules",
+	"authorUrl": "https://github.com/muumuu8181/0000-00-00-project-template",
+	"isDesktopOnly": false
+}
