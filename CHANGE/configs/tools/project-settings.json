@@ -1,32 +1,33 @@
 {
   "project": {
-    "name": "step-tracker-app",
+    "name": "pomodoro-timer-app",
     "created": "2025-08-30T00:00:00.000Z",
     "template": "custom",
-    "version": "0.42"
+    "version": "0.43"
   },
   "app": {
-    "name": "万歩計日々記録アプリ",
-    "nameEn": "Step Tracker App",
-    "description": "日々の歩数を記録・管理するアプリ",
+    "name": "ポモドーロタイマー",
+    "nameEn": "Pomodoro Timer",
+    "description": "集中力を高めるためのポモドーロタイマーアプリ",
     "version": "1.0.0",
     "author": "",
     "license": "MIT"
   },
   "database": {
-    "collection": "step_records",
-    "subCollections": [],
+    "collection": "pomodoro_sessions",
+    "subCollections": ["tasks"],
     "structure": {
-      "date": "string",
-      "steps": "number",
-      "memo": "string",
-      "createdAt": "string",
-      "updatedAt": "string"
+      "startTime": "string",
+      "endTime": "string",
+      "duration": "number",
+      "type": "string",
+      "taskId": "string",
+      "userId": "string"
     }
   },
   "ui": {
-    "primaryColor": "#ff0080",
-    "secondaryColor": "#8000ff",
+    "primaryColor": "#ff6347",
+    "secondaryColor": "#4caf50",
     "dangerColor": "#dc3545",
     "successColor": "#00ff80",
     "warningColor": "#ffff00",
@@ -45,7 +46,7 @@
       "title": "タイトル",
       "type": "タイプ"
     },
-    "defaultValue": 10,
+    "defaultValue": 25,
     "gridSize": 30,
     "panelMode": true,
     "gridMode": false
@@ -55,7 +56,7 @@
     "realtimeSync": true,
     "offlineSupport": false,
     "multiDevice": true,
-    "dataExport": false,
+    "dataExport": true,
     "dataImport": false,
     "darkMode": false,
     "multiLanguage": false
@@ -68,7 +69,7 @@
   },
   "development": {
     "localServerPort": 8000,
-    "hotReload": false,
+    "hotReload": true,
     "debugMode": true,
     "testFramework": "none"
   },
@@ -81,18 +82,13 @@
     "tests": "CHANGE/improvements/tests/"
   },
   "metadata": {
-    "lastModified": "2025-01-10T00:00:00.000Z",
-    "modifiedBy": "AI Assistant",
+    "lastModified": "2025-05-20T00:00:00.000Z",
+    "modifiedBy": "Jules",
     "changeLog": [
       {
-        "version": "0.34",
-        "date": "2025-01-10",
-        "changes": "グリッドトグル問題修正"
-      },
-      {
-        "version": "0.35",
-        "date": "2025-01-10",
-        "changes": "README充実化（GitHub公開手順追加）、デバッグ機能保護、日付必須化"
+        "version": "1.0.0",
+        "date": "2025-05-20",
+        "changes": "ポモドーロタイマーアプリ実装"
       }
     ]
   }
