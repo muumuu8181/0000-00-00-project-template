@@ -1,0 +1,39 @@
+name: CI - Fuzzy Search WASM
+
+on:
+  push:
+    paths:
+      - '065-fuzzy-search-wasm/**'
+  pull_request:
+    paths:
+      - '065-fuzzy-search-wasm/**'
+
+defaults:
+  run:
+    working-directory: 065-fuzzy-search-wasm
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+
+      - name: Install wasm-pack
+        run: curl https://rustwasm.github.io/wasm-pack/installer/init.sh -sSf | sh
+
+      - name: Build
+        run: make build
+
+      - name: Test
+        run: make test
+
+      - name: Lint
+        run: make lint
+
+      - name: Format
+        run: make format
