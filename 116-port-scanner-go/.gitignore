@@ -1,0 +1,17 @@
+# Binaries
+bin/
+*.exe
+*.test
+
+# Go workspace
+go.work
+
+# Dependencies
+vendor/
+
+# Environment variables
+.env
+.env.local
+
+# OS specific
+.DS_Store
