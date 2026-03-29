@@ -1,0 +1,55 @@
+name: CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  test:
+    name: Test & Lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+
+      - name: Install Rust
+        uses: actions-rs/toolchain@v1
+        with:
+          toolchain: stable
+          override: true
+          components: clippy, rustfmt
+
+      - name: Install wasm-pack
+        uses: jetli/wasm-pack-action@v0.4.0
+        with:
+          version: 'latest'
+
+      - name: Check Formatting
+        working-directory: ./063-markdown-to-html-wasm
+        run: cargo fmt -- --check
+
+      - name: Run Clippy
+        working-directory: ./063-markdown-to-html-wasm
+        run: cargo clippy -- -D warnings
+
+      - name: Run Unit Tests
+        working-directory: ./063-markdown-to-html-wasm
+        run: cargo test
+
+      - name: Build WASM
+        working-directory: ./063-markdown-to-html-wasm
+        run: wasm-pack build
+
+      - name: Run WASM Tests (Firefox Headless)
+        working-directory: ./063-markdown-to-html-wasm
+        run: wasm-pack test --headless --firefox
+
+      - name: Verify Web Build
+        working-directory: ./063-markdown-to-html-wasm/www
+        run: |
+          npm install
+          npm run build
