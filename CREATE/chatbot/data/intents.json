@@ -1,0 +1,70 @@
+{
+  "intents": [
+    {
+      "tag": "greeting",
+      "patterns": {
+        "en": ["Hi", "Hello", "Hey", "Good morning", "Good afternoon"],
+        "ja": ["こんにちは", "おはよう", "やあ", "こんばんは", "ハロー"]
+      },
+      "responses": {
+        "en": ["Hello! How can I help you?", "Hi there!", "Greetings! What's on your mind?"],
+        "ja": ["こんにちは！何かお手伝いしましょうか？", "やあ！今日はどんな調子ですか？", "こんにちは！"]
+      }
+    },
+    {
+      "tag": "goodbye",
+      "patterns": {
+        "en": ["Bye", "Goodbye", "See you later", "Exit"],
+        "ja": ["さようなら", "バイバイ", "またね", "終了"]
+      },
+      "responses": {
+        "en": ["Goodbye!", "See you soon!", "Take care!"],
+        "ja": ["さようなら！", "また会いましょう！", "気をつけて！"]
+      }
+    },
+    {
+      "tag": "weather",
+      "patterns": {
+        "en": ["What is the weather?", "Is it raining?", "Weather forecast"],
+        "ja": ["天気はどう？", "雨降ってる？", "天気予報", "今日の天気"]
+      },
+      "responses": {
+        "en": ["I can check the weather for you. Just a moment..."],
+        "ja": ["天気を調べますね。少々お待ちください..."]
+      }
+    },
+    {
+      "tag": "steps",
+      "patterns": {
+        "en": ["How many steps today?", "Show me my steps", "Step count"],
+        "ja": ["今日の歩数は？", "歩数見せて", "どれくらい歩いた？"]
+      },
+      "responses": {
+        "en": ["I can check your steps if you are logged in."],
+        "ja": ["ログインしていれば歩数を確認できますよ。"]
+      }
+    },
+    {
+      "tag": "help",
+      "patterns": {
+        "en": ["Help", "What can you do?", "Menu"],
+        "ja": ["助けて", "何ができるの？", "ヘルプ", "メニュー"]
+      },
+      "responses": {
+        "en": ["I can chat with you, check weather, tell you about your steps, and learn from you!"],
+        "ja": ["おしゃべりしたり、天気を調べたり、歩数について教えたり、あなたから学ぶことができます！"]
+      }
+    },
+    {
+      "tag": "learn",
+      "patterns": {
+        "en": ["I want to teach you", "Learn something new", "You are wrong"],
+        "ja": ["教えたい", "新しいことを学んで", "それは違うよ", "学習モード"]
+      },
+      "responses": {
+        "en": ["Okay! What should I learn? Please tell me the question and the answer."],
+        "ja": ["わかりました！何を覚えればいいですか？質問と答えを教えてください。"]
+      }
+    }
+  ]
+}
