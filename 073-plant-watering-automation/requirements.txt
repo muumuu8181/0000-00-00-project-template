@@ -1,0 +1,16 @@
+fastapi
+uvicorn
+requests
+pydantic
+pydantic-settings
+python-dotenv
+httpx
+pytest
+pytest-asyncio
+pytest-mock
+ruff
+black
+mypy
+types-requests
+types-python-dateutil
+types-pytz
