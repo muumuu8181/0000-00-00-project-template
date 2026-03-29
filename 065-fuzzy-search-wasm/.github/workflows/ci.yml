@@ -1,0 +1,45 @@
+name: 065-fuzzy-search-wasm CI
+
+on:
+  push:
+    paths:
+      - '065-fuzzy-search-wasm/**'
+  pull_request:
+    paths:
+      - '065-fuzzy-search-wasm/**'
+
+defaults:
+  run:
+    working-directory: 065-fuzzy-search-wasm
+
+jobs:
+  test:
+    name: Test & Lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+
+      - name: Install wasm-pack
+        run: curl https://rustwasm.github.io/wasm-pack/installer/init.sh -sSf | sh
+
+      - name: Rust Cache
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: 065-fuzzy-search-wasm
+
+      - name: Lint (Clippy)
+        run: cargo clippy --all-targets --all-features -- -D warnings
+
+      - name: Format Check
+        run: cargo fmt -- --check
+
+      - name: Run Tests (Cargo)
+        run: cargo test
+
+      - name: Run Tests (WASM)
+        run: wasm-pack test --node
