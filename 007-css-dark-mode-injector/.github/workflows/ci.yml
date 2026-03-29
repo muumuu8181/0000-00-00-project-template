@@ -1,0 +1,40 @@
+name: CI (Dark Mode Injector)
+
+on:
+  push:
+    paths:
+      - '007-css-dark-mode-injector/**'
+  pull_request:
+    paths:
+      - '007-css-dark-mode-injector/**'
+  workflow_dispatch:
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: ./007-css-dark-mode-injector
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+          cache-dependency-path: 007-css-dark-mode-injector/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Test
+        run: npm test
