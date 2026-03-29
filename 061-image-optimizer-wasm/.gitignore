@@ -1,0 +1,16 @@
+# Rust
+/target
+/Cargo.lock
+
+# WASM
+/pkg
+
+# Node
+/node_modules
+/www/node_modules
+/www/dist
+
+# Editor
+.vscode
+.idea
+*.swp
