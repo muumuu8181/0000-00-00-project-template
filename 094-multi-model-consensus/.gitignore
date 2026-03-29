@@ -1,0 +1,19 @@
+# Environments
+.env
+.env.*.local
+.venv/
+venv/
+__pycache__/
+
+# Python
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+dist/
+build/
+.coverage
+coverage.xml
+htmlcov/
