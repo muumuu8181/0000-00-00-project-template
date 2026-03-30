@@ -1,0 +1,6 @@
+out/
+node_modules/
+.vscode-test/
+*.lcov
+coverage/
+.DS_Store
