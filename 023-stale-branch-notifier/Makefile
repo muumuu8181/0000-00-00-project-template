@@ -1,0 +1,19 @@
+.PHONY: install build test lint format dev
+
+install:
+	npm install
+
+build:
+	npm run build
+
+test:
+	npm test
+
+lint:
+	npm run lint
+
+format:
+	npm run format
+
+dev:
+	npm start
