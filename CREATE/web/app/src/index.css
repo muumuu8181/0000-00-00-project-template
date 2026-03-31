@@ -1,0 +1,176 @@
+/* Universal App Template - Main CSS */
+
+body { font-family: Arial, sans-serif; padding: 5px; background: #f5f5f5; }
+.container { max-width: 800px; margin: 0 auto; background: white; padding: 10px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+
+/* パネル表示モード切り替え */
+body.panel-mode .section-panel {
+    position: relative;
+    border: 3px solid #007bff;
+    border-radius: 8px;
+    padding: 20px;
+    margin: 15px 0;
+    background: white;
+    box-shadow: 0 2px 5px rgba(0,123,255,0.2);
+}
+body.panel-mode .panel-number {
+    display: block;
+    position: absolute;
+    top: -15px;
+    left: 15px;
+    background: #007bff;
+    color: white;
+    padding: 2px 10px;
+    font-weight: bold;
+    font-size: 16px;
+    border-radius: 4px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    z-index: 10;
+}
+
+/* 通常モード */
+body:not(.panel-mode) .section-panel {
+    position: relative;
+    padding: 10px;
+    margin: 10px 0;
+}
+body:not(.panel-mode) .panel-number {
+    display: none;
+}
+
+/* 階層サイズ */
+.panel-L { /* 大 */ }
+.panel-M { /* 中 */
+    padding: 15px !important;
+    border-width: 2px !important;
+}
+.panel-S { /* 小 */
+    padding: 10px !important;
+    border-width: 1px !important;
+    margin: 5px 0 !important;
+}
+
+/* モード切り替えボタン */
+.mode-toggle {
+    position: fixed;
+    top: 10px;
+    right: 10px;
+    background: #007bff;
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    z-index: 1000;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+.mode-toggle:hover {
+    background: #0056b3;
+}
+.grid-toggle {
+    position: fixed;
+    top: 50px;
+    right: 10px;
+    background: #28a745;
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    z-index: 10000001;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+.grid-toggle:hover {
+    background: #218838;
+}
+
+/* グリッド表示モード（シンプル版） */
+body.grid-mode::before {
+    content: "📐 グリッド表示モード";
+    position: fixed;
+    top: 50px;
+    right: 10px;
+    background: rgba(255,255,255,0.95);
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-weight: bold;
+    z-index: 1000001;
+}
+
+/* スマホ対応 */
+@media (max-width: 768px) {
+    body { padding: 3px; }
+    .container { padding: 8px; margin: 0; border-radius: 0; }
+    .weight-input { grid-template-columns: 1fr; gap: 8px; }
+    .input-card { padding: 8px; }
+}
+
+.auth-section { background: #e7f3ff; color: #0c5460; padding: 10px; border-radius: 5px; text-align: center; }
+.weight-input { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 10px; margin: 8px 0; }
+.input-card { border: 1px solid #ddd; padding: 8px; border-radius: 8px; }
+
+/* タイミングパネルのスタイル */
+.timing-panel {
+    background: #f8f9fa;
+    border: 2px solid #e9ecef;
+    border-radius: 8px;
+    padding: 8px;
+    margin: 5px 0;
+}
+.timing-buttons {
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+.timing-btn, .tool-btn {
+    background: #6c757d;
+    color: white;
+    border: none;
+    padding: 6px 8px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 11px;
+    transition: all 0.2s;
+    min-width: 70px;
+    text-align: center;
+    margin: 2px;
+}
+.timing-btn:hover, .tool-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.5);
+}
+.timing-btn.selected, .tool-btn.active {
+    transform: scale(1.1);
+    box-shadow: 0 0 20px rgba(255, 0, 128, 0.8);
+    border: 2px solid #fff;
+}
+.app-tools {
+    display: flex;
+    gap: 5px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin: 10px 0;
+}
+#appCanvas {
+    box-shadow: 0 0 30px rgba(255, 0, 128, 0.3);
+}
+
+@media (max-width: 768px) {
+    .timing-buttons { gap: 3px; }
+    .timing-btn {
+        padding: 4px 6px;
+        font-size: 10px;
+        min-width: 60px;
+    }
+}
+
+.input-field { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px; margin: 5px 0; font-size: 16px; }
+.save-button { background: #28a745; color: white; border: none; padding: 12px 24px; border-radius: 5px; cursor: pointer; margin: 5px; font-size: 16px; }
+.save-button:hover { background: #218838; }
+.auth-button { background: #4285f4; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; margin: 5px; }
+.auth-button:hover { background: #357ae8; }
+.logout-button { background: #dc3545; color: white; border: none; padding: 8px 16px; border-radius: 5px; cursor: pointer; margin: 5px; }
+.data-area { background: #f8f9fa; border: 1px solid #dee2e6; padding: 8px; border-radius: 5px; font-family: monospace; min-height: 120px; }
+.hidden { display: none; }
+.user-info { background: #d4edda; color: #155724; padding: 6px; border-radius: 5px; margin-bottom: 8px; }
