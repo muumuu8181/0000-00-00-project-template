@@ -1,0 +1,13 @@
+click
+pydantic>=2.0
+sentence-transformers
+anthropic
+python-dotenv
+rich
+numpy
+# For tests and dev
+pytest
+ruff
+black
+mypy
+types-requests
