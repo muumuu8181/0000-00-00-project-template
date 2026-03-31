@@ -160,6 +160,12 @@
                         <button onclick="exportHistory()" style="background: #ffff00; color: black; border: none; padding: 8px 16px; border-radius: 5px; margin: 5px;">📤 履歴エクスポート</button>
                     </div>
                 </div>
+
+                <!-- Dashboard Section -->
+                <div class="section-panel panel-L" style="margin-top: 20px;">
+                    <span class="panel-number">[2.3-L]</span>
+                    <div id="dashboard-root"></div>
+                </div>
             </div>
         </div>
 
@@ -191,7 +197,18 @@
         
     </div>
 
+    <!-- React Dashboard Entry Point -->
+    <script type="module" src="./src/main.tsx"></script>
+
     <script>
         // Firebase初期化（外部ファイルから）
         document.addEventListener('DOMContentLoaded', () => {
             if (typeof initializeFirebase === 'function') {
+                initializeFirebase();
+            } else {
+                console.error('❌ initializeFirebase function not found');
+            }
+        });
+    </script>
+</body>
+</html>
