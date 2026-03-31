@@ -6,15 +6,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>万歩計日々記録アプリ</title>
     
-    <!-- iPhoneホーム画面用の設定 -->
-    <link rel="apple-touch-icon" href="../assets/icons/icon-180.png">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="default">
-    <meta name="apple-mobile-web-app-title" content="万歩計記録">
-    
-    <!-- Android/その他用 -->
-    <link rel="icon" type="image/png" sizes="192x192" href="../assets/icons/icon-192.png">
-    <link rel="manifest" href="../assets/manifests/manifest.json">
+    <!-- PWA Handler -->
+    <script type="module" src="./pwa-handler.js"></script>
     
     <!-- Firebase SDK (条件付き読み込み) -->
     <script>
@@ -185,6 +178,7 @@
             <button class="universal-copy-btn" onclick="checkMobileSupport()" style="background: #28a745; color: white; border: none; padding: 8px 12px; border-radius: 5px; cursor: pointer; margin: 5px;">📱 モバイル診断</button>
             <button class="universal-copy-btn" onclick="forceAuthCheck()" style="background: #fd7e14; color: white; border: none; padding: 8px 12px; border-radius: 5px; cursor: pointer; margin: 5px;">🔄 認証状態確認</button>
             <button class="universal-copy-btn" onclick="checkFirebaseConfig()" style="background: #dc3545; color: white; border: none; padding: 8px 12px; border-radius: 5px; cursor: pointer; margin: 5px;">🔧 Firebase設定</button>
+            <button class="universal-copy-btn" onclick="enableNotifications()" style="background: #6f42c1; color: white; border: none; padding: 8px 12px; border-radius: 5px; cursor: pointer; margin: 5px;">🔔 通知ON</button>
             <button class="universal-copy-btn" onclick="testPopup()" style="background: #20c997; color: white; border: none; padding: 8px 12px; border-radius: 5px; cursor: pointer; margin: 5px;">🧪 ポップアップテスト</button>
             <button class="universal-copy-btn" onclick="window.open('test-error.html', '_blank')" style="background: #e74c3c; color: white; border: none; padding: 8px 12px; border-radius: 5px; cursor: pointer; margin: 5px;">🚨 エラーテスト</button>
         </div>
@@ -195,3 +189,9 @@
         // Firebase初期化（外部ファイルから）
         document.addEventListener('DOMContentLoaded', () => {
             if (typeof initializeFirebase === 'function') {
+                initializeFirebase();
+            }
+        });
+    </script>
+</body>
+</html>
