@@ -8,9 +8,11 @@ const SLEEP_GOALS_STORAGE_KEY = 'integrated_life_app_sleep_goals';
 // ===== ユーティリティ関数 =====
 
 /**
- * 睡眠時間を計算（分単位）
- * @param bedTime 就寝時刻
- * @param wakeTime 起床時刻
+ * 就寝時刻と起床時刻から睡眠時間を計算します。
+ * 日をまたぐ場合も考慮されます。
+ *
+ * @param bedTime - 就寝時刻
+ * @param wakeTime - 起床時刻
  * @returns 睡眠時間（分）
  */
 export function calculateSleepDuration(bedTime: Date, wakeTime: Date): number {
@@ -25,9 +27,10 @@ export function calculateSleepDuration(bedTime: Date, wakeTime: Date): number {
 }
 
 /**
- * 時間を分に変換
- * @param hours 時間
- * @param minutes 分
+ * 時間と分を総分数に変換します。
+ *
+ * @param hours - 時間
+ * @param minutes - 分
  * @returns 総分数
  */
 export function convertToMinutes(hours: number, minutes: number): number {
@@ -35,8 +38,9 @@ export function convertToMinutes(hours: number, minutes: number): number {
 }
 
 /**
- * 分を時間:分形式に変換
- * @param totalMinutes 総分数
+ * 総分数を「HH:mm」形式の文字列に変換します。
+ *
+ * @param totalMinutes - 総分数
  * @returns HH:mm形式の文字列
  */
 export function formatMinutesToHoursMinutes(totalMinutes: number): string {
@@ -46,8 +50,9 @@ export function formatMinutesToHoursMinutes(totalMinutes: number): string {
 }
 
 /**
- * 時刻をHH:mm形式で取得
- * @param date Date オブジェクト
+ * Dateオブジェクトから時刻を「HH:mm」形式で取得します。
+ *
+ * @param date - Date オブジェクト
  * @returns HH:mm形式の文字列
  */
 export function formatTimeToHHMM(date: Date): string {
@@ -55,8 +60,9 @@ export function formatTimeToHHMM(date: Date): string {
 }
 
 /**
- * 睡眠の質の評価テキストを取得
- * @param quality 睡眠の質（1-5）
+ * 睡眠の質（1-5）に対応する評価テキストを取得します。
+ *
+ * @param quality - 睡眠の質（1:悪い - 5:とても良い）
  * @returns 評価テキスト
  */
 export function getSleepQualityText(quality: 1 | 2 | 3 | 4 | 5): string {
@@ -71,9 +77,10 @@ export function getSleepQualityText(quality: 1 | 2 | 3 | 4 | 5): string {
 }
 
 /**
- * 睡眠時間の目安を判定
- * @param durationMinutes 睡眠時間（分）
- * @returns 睡眠時間の評価
+ * 睡眠時間の長さに基づいて評価を行います。
+ *
+ * @param durationMinutes - 睡眠時間（分）
+ * @returns 評価 ('short': 6時間未満 | 'optimal': 6-9時間 | 'long': 9時間超)
  */
 export function evaluateSleepDuration(durationMinutes: number): 'short' | 'optimal' | 'long' {
   const hours = durationMinutes / 60;
@@ -83,7 +90,9 @@ export function evaluateSleepDuration(durationMinutes: number): 'short' | 'optim
 }
 
 /**
- * 一意IDの生成
+ * 一意のIDを生成します（内部使用）。
+ *
+ * @returns 生成されたID文字列
  */
 function generateId(): string {
   return `sleep_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
@@ -92,7 +101,9 @@ function generateId(): string {
 // ===== データ永続化関数 =====
 
 /**
- * ローカルストレージから睡眠記録を取得
+ * ローカルストレージから睡眠記録を取得します（内部使用）。
+ *
+ * @returns 睡眠記録の配列
  */
 function getStoredSleepRecords(): SleepRecord[] {
   try {
@@ -117,7 +128,10 @@ function getStoredSleepRecords(): SleepRecord[] {
 }
 
 /**
- * ローカルストレージに睡眠記録を保存
+ * ローカルストレージに睡眠記録を保存します（内部使用）。
+ *
+ * @param records - 保存する睡眠記録の配列
+ * @throws {Error} 保存に失敗した場合にエラーをスローします
  */
 function saveSleepRecords(records: SleepRecord[]): void {
   try {
@@ -129,7 +143,9 @@ function saveSleepRecords(records: SleepRecord[]): void {
 }
 
 /**
- * ローカルストレージから睡眠目標を取得
+ * ローカルストレージから睡眠目標を取得します（内部使用）。
+ *
+ * @returns 睡眠目標の配列
  */
 function getStoredSleepGoals(): SleepGoal[] {
   try {
@@ -148,7 +164,10 @@ function getStoredSleepGoals(): SleepGoal[] {
 }
 
 /**
- * ローカルストレージに睡眠目標を保存
+ * ローカルストレージに睡眠目標を保存します（内部使用）。
+ *
+ * @param goals - 保存する睡眠目標の配列
+ * @throws {Error} 保存に失敗した場合にエラーをスローします
  */
 function saveSleepGoals(goals: SleepGoal[]): void {
   try {
@@ -162,7 +181,12 @@ function saveSleepGoals(goals: SleepGoal[]): void {
 // ===== CRUD操作関数 =====
 
 /**
- * 新しい睡眠記録を作成
+ * 新しい睡眠記録を作成し、保存します。
+ *
+ * @param userId - ユーザーID
+ * @param formData - 睡眠記録のフォームデータ
+ * @returns 作成された睡眠記録オブジェクト
+ * @throws {Error} 作成に失敗した場合にエラーをスローします
  */
 export function createSleepRecord(userId: string, formData: SleepFormData): SleepRecord {
   try {
@@ -198,7 +222,14 @@ export function createSleepRecord(userId: string, formData: SleepFormData): Slee
 }
 
 /**
- * 睡眠記録を取得（ページネーション対応）
+ * 指定されたユーザーの睡眠記録を取得します。
+ * ページネーションに対応しています。
+ *
+ * @param userId - ユーザーID
+ * @param page - 取得するページ番号（デフォルト: 1）
+ * @param pageSize - 1ページあたりの件数（デフォルト: 50）
+ * @returns レコード配列、総件数、次のページがあるかどうかのフラグを含むオブジェクト
+ * @throws {Error} 取得に失敗した場合にエラーをスローします
  */
 export function getSleepRecords(userId: string, page: number = 1, pageSize: number = 50): {
   records: SleepRecord[];
@@ -226,7 +257,10 @@ export function getSleepRecords(userId: string, page: number = 1, pageSize: numb
 }
 
 /**
- * 特定の睡眠記録を取得
+ * 指定されたIDを持つ睡眠記録を取得します。
+ *
+ * @param recordId - 睡眠記録のID
+ * @returns 睡眠記録オブジェクト、または見つからない場合はnull
  */
 export function getSleepRecord(recordId: string): SleepRecord | null {
   try {
@@ -239,7 +273,12 @@ export function getSleepRecord(recordId: string): SleepRecord | null {
 }
 
 /**
- * 睡眠記録を更新
+ * 指定された睡眠記録を更新します。
+ *
+ * @param recordId - 更新する睡眠記録のID
+ * @param formData - 更新内容を含むフォームデータ
+ * @returns 更新後の睡眠記録オブジェクト
+ * @throws {Error} 更新対象が見つからない場合や更新に失敗した場合にエラーをスローします
  */
 export function updateSleepRecord(recordId: string, formData: SleepFormData): SleepRecord {
   try {
@@ -277,7 +316,11 @@ export function updateSleepRecord(recordId: string, formData: SleepFormData): Sl
 }
 
 /**
- * 睡眠記録を削除
+ * 指定された睡眠記録を削除します。
+ *
+ * @param recordId - 削除する睡眠記録のID
+ * @returns 削除に成功した場合はtrue
+ * @throws {Error} 削除対象が見つからない場合や削除に失敗した場合にエラーをスローします
  */
 export function deleteSleepRecord(recordId: string): boolean {
   try {
@@ -299,7 +342,12 @@ export function deleteSleepRecord(recordId: string): boolean {
 // ===== 統計計算関数 =====
 
 /**
- * 睡眠統計を計算
+ * ユーザーの睡眠統計を計算します。
+ * 平均睡眠時間、平均就寝/起床時間、睡眠の質、一貫性などを算出します。
+ *
+ * @param userId - ユーザーID
+ * @returns 睡眠統計情報オブジェクト
+ * @throws {Error} 計算に失敗した場合にエラーをスローします
  */
 export function calculateSleepStats(userId: string): SleepStats {
   try {
@@ -380,7 +428,15 @@ export function calculateSleepStats(userId: string): SleepStats {
 // ===== 目標管理関数 =====
 
 /**
- * 睡眠目標を作成
+ * 新しい睡眠目標を作成し、保存します。
+ * 既存のアクティブな目標は自動的に無効化されます。
+ *
+ * @param userId - ユーザーID
+ * @param targetSleepDuration - 目標睡眠時間（分）
+ * @param targetBedTime - 目標就寝時刻 (HH:mm)
+ * @param targetWakeTime - 目標起床時刻 (HH:mm)
+ * @returns 作成された睡眠目標オブジェクト
+ * @throws {Error} 作成に失敗した場合にエラーをスローします
  */
 export function createSleepGoal(
   userId: string, 
@@ -419,7 +475,10 @@ export function createSleepGoal(
 }
 
 /**
- * アクティブな睡眠目標を取得
+ * ユーザーのアクティブな睡眠目標を取得します。
+ *
+ * @param userId - ユーザーID
+ * @returns アクティブな睡眠目標オブジェクト、または存在しない場合はnull
  */
 export function getActiveSleepGoal(userId: string): SleepGoal | null {
   try {
@@ -432,7 +491,14 @@ export function getActiveSleepGoal(userId: string): SleepGoal | null {
 }
 
 /**
- * 睡眠目標を更新
+ * 指定された睡眠目標を更新します。
+ *
+ * @param goalId - 更新する目標のID
+ * @param targetSleepDuration - 新しい目標睡眠時間
+ * @param targetBedTime - 新しい目標就寝時刻
+ * @param targetWakeTime - 新しい目標起床時刻
+ * @returns 更新後の睡眠目標オブジェクト
+ * @throws {Error} 更新対象が見つからない場合や更新に失敗した場合にエラーをスローします
  */
 export function updateSleepGoal(
   goalId: string, 
@@ -466,7 +532,11 @@ export function updateSleepGoal(
 }
 
 /**
- * 睡眠目標を削除
+ * 指定された睡眠目標を削除します。
+ *
+ * @param goalId - 削除する目標のID
+ * @returns 削除に成功した場合はtrue
+ * @throws {Error} 削除対象が見つからない場合や削除に失敗した場合にエラーをスローします
  */
 export function deleteSleepGoal(goalId: string): boolean {
   try {
@@ -488,7 +558,13 @@ export function deleteSleepGoal(goalId: string): boolean {
 // ===== 睡眠分析関数 =====
 
 /**
- * 日付範囲での睡眠記録を取得
+ * 指定された日付範囲に含まれる睡眠記録を取得します（起床時間ベース）。
+ *
+ * @param userId - ユーザーID
+ * @param startDate - 開始日
+ * @param endDate - 終了日
+ * @returns 指定期間内の睡眠記録配列
+ * @throws {Error} 取得に失敗した場合にエラーをスローします
  */
 export function getSleepRecordsByDateRange(
   userId: string, 

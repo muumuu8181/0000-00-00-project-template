@@ -1,7 +1,13 @@
 // Universal App Template - Authentication Service
 // このファイルは認証機能を管理します
 
-// Googleログイン（改良版 - ポップアップブロック検知付き）
+/**
+ * Googleログイン処理を行います（ポップアップ方式）。
+ * モバイルデバイスかどうかを検出し、ポップアップブロックの検知も行います。
+ * タイムアウトやエラー発生時には適切なガイドをログに出力します。
+ * @async
+ * @returns {Promise<void>} 処理が完了すると解決されるPromise
+ */
 window.handleGoogleLogin = async () => {
     try {
         log('🔐 Googleログイン開始...');
@@ -86,7 +92,12 @@ window.handleGoogleLogin = async () => {
     }
 };
 
-// ログアウト
+/**
+ * ログアウト処理を行います。
+ * Firebaseの認証からサインアウトします。
+ * @async
+ * @returns {Promise<void>} 処理が完了すると解決されるPromise
+ */
 window.handleLogout = async () => {
     try {
         await auth.signOut();
@@ -96,7 +107,12 @@ window.handleLogout = async () => {
     }
 };
 
-// ポップアップ許可ガイド表示
+/**
+ * ポップアップブロック時の許可ガイドをログに出力します。
+ * デバイスタイプ（モバイル/PC）に応じて適切な手順を表示します。
+ * @param {boolean} isMobile - モバイルデバイスの場合はtrue
+ * @returns {void}
+ */
 function showPopupGuide(isMobile) {
     log('📖 === ポップアップ許可ガイド ===');
     if (isMobile) {
@@ -116,7 +132,15 @@ function showPopupGuide(isMobile) {
     log('📖 ========================');
 }
 
-// UI表示制御
+/**
+ * ログイン後のUIを表示します。
+ * 認証セクションを隠し、ユーザー情報と操作パネルを表示します。
+ * また、日付の初期化とユーザーデータの読み込みを開始します。
+ * @param {Object} user - Firebaseのユーザーオブジェクト
+ * @param {string} user.uid - ユーザーID
+ * @param {string} user.displayName - ユーザー名
+ * @returns {void}
+ */
 function showUserInterface(user) {
     document.getElementById('authSection').classList.add('hidden');
     document.getElementById('userInfo').classList.remove('hidden');
@@ -131,6 +155,11 @@ function showUserInterface(user) {
     loadUserStepData(user.uid);
 }
 
+/**
+ * ログイン前のUI（認証画面）を表示します。
+ * ユーザー操作パネルを隠し、認証セクションを表示します。
+ * @returns {void}
+ */
 function showLoginInterface() {
     document.getElementById('authSection').classList.remove('hidden');
     document.getElementById('userPanel').classList.add('hidden');
