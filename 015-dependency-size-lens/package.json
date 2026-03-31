@@ -1,0 +1,57 @@
+{
+  "name": "015-dependency-size-lens",
+  "displayName": "Dependency Size Lens",
+  "version": "1.0.0",
+  "description": "Show inline bundle size estimates for npm, pip, and cargo imports.",
+  "main": "./out/src/extension.js",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "activationEvents": [
+    "onLanguage:json",
+    "onLanguage:jsonc",
+    "onLanguage:pip-requirements",
+    "onLanguage:toml"
+  ],
+  "contributes": {
+    "configuration": {
+      "type": "object",
+      "title": "Dependency Size Lens",
+      "properties": {
+        "dependencySizeLens.sizeThreshold": {
+          "type": "number",
+          "default": 512000,
+          "description": "Size threshold in bytes to trigger a warning (default: 500KB)."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "test": "npm run build && mocha -r ./out/tests/setup.js 'out/tests/**/*.test.js'",
+    "lint": "eslint .",
+    "build": "tsc -p ."
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@types/mocha": "^10.0.6",
+    "@types/node": "^18.19.0",
+    "@types/sinon": "^17.0.3",
+    "@types/vscode": "^1.85.0",
+    "@typescript-eslint/eslint-plugin": "^6.21.0",
+    "@typescript-eslint/parser": "^6.21.0",
+    "eslint": "^8.56.0",
+    "mocha": "^10.2.0",
+    "module-alias": "^2.2.3",
+    "prettier": "^3.2.4",
+    "sinon": "^17.0.1",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.3.3"
+  },
+  "dependencies": {
+    "axios": "^1.6.5",
+    "jsonc-parser": "^3.2.1"
+  }
+}
