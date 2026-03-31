@@ -1,0 +1,75 @@
+{
+  "$schema": "https://www.raycast.com/schemas/extension.json",
+  "name": "jira-task-browser",
+  "title": "Jira Task Browser",
+  "description": "Browse, search, and update Jira tasks from Raycast.",
+  "icon": "jira-icon.png",
+  "author": "jules",
+  "categories": [
+    "Productivity",
+    "Developer Tools"
+  ],
+  "license": "MIT",
+  "commands": [
+    {
+      "name": "search-issues",
+      "title": "Search Issues",
+      "description": "Search for Jira issues",
+      "mode": "view"
+    },
+    {
+      "name": "my-issues",
+      "title": "My Issues",
+      "description": "View issues assigned to me",
+      "mode": "view"
+    }
+  ],
+  "dependencies": {
+    "@raycast/api": "^1.79.0",
+    "@raycast/utils": "^1.16.3",
+    "node-fetch": "^3.3.2"
+  },
+  "devDependencies": {
+    "@raycast/eslint-config": "^1.0.8",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "eslint": "^8.57.0",
+    "prettier": "^3.3.2",
+    "typescript": "^5.5.3",
+    "vitest": "^2.0.0"
+  },
+  "scripts": {
+    "build": "ray build -e dist",
+    "dev": "ray develop",
+    "fix-lint": "ray lint --fix",
+    "lint": "ray lint",
+    "test": "vitest run",
+    "publish": "npx @raycast/api@latest publish"
+  },
+  "preferences": [
+    {
+      "name": "domain",
+      "type": "textfield",
+      "required": true,
+      "title": "Jira Domain",
+      "description": "e.g., your-company.atlassian.net",
+      "placeholder": "your-company.atlassian.net"
+    },
+    {
+      "name": "email",
+      "type": "textfield",
+      "required": false,
+      "title": "Email",
+      "description": "For Basic Auth",
+      "placeholder": "email@example.com"
+    },
+    {
+      "name": "apiToken",
+      "type": "password",
+      "required": false,
+      "title": "API Token",
+      "description": "For Basic Auth",
+      "placeholder": "API Token"
+    }
+  ]
+}
