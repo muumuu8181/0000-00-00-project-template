@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebRTC Video Chat</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/selfie_segmentation/selfie_segmentation.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="main-container">
+        <div class="video-container">
+            <div id="video-grid">
+                <!-- Videos will be added here dynamically -->
+            </div>
+            <div class="controls">
+                <button id="mute-btn" class="control-btn" title="マイクミュート"><i class="fas fa-microphone"></i></button>
+                <button id="camera-btn" class="control-btn" title="カメラオフ"><i class="fas fa-video"></i></button>
+                <button id="screen-share-btn" class="control-btn" title="画面共有"><i class="fas fa-desktop"></i></button>
+                <button id="background-blur-btn" class="control-btn" title="バーチャル背景"><i class="fas fa-image"></i></button>
+                <button id="record-btn" class="control-btn" title="録画開始"><i class="fas fa-circle"></i></button>
+                <button id="chat-toggle-btn" class="control-btn" title="チャット"><i class="fas fa-comment"></i></button>
+                <button id="leave-btn" class="control-btn danger" title="退出"><i class="fas fa-phone-slash"></i></button>
+            </div>
+        </div>
+
+        <div class="chat-container" id="chat-container">
+            <div class="chat-header">
+                <h3>チャット</h3>
+                <button id="close-chat-btn"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="chat-messages" id="chat-messages">
+                <!-- Messages go here -->
+            </div>
+            <div class="chat-input-area">
+                <input type="text" id="chat-input" placeholder="メッセージを入力...">
+                <button id="send-btn"><i class="fas fa-paper-plane"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hidden canvas for background processing -->
+    <canvas id="output-canvas" style="display: none;"></canvas>
+
+    <script src="script.js"></script>
+</body>
+</html>
