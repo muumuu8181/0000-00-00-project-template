@@ -1,0 +1,36 @@
+name: 150-audit-log-api CI
+
+on:
+  push:
+    paths:
+      - '150-audit-log-api/**'
+  pull_request:
+    paths:
+      - '150-audit-log-api/**'
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: 150-audit-log-api
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          pip install --upgrade pip
+          make install
+
+      - name: Lint
+        run: make lint
+
+      - name: Test
+        run: make test
