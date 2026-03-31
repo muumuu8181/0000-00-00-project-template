@@ -1,0 +1,53 @@
+name: 061-image-optimizer-wasm CI
+
+on:
+  push:
+    paths:
+      - '061-image-optimizer-wasm/**'
+  pull_request:
+    paths:
+      - '061-image-optimizer-wasm/**'
+  workflow_dispatch:
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: 061-image-optimizer-wasm
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+          cache: 'npm'
+          cache-dependency-path: 061-image-optimizer-wasm/package-lock.json
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy, rustfmt
+
+      - name: Install wasm-pack
+        run: curl https://rustwasm.github.io/wasm-pack/installer/init.sh -sSf | sh
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Check formatting
+        run: cargo fmt -- --check
+
+      - name: Lint (Rust)
+        run: cargo clippy -- -D warnings
+
+      - name: Test (Rust)
+        run: cargo test
+
+      - name: Build
+        run: npm run build
