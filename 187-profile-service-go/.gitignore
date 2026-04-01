@@ -1,0 +1,18 @@
+# Binaries
+bin/
+main
+profile-service
+
+# Environment
+.env
+
+# Database
+*.db
+*.db-journal
+
+# Uploads
+uploads/
+
+# IDEs
+.vscode/
+.idea/
