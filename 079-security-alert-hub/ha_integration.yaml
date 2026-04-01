@@ -1,0 +1,45 @@
+# Home Assistant Integration Examples
+
+# 1. configuration.yaml
+# Add a REST command to easily send alerts to the hub
+rest_command:
+  security_hub_alert:
+    url: "http://YOUR_HUB_IP:5000/api/alerts"
+    method: POST
+    headers:
+      Content-Type: application/json
+    payload: >
+      {
+        "source": "{{ source }}",
+        "alert_type": "{{ alert_type }}",
+        "severity": "{{ severity | default('info') }}",
+        "message": "{{ message }}",
+        "metadata": {{ metadata | default({}) | to_json }}
+      }
+
+# 2. automations.yaml
+# Example automation: Motion detected at front door
+- alias: "Security: Front Door Motion"
+  trigger:
+    - platform: state
+      entity_id: binary_sensor.front_door_motion
+      to: "on"
+  action:
+    - service: rest_command.security_hub_alert
+      data:
+        source: "front_door"
+        alert_type: "motion_detected"
+        severity: "warning"
+        message: "Motion detected at the front door."
+        metadata:
+          battery_level: "{{ states('sensor.front_door_battery') }}"
+
+# 3. ui-lovelace.yaml (Dashboard)
+# Option A: Embed the entire dashboard using an iframe
+- type: iframe
+  url: http://YOUR_HUB_IP:5000/
+  aspect_ratio: 100%
+  title: Security Timeline
+
+# Option B: Use a Markdown card populated by a sensor (requires a REST sensor)
+# (REST sensor configuration not shown, but would fetch latest alerts)
