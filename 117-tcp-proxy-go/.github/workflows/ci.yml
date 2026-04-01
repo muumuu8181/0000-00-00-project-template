@@ -1,0 +1,40 @@
+name: 117-tcp-proxy-go CI
+
+on:
+  push:
+    paths:
+      - '117-tcp-proxy-go/**'
+  pull_request:
+    paths:
+      - '117-tcp-proxy-go/**'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ./117-tcp-proxy-go
+
+    steps:
+    - uses: actions/checkout@v4
+
+    - name: Set up Go
+      uses: actions/setup-go@v5
+      with:
+        go-version: '1.24'
+
+    - name: Verify dependencies
+      run: go mod verify
+
+    - name: Build
+      run: make build
+
+    - name: Test
+      run: make test
+
+    - name: Lint
+      uses: golangci/golangci-lint-action@v6
+      with:
+        version: latest
+        working-directory: 117-tcp-proxy-go
+        args: --timeout=5m
