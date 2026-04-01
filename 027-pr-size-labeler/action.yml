@@ -1,0 +1,28 @@
+name: 'PR Size Labeler'
+description: 'Labels PRs based on their size (lines changed).'
+author: 'Jules'
+inputs:
+  GITHUB_TOKEN:
+    description: 'GitHub Token for API access'
+    required: true
+  xs_max_size:
+    description: 'Max size for XS label'
+    default: '10'
+  s_max_size:
+    description: 'Max size for S label'
+    default: '100'
+  m_max_size:
+    description: 'Max size for M label'
+    default: '500'
+  l_max_size:
+    description: 'Max size for L label'
+    default: '1000'
+  fail_if_xl:
+    description: 'Fail the action if size is XL'
+    default: 'false'
+  ignored_files:
+    description: 'Glob patterns of files to ignore (comma or newline separated)'
+    default: ''
+runs:
+  using: 'node20'
+  main: 'dist/main.js'
