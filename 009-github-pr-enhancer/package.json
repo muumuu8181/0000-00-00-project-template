@@ -1,0 +1,48 @@
+{
+  "name": "009-github-pr-enhancer",
+  "displayName": "GitHub PR Enhancer",
+  "version": "0.0.1",
+  "description": "Enhance GitHub Pull Request pages",
+  "author": "Your Name",
+  "license": "MIT",
+  "scripts": {
+    "dev": "plasmo dev",
+    "build": "plasmo build",
+    "package": "plasmo package",
+    "test": "vitest run",
+    "lint": "eslint src --ext ts,tsx --config .eslintrc.cjs",
+    "check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "plasmo": "latest",
+    "react": "18.2.0",
+    "react-dom": "18.2.0",
+    "@octokit/rest": "^20.0.0",
+    "lucide-react": "^0.263.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.2.0",
+    "@types/chrome": "0.0.268",
+    "@types/node": "20.5.1",
+    "@types/react": "18.2.20",
+    "@types/react-dom": "18.2.7",
+    "typescript": "5.1.6",
+    "vitest": "^0.34.3",
+    "jsdom": "^22.1.0",
+    "@testing-library/react": "^14.0.0",
+    "eslint": "^8.47.0",
+    "eslint-config-prettier": "^9.0.0",
+    "eslint-plugin-react": "^7.33.2",
+    "prettier": "^3.0.2",
+    "@typescript-eslint/eslint-plugin": "^6.4.0",
+    "@typescript-eslint/parser": "^6.4.0"
+  },
+  "manifest": {
+    "host_permissions": [
+      "https://github.com/*"
+    ],
+    "permissions": [
+      "storage"
+    ]
+  }
+}
