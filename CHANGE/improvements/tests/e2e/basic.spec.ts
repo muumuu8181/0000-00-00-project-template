@@ -250,9 +250,11 @@ test.describe('Integrated Life App E2E Tests', () => {
       await page.click('[data-testid="non-existent-button"]', { timeout: 1000 });
       expect(false).toBe(true); // This should not execute
     } catch (error) {
-      // Expected error - button doesn't exist
-      expect(error.message).toContain('Locator');
-      console.log('✅ Caught expected error for non-existent button:', error.message);
+      if (error instanceof Error) {
+        // Expected error - button doesn't exist
+        expect(error.message).toContain('Locator');
+        console.log('✅ Caught expected error for non-existent button:', error.message);
+      }
     }
     
     // Test clicking button that should cause validation error
