@@ -1,0 +1,15 @@
+# .gitignore
+
+.venv
+__pycache__
+*.pyc
+chroma_db/
+.env
+.pytest_cache
+dist/
+build/
+*.egg-info
+.mypy_cache
+.ruff_cache
+.coverage
+htmlcov/
