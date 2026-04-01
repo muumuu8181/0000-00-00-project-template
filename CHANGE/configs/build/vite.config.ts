@@ -4,10 +4,10 @@ import path from 'path';
 
 export default defineConfig({
   plugins: [react()],
-  root: path.resolve(__dirname, '../../../'),
+  root: path.resolve(__dirname, '../../../CREATE/web/email-client'),
   build: {
     rollupOptions: {
-      input: path.resolve(__dirname, '../../../CREATE/web/app/index.html')
+      input: path.resolve(__dirname, '../../../CREATE/web/email-client/index.html')
     },
     outDir: path.resolve(__dirname, '../../../PROTECT/deployment/dist'),
     emptyOutDir: true
@@ -16,7 +16,8 @@ export default defineConfig({
     alias: {
       '@core': path.resolve(__dirname, '../../../PROTECT/core-system/core'),
       '@shared': path.resolve(__dirname, '../../../PROTECT/core-system/shared'),
-      '@web': path.resolve(__dirname, '../../../CREATE/web/app/src')
+      '@web': path.resolve(__dirname, '../../../CREATE/web/app/src'),
+      '@email-client': path.resolve(__dirname, '../../../CREATE/web/email-client/src')
     }
   },
   server: {
