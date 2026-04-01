@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Wasm CSV Parser Demo</title>
+    <style>
+      body {
+        font-family: system-ui, -apple-system, sans-serif;
+        max-width: 800px;
+        margin: 2rem auto;
+        padding: 0 1rem;
+      }
+      pre {
+        background: #f4f4f4;
+        padding: 1rem;
+        border-radius: 4px;
+        overflow-x: auto;
+      }
+      .error {
+        color: red;
+        font-weight: bold;
+      }
+      .stats {
+        margin-top: 1rem;
+        padding: 1rem;
+        background: #e9f7ef;
+        border-radius: 4px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>High-Performance Wasm CSV Parser</h1>
+    <p>Upload a CSV file to test streaming parsing locally via WebAssembly.</p>
+
+    <input type="file" id="fileInput" accept=".csv" />
+
+    <div id="stats" class="stats" style="display: none;"></div>
+    <div id="output"></div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
