@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+    paths:
+      - '077-grocery-reminder-automation/**'
+  pull_request:
+    paths:
+      - '077-grocery-reminder-automation/**'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: 077-grocery-reminder-automation
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: |
+          make install
+
+      - name: Lint
+        run: |
+          make lint
+
+      - name: Test
+        run: |
+          make test
